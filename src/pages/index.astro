@@ -267,10 +267,10 @@ const fullSentence = `${hero.headlineStart} ${words.slice(0, -1).join(', ')} and
   .portrait {
     position: relative;
     z-index: 1;
-    border-radius: 44% 56% 48% 52% / 40% 42% 58% 60%;
+    /* Upright and nearly even, so the photo sits straight */
+    border-radius: 50% 50% 47% 53% / 44% 44% 56% 56%;
     overflow: hidden;
     border: 3px solid var(--dark);
-    rotate: 2deg;
   }
   .portrait :global(.frame) {
     border-radius: 0;

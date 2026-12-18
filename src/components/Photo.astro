@@ -16,6 +16,8 @@ interface Props {
   ratio?: string; // e.g. "4 / 5"
   sizes?: string;
   eager?: boolean;
+  /** Widths to generate; wide banners need bigger ones */
+  widths?: number[];
 }
 const {
   file,
@@ -25,6 +27,7 @@ const {
   ratio = '4 / 3',
   sizes = '(min-width: 64rem) 400px, 100vw',
   eager = false,
+  widths = [400, 700, 1000, 1400],
 } = Astro.props;
 const img = getPhoto(file);
 ---
@@ -36,7 +39,7 @@ const img = getPhoto(file);
         src={img}
         alt={stripPH(alt)}
         formats={['avif', 'webp']}
-        widths={[400, 700, 1000, 1400].filter((w) => w <= img.width)}
+        widths={widths.filter((w) => w <= img.width)}
         sizes={sizes}
         loading={eager ? 'eager' : 'lazy'}
         fetchpriority={eager ? 'high' : undefined}

@@ -12,18 +12,20 @@ const a = site.about;
 <Base title={a.title} description={a.description}>
   <PageHeader title={a.heading} compact doodle="hand-waving" tone="butter" />
 
+  <div class="banner">
+    <Photo
+      file={a.portrait.file}
+      alt={a.portrait.alt}
+      ratio="21 / 9"
+      drawing="portrait"
+      sizes="100vw"
+      widths={[640, 1000, 1400, 2000, 2800]}
+      eager
+    />
+  </div>
+
   <div class="wrap">
     <section class="intro" aria-label={a.heading}>
-      <div class="portrait">
-        <Photo
-          file={a.portrait.file}
-          alt={a.portrait.alt}
-          ratio="4 / 5"
-          drawing="portrait"
-          sizes="(min-width: 56rem) 360px, 100vw"
-          eager
-        />
-      </div>
       <div class="bio">
         {a.bio.map((p) => (
           <T as="p" text={p} />
@@ -84,26 +86,31 @@ const a = site.about;
     flex: none;
     width: 2.75rem;
   }
-  .intro {
-    display: grid;
-    gap: var(--space-6);
-    padding-top: var(--space-8);
-    align-items: start;
+  /* Edge-to-edge night view under the page title */
+  .banner :global(.frame) {
+    border-radius: 0;
+    border-bottom: 2px solid var(--dark);
   }
-  .portrait {
-    max-width: 22rem;
+  .banner :global(img) {
+    object-position: 50% 40%;
+  }
+  @media (max-width: 40rem) {
+    /* Phones: taller crop, kept on Aryan (right of centre) */
+    .banner :global(.frame) {
+      aspect-ratio: 4 / 3 !important;
+    }
+    .banner :global(img) {
+      object-position: 64% 40%;
+    }
+  }
+  .intro {
+    padding-top: var(--space-7);
   }
   .bio {
     display: grid;
     gap: var(--space-4);
     max-width: var(--measure);
     font-size: var(--fs-lead);
-  }
-  @media (min-width: 56rem) {
-    .intro {
-      grid-template-columns: 22rem minmax(0, 1fr);
-      gap: var(--space-8);
-    }
   }
 
   h2 {
