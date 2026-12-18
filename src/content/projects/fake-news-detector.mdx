@@ -1,0 +1,98 @@
+---
+title: 'Fake News Detector'
+kind: 'Course project'
+dates: 'Jan – May 2025'
+outcome: 'A web app that checks whether a news article looks fake, backed by an ontology I designed that describes articles, their sources and the models that judged them.'
+summary: 'A web app that flags fake news with four machine learning models, plus an ontology I designed in Protégé to describe articles, sources and predictions.'
+tags: ['Machine learning', 'Ontology', 'Team project']
+meta:
+  - label: 'Team'
+    value: '4 students'
+  - label: 'My part'
+    value: 'Designed the ontology in Protégé (OWL, RDFS); worked on data cleaning, model training, backend and frontend'
+  - label: 'Tools'
+    value: 'Python, scikit-learn, Flask, Protégé, OWL, RDF, rdflib'
+  - label: 'Built on'
+    value: "Kapil Singh Negi's open-source Fake-News-Detection code"
+figures:
+  - value: '44,898'
+    label: 'news articles'
+  - value: '4'
+    label: 'models compared'
+order: 7
+tone: peach
+doodle: question-bubble
+next: qala
+---
+
+## The short version
+
+- **The idea:** Paste in a news article and get a quick check on whether it looks fake.
+- **What we built:** A small web app. Behind it, four machine learning models each give their own verdict, and an **ontology** gives the system a clear map of what an article, an author, a publisher and a prediction are.
+- **My main part:** I designed that ontology in Protégé.
+- **What I'd question now:** The models scored about 99%, which is too good. A closer look at the data shows why.
+
+## The app
+
+You paste an article's text into a box and press **Analyze**. The app cleans the text, turns it into numbers and asks four models: logistic regression, a decision tree, gradient boosting and a random forest. It shows all four answers side by side, so you can see when they disagree instead of trusting one.
+
+The machine learning code started from Kapil Singh Negi's open-source [Fake-News-Detection](https://github.com/kapilsinghnegi/Fake-News-Detection) project on GitHub. We built a Flask web app around it, saved the trained models so the app starts quickly, and added the ontology.
+
+## The ontology
+
+A model's answer on its own is just "fake" or "not fake". An ontology is a shared vocabulary that says what things exist and how they relate, so a computer can reason about them. I designed ours in **Protégé** using OWL and RDFS.
+
+<Steps
+  label="What the ontology describes"
+  items={[
+    {
+      big: 'Article',
+      title: 'news article',
+      text: 'its title, full text, subject and date. Each one is a true or a fake article.',
+    },
+    { big: 'Who', title: 'author and publisher', text: 'who wrote it and who put it out' },
+    { big: 'Verdict', title: 'prediction', text: 'the label a model gave the article' },
+    {
+      big: 'Model',
+      title: 'which model',
+      text: 'logistic regression, decision tree, gradient boosting or random forest',
+    },
+  ]}
+/>
+
+The links between them are what make it useful: an article **has an author**, **has a publisher** and **has a prediction**, and every prediction **was made by** a particular model. That means you can ask questions like "which publishers have the most articles flagged as fake?" or "which model called this one?" instead of only reading a single label.
+
+We then filled it with real articles from the dataset, 10 fake and 10 true, using a short Python script with rdflib, each one linked to its author, publisher and prediction.
+
+## How well the models did
+
+We trained on a public set of 44,898 news articles (23,481 fake, 21,417 true) and tested on a quarter we kept aside.
+
+| Model                 | Test articles labelled right |
+| --------------------- | ---------------------------- |
+| **Gradient boosting** | **99.5%**                    |
+| Decision tree         | 99.5%                        |
+| Random forest         | 99.1%                        |
+| Logistic regression   | 98.4%                        |
+
+All four were close, and all were very high.
+
+## Looking back: too good to be true
+
+Real fake-news detection is hard, so 99% should make anyone suspicious. Going back to the data, I found a likely reason:
+
+<Callout title="The shortcut">
+  In this dataset, 21,234 of the 21,417 true articles mention **"(Reuters)"** in their first lines, because
+  they all come from Reuters. Only 3 of the 23,481 fake articles do. A model can score very well just by
+  spotting that one word, without understanding anything about truth.
+</Callout>
+
+So the models may have learned "sounds like Reuters" rather than "is true". A fake article written in a wire-service style could fool them, and a true article from a small local paper could be called fake. If I did it again, I would:
+
+- **Remove source tags** like "(Reuters)" and city datelines before training.
+- **Test on news from other sources** that the models never saw.
+- **Use the ontology for this.** It already stores the publisher, so it could flag when a verdict depends on who published an article rather than what it says.
+
+## What I took from it
+
+Looking back, it connects to what I care about in HCI: **a confident number on a screen can be wrong for reasons the user can't see.** Showing all four models' answers, and knowing where the data came from, gives people something to check instead of something to blindly trust.

@@ -423,7 +423,8 @@
         "title": "Fake News Detector",
         "org": "Course project, team of 4",
         "dates": "Jan – May 2025",
-        "text": "Built a full-stack web app combining OWL ontology reasoning with ML classification. Designed the ontology in Protégé using OWL and RDFS and contributed to data preprocessing, model training, backend and frontend."
+        "text": "Built a full-stack web app combining OWL ontology reasoning with ML classification. Designed the ontology in Protégé using OWL and RDFS and contributed to data preprocessing, model training, backend and frontend.",
+        "href": "/projects/fake-news-detector/"
       }
     ]
   },

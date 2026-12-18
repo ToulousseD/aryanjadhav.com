@@ -3,7 +3,7 @@ title: '2D Tile-Based Adventure Game'
 kind: 'Side project'
 dates: 'Jul 2025'
 outcome: 'A top-down adventure game in plain Java, with a scrolling world of 50 by 50 tiles, a walking hero and a steady 60 frames a second.'
-summary: 'A top-down adventure game built from scratch in Java, with a scrolling tile world, sprite animation and collision detection.'
+summary: "A top-down adventure game in plain Java, built by following RyiSnow's tutorial series, with a scrolling tile world, sprite animation and collision detection."
 tags: ['Game', 'Java']
 meta:
   - label: 'Made'
@@ -12,6 +12,8 @@ meta:
     value: 'Java, Swing, Graphics2D'
   - label: 'Built'
     value: 'Without a game engine'
+  - label: 'Learned from'
+    value: "RyiSnow's Java 2D game tutorial"
 figures:
   - value: '50×50'
     label: 'tile world'
@@ -27,10 +29,12 @@ next: digit-recognition
 
 A small top-down adventure game, built in plain Java without a game engine. You walk a hero around a world of grass, sand, water, trees and walls, with keys, doors, chests and boots placed around it.
 
+I built it by following RyiSnow's [How to Make a 2D Game in Java](https://www.youtube.com/@RyiSnow) series on YouTube. The structure of the game and the way it works come from that series.
+
 ## The pieces
 
 <SpriteGrid
-  caption="The game's sprites, each 16 by 16 pixels, shown four times bigger."
+  caption="The game's sprites, each 16 by 16 pixels, shown four times bigger. The game follows RyiSnow's tutorial series."
   items={[
     { src: '/projects/tile-game/hero-down-1.png', label: 'Hero, step 1' },
     { src: '/projects/tile-game/hero-down-2.png', label: 'Hero, step 2' },
@@ -71,7 +75,7 @@ Before the hero moves, the game checks whether their next position would overlap
 
 ### Drawing it all
 
-Everything is drawn with Java's own Swing and Graphics2D, with no game libraries. That meant handling the drawing order, the timing and the input myself.
+Everything is drawn with Java's own Swing and Graphics2D, with no game libraries. So the game has to handle the drawing order, the timing and the input itself.
 
 ## What I took from it
 

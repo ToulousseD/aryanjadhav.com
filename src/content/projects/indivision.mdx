@@ -12,6 +12,8 @@ meta:
     value: 'Dr. Preety Singh'
   - label: 'Team'
     value: '5 students'
+  - label: 'My part'
+    value: 'Contributed 200 of the 2,500 photos; ran the attention-head study with one teammate'
   - label: 'Models'
     value: 'ResNet-18, Vision Transformer (ViT-Base/16), Stable Diffusion v1.5 with LoRA'
 figures:
@@ -63,7 +65,7 @@ When training a model, you can show it changed copies of each photo: rotated, re
 
 ## Experiment 2: attention surgery
 
-A Vision Transformer looks at an image through 144 small "attention heads", 12 in each of its 12 layers. Do they all pull their weight? We trained one on IndiVision until it got **87.8%** of new photos right. Then we switched off one head at a time, 144 times, and measured how much worse it got.
+A Vision Transformer looks at an image through 144 small "attention heads", 12 in each of its 12 layers. Do they all pull their weight? We trained one on IndiVision until it got **87.8%** of new photos right. Then we switched off one head at a time, 144 times, and measured how much worse it got. This was my part of the project, which I did with one teammate.
 
 <BarChart
   max={90}
