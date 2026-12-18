@@ -1,0 +1,55 @@
+---
+/** A row of small pixel-art sprites, drawn large with hard pixel edges. Files live in public/. */
+interface Props {
+  items: { src: string; label: string }[];
+  caption: string;
+}
+const { items, caption } = Astro.props;
+---
+
+<figure class="sprites">
+  <ul>
+    {items.map((it) => (
+      <li>
+        <img src={it.src} alt="" width="16" height="16" loading="lazy" decoding="async" />
+        <span>{it.label}</span>
+      </li>
+    ))}
+  </ul>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .sprites {
+    margin-block: var(--space-6);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: var(--space-3);
+    list-style: none;
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  li {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
+    text-align: center;
+    font-size: var(--fs-small);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  img {
+    width: 64px;
+    height: 64px;
+    image-rendering: pixelated;
+  }
+  figcaption {
+    margin-top: var(--space-2);
+    color: var(--ink2);
+    font-size: var(--fs-small);
+  }
+</style>

@@ -9,21 +9,23 @@ import Toc from '../components/Toc.astro';
 import T from '../components/T.astro';
 import Doodle from '../components/Doodle.astro';
 import { render, getEntry } from 'astro:content';
-import { site, stripPH, isPlaceholder, projectHref, type Project } from '../lib/content';
+import { site, stripPH, isPlaceholder, projectHref, type Page } from '../lib/content';
 import { mdxComponents } from '../components/blocks';
 
 interface Props {
-  entry: Project;
+  entry: Page;
 }
 const { entry } = Astro.props;
 const d = entry.data;
 const { Content, headings } = await render(entry);
-const next = (await getEntry(d.next as any)) as Project;
+const next = (await getEntry(d.next as any)) as Page;
 const cs = site.caseStudy;
-const isResearch = entry.collection === 'research';
-const back = isResearch
-  ? { label: cs.backLabelResearch, href: '/research/' }
-  : { label: cs.backLabel, href: '/work/' };
+const back =
+  entry.collection === 'research'
+    ? { label: cs.backLabelResearch, href: '/research/' }
+    : entry.collection === 'projects'
+      ? { label: cs.backLabelProjects, href: '/projects/' }
+      : { label: cs.backLabel, href: '/work/' };
 const description = isPlaceholder(d.summary) ? `${d.title}. ${d.kind}, ${d.dates}.` : stripPH(d.summary);
 ---
 

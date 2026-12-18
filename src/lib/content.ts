@@ -12,9 +12,11 @@ export const isPlaceholder = (s: string | undefined | null) => !!s && s.startsWi
 export const stripPH = (s: string) => (isPlaceholder(s) ? s.slice(PH_PREFIX.length) : s);
 
 export type Project = CollectionEntry<'work'> | CollectionEntry<'research'>;
+/** Any page built from the case study template, other projects included. */
+export type Page = Project | CollectionEntry<'projects'>;
 
 /** URL of a case study or research page. */
-export const projectHref = (p: Project) => `/${p.collection}/${p.id}/`;
+export const projectHref = (p: Page) => `/${p.collection}/${p.id}/`;
 
 /** Meta line such as "Case study · May – Jul 2026". */
 export const projectMeta = (p: Project) => `${p.data.kind} · ${p.data.dates}`;
@@ -31,7 +33,7 @@ export async function getProjects(ids: string[]): Promise<Project[]> {
   return out;
 }
 
-export async function getSorted<C extends 'work' | 'research'>(c: C) {
+export async function getSorted<C extends 'work' | 'research' | 'projects'>(c: C) {
   const all = await getCollection(c);
   return all.sort((a, b) => a.data.order - b.data.order);
 }

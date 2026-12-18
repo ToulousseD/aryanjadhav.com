@@ -130,6 +130,9 @@ const fullSentence = `${hero.headlineStart} ${words.slice(0, -1).join(', ')} and
         </li>
       ))}
     </ul>
+    <p class="more-all">
+      <a href={h.moreProjects.allHref}>{h.moreProjects.allLabel}</a>
+    </p>
   </section>
 </Base>
 
@@ -504,5 +507,9 @@ const fullSentence = `${hero.headlineStart} ${words.slice(0, -1).join(', ')} and
   }
   .more-list a:hover svg {
     transform: translateX(6px);
+  }
+  .more-all {
+    margin-top: var(--space-4);
+    font-weight: 700;
   }
 </style>

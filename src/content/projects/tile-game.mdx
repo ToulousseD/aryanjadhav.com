@@ -1,0 +1,78 @@
+---
+title: '2D Tile-Based Adventure Game'
+kind: 'Side project'
+dates: 'Jul 2025'
+outcome: 'A top-down adventure game in plain Java, with a scrolling world of 50 by 50 tiles, a walking hero and a steady 60 frames a second.'
+summary: 'A top-down adventure game built from scratch in Java, with a scrolling tile world, sprite animation and collision detection.'
+tags: ['Game', 'Java']
+meta:
+  - label: 'Made'
+    value: 'July 2025'
+  - label: 'Tools'
+    value: 'Java, Swing, Graphics2D'
+  - label: 'Built'
+    value: 'Without a game engine'
+figures:
+  - value: '50×50'
+    label: 'tile world'
+  - value: '60'
+    label: 'frames a second'
+order: 5
+tone: lime
+doodle: sparkle
+next: digit-recognition
+---
+
+## The short version
+
+A small top-down adventure game, built in plain Java without a game engine. You walk a hero around a world of grass, sand, water, trees and walls, with keys, doors, chests and boots placed around it.
+
+## The pieces
+
+<SpriteGrid
+  caption="The game's sprites, each 16 by 16 pixels, shown four times bigger."
+  items={[
+    { src: '/projects/tile-game/hero-down-1.png', label: 'Hero, step 1' },
+    { src: '/projects/tile-game/hero-down-2.png', label: 'Hero, step 2' },
+    { src: '/projects/tile-game/hero-left-1.png', label: 'Hero, side 1' },
+    { src: '/projects/tile-game/hero-left-2.png', label: 'Hero, side 2' },
+    { src: '/projects/tile-game/key.png', label: 'Key' },
+    { src: '/projects/tile-game/door.png', label: 'Door' },
+    { src: '/projects/tile-game/chest.png', label: 'Chest' },
+    { src: '/projects/tile-game/boots.png', label: 'Boots' },
+    { src: '/projects/tile-game/grass-1.png', label: 'Grass' },
+    { src: '/projects/tile-game/flowers.png', label: 'Flowers' },
+    { src: '/projects/tile-game/bushes.png', label: 'Bushes' },
+    { src: '/projects/tile-game/sand.png', label: 'Sand' },
+    { src: '/projects/tile-game/earth.png', label: 'Earth' },
+    { src: '/projects/tile-game/water.png', label: 'Water' },
+    { src: '/projects/tile-game/tree.png', label: 'Tree' },
+    { src: '/projects/tile-game/wall.png', label: 'Wall' },
+  ]}
+/>
+
+## How it works
+
+### A steady heartbeat
+
+Every game runs a loop: read the keys, move things, draw the screen, repeat. If the loop just runs as fast as it can, the game speeds up on a fast computer and crawls on a slow one. Mine is held to **60 rounds a second**, which keeps movement smooth and the same on any machine.
+
+### A world bigger than the screen
+
+The world is a grid of **50 by 50 tiles**, much bigger than the screen. The camera follows the hero, so the world scrolls past as you walk.
+
+### Walking that looks like walking
+
+The hero has two frames for each direction and swaps between them as you move, so they look like they're taking steps. Movement works in **8 directions**, including diagonals.
+
+### Not walking through walls
+
+Before the hero moves, the game checks whether their next position would overlap a solid tile. The checks are **pixel-perfect**, so the hero stops right at the edge of a wall instead of a few pixels early or late.
+
+### Drawing it all
+
+Everything is drawn with Java's own Swing and Graphics2D, with no game libraries. That meant handling the drawing order, the timing and the input myself.
+
+## What I took from it
+
+Games are the most honest test of an interface: if the controls feel even a little off, players notice straight away. Getting the timing and the collisions right taught me how much "feel" comes from small details nobody sees, which is the same thing I find in screen design.

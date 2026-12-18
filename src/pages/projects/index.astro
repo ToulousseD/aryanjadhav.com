@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { site, getSorted, projectHref } from '../../lib/content';
+
+const p = site.projects;
+const entries = await getSorted('projects');
+---
+
+<Base title={p.title} description={p.description}>
+  <PageHeader title={p.title} intro={p.intro} compact doodle="lightbulb" tone="butter" />
+
+  <div class="wrap">
+    <ul class="list">
+      {entries.map((e) => (
+        <li>
+          <a href={projectHref(e)}>
+            <span class="title">{e.data.title}</span>
+            <span class="meta-line">
+              {e.data.kind} · {e.data.dates}
+            </span>
+            <span class="text">{e.data.summary}</span>
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <p class="more">
+      {p.moreLine} <a href="/work/">{p.workLinkLabel}</a> · <a href="/research/">{p.researchLinkLabel}</a>
+    </p>
+  </div>
+</Base>
+
+<style>
+  .list {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-7);
+    border-top: 2px solid var(--dark);
+  }
+  .list li {
+    border-bottom: 1.5px solid var(--border-strong);
+  }
+  .list a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-1) var(--space-5);
+    align-items: center;
+    padding-block: var(--space-5);
+    text-decoration: none;
+    color: var(--dark);
+  }
+  .list svg {
+    grid-row: 1 / span 3;
+    grid-column: 2;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--main);
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .title {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .text {
+    max-width: var(--measure);
+    color: var(--ink2);
+  }
+  .list a:hover .title {
+    color: var(--main);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+  .list a:hover svg {
+    transform: translateX(6px);
+  }
+  .more {
+    margin-top: var(--space-7);
+    font-weight: 700;
+  }
+</style>

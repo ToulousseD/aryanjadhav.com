@@ -1,0 +1,101 @@
+---
+title: 'IndiVision: teaching AI about Indian festivals'
+kind: 'Computer vision project'
+dates: 'Jan – May 2026'
+outcome: 'We built a set of 2,500 photos of Indian festivals, then used it to open up three AI models and see what they really rely on.'
+summary: 'Most photos used to train AI come from the West. We made a set of 2,500 photos of Indian festivals, then tested which parts of the model really matter.'
+tags: ['Computer vision', 'Dataset', 'Team project']
+meta:
+  - label: 'Course'
+    value: 'Deep Learning for Computer Vision, LNMIIT'
+  - label: 'Supervisor'
+    value: 'Dr. Preety Singh'
+  - label: 'Team'
+    value: '5 students'
+  - label: 'Models'
+    value: 'ResNet-18, Vision Transformer (ViT-Base/16), Stable Diffusion v1.5 with LoRA'
+figures:
+  - value: '2,500'
+    label: 'festival photos'
+  - value: '87.8%'
+    label: 'right with the transformer'
+order: 3
+tone: peach
+doodle: dhol
+next: green-hydrogen
+---
+
+## The short version
+
+- **The problem:** The big photo sets that AI learns from, like ImageNet and COCO, are mostly Western. So AI often gets Indian scenes wrong: dense crowds, changing light, and rituals it has never seen.
+- **What we made:** IndiVision, a set of 2,500 photos of 10 Indian festivals, labelled with clear rules.
+- **What we learned:** We used it for three experiments. Which photo tricks help a model learn? Which parts of a transformer actually matter? And how hard should you push an image generator to follow your prompt?
+
+## The dataset
+
+We picked 10 festivals and collected 250 photos of each: Christmas, Diwali, Durga Puja, Eid, Ganesh Chaturthi, Holi, Independence Day, Janmashtami, Lohri and Pongal. The photos came from public festival videos on YouTube, a public Kaggle set, web searches and our own cameras. Every photo was resized to 512 × 512 pixels, with padding so nothing got squashed.
+
+### Clear rules for labels
+
+A festival photo can be messy. Is that a Holi crowd or a Ganesh Chaturthi procession? Both have colour and crowds. So we wrote rules first:
+
+- **One label per photo:** the festival that's most clearly visible.
+- **Show, don't guess:** decorations, rituals or idols must be clear. A crowd with no festival signs is left out.
+- **Tricky pairs get a tie-breaker.** For Ganesh Chaturthi, the idol must be in the photo.
+- **Two people, same photos.** Two of us labelled the same 500 photos on our own, then talked through every disagreement and sharpened the rules. Only then did we split up the rest.
+
+We also blurred faces in close-up crowd shots, used only public photos and videos, and noted where each photo came from.
+
+## Experiment 1: which photo tricks help?
+
+When training a model, you can show it changed copies of each photo: rotated, recoloured, cropped, or with a patch rubbed out. The idea is to teach the model what doesn't matter. We trained the same model (ResNet-18) with each trick, then tested it on clean photos and on blurred ones.
+
+<Findings
+  items={[
+    'Changing the colour and brightness worked best, on clean and blurred photos alike. Festival photos vary a lot in light, so the model learned to look past it.',
+    'Random cropping lost a little on clean photos but held up better under blur. It pushed the model to use small, telling details.',
+    'Rotation did worst. Festival scenes have a clear up and down, so tilted photos taught the model things that never happen.',
+    'Rubbing out patches was mixed: sometimes it hid exactly the part that told festivals apart.',
+  ]}
+/>
+
+**The lesson:** a photo trick helps only if it matches how real photos vary. There's no trick that's good everywhere.
+
+## Experiment 2: attention surgery
+
+A Vision Transformer looks at an image through 144 small "attention heads", 12 in each of its 12 layers. Do they all pull their weight? We trained one on IndiVision until it got **87.8%** of new photos right. Then we switched off one head at a time, 144 times, and measured how much worse it got.
+
+<BarChart
+  max={90}
+  tableCaption="How many attention heads fell into each importance group"
+  labelHeader="Group"
+  valueHeader="Heads"
+  scale="Number of heads, out of 144"
+  rows={[
+    { label: 'Important (2.5+ points lost)', value: 11, display: '11', hi: true },
+    { label: 'Somewhat (0.5–2.5 points)', value: 84, display: '84' },
+    { label: 'Barely (under 0.5 points)', value: 49, display: '49' },
+  ]}
+/>
+
+<Findings
+  items={[
+    'Only 11 heads, 7.6%, really mattered. Switching off the most important one (layer 1, head 11) cost 4.2 points.',
+    'All 10 most important heads were in the first two layers. These early layers pick up colour and texture, which is exactly what tells Holi from Diwali.',
+    'About a third of the heads barely mattered. Switching off a few even helped a little, so the model is bigger than it needs to be.',
+  ]}
+/>
+
+That means you could trim the model and keep it nearly as good, and you can see which parts do the real work. Both matter if you want AI that's cheaper and easier to explain.
+
+## Experiment 3: how hard to push an image generator
+
+Image generators like Stable Diffusion have a dial called **guidance**. Turn it up and the picture follows your prompt more closely. Turn it too far and pictures get oversaturated and start to look alike. We tested five settings (1, 5, 10, 15 and 20) on an off-the-shelf model, and on one we fine-tuned on IndiVision using LoRA, a cheap way to teach a model new things.
+
+- **Fine-tuning helped.** The fine-tuned model drew festival colours and decorations more faithfully, and followed prompts well even at low settings.
+- **The sweet spot was about 8 to 10** for most prompts. Past 15, artefacts climbed fast.
+- **It depends on the prompt.** A single glowing diya needs little push. A crowded Holi street or a detailed Durga Puja pandal needs more. An oil-painting style does better with less, to keep it creative.
+
+## What I took from it
+
+Who's in the training photos decides who the AI works for. A small, carefully labelled set made the gap concrete, and opening up the model showed which parts carry the weight. Both feed into my HCI question of **when people should trust what an AI tells them**.

@@ -13,6 +13,7 @@ import ScreePlot from './ScreePlot.astro';
 import Steps from './Steps.astro';
 import FactorSplit from './FactorSplit.astro';
 import SurveyCard from './SurveyCard.astro';
+import SpriteGrid from './SpriteGrid.astro';
 
 export const mdxComponents = {
   PH,
@@ -27,6 +28,7 @@ export const mdxComponents = {
   Steps,
   FactorSplit,
   SurveyCard,
+  SpriteGrid,
   table: Table,
   h2: H2,
 };

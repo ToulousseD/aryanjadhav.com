@@ -1,0 +1,83 @@
+---
+title: 'Handwritten Digit Recognition'
+kind: 'Machine learning project'
+dates: 'May 2025'
+outcome: 'I trained two small neural networks to read handwritten digits. Adding one hidden layer took them from 92.6% to 98.1% right.'
+summary: 'Two neural networks that read handwritten digits from the MNIST set. One hidden layer took accuracy from 92.6% to 98.1%.'
+tags: ['Machine learning', 'Neural networks']
+meta:
+  - label: 'Made'
+    value: 'May 2025'
+  - label: 'Data'
+    value: 'MNIST, 70,000 handwritten digits'
+  - label: 'Tools'
+    value: 'Python, TensorFlow, Keras, scikit-learn, Matplotlib, Seaborn'
+  - label: 'Video'
+    value: 'Walkthrough on YouTube'
+figures:
+  - value: '98.1%'
+    label: 'of new digits read right'
+order: 6
+tone: sky
+doodle: pencil
+next: qala
+---
+
+## The short version
+
+- **The task:** Look at a small picture of a handwritten digit and say which one it is, 0 to 9.
+- **What I did:** I explored the data, then built two networks: the simplest possible one, and one with a single hidden layer. Then I looked closely at where the better one went wrong.
+- **The result:** The simple one got **92.6%** of new digits right. The one with a hidden layer got **98.1%**.
+
+I also made a video walking through it: [Handwritten Digit Recognition Using Machine Learning](https://www.youtube.com/watch?v=bpofPn-VzbU), on YouTube.
+
+## The data
+
+MNIST is a classic set of handwritten digits: 60,000 to learn from and 10,000 kept aside for testing. Each one is a 28 by 28 picture in shades of grey. I scaled every pixel to between 0 and 1 so the network learns more easily, checked that all ten digits appear about equally often, and plotted the test digits with t-SNE, which squashes each picture down to a dot on a map. Most digits formed their own clusters. Two groups overlapped: 4, 7 and 9, and 3, 5 and 8. Some of the network's later mistakes came from those groups, like a 4 read as a 9 and a 5 read as a 3.
+
+## Two networks
+
+<Steps
+  variant="phases"
+  label="The two networks"
+  items={[
+    {
+      title: 'The simplest one',
+      text: 'Each of the 784 pixels connects straight to 10 outputs, one per digit.',
+      points: ['No hidden layer', 'Sigmoid outputs', '92.6% right on test digits'],
+    },
+    {
+      title: 'One hidden layer',
+      text: 'The pixels first feed 128 units in the middle, then the 10 outputs.',
+      points: ['128 ReLU units', 'Softmax outputs', '98.1% right on test digits'],
+    },
+  ]}
+/>
+
+<BarChart
+  min={0.8}
+  max={1}
+  tableCaption="Share of the 10,000 test digits each network read correctly"
+  labelHeader="Network"
+  valueHeader="Accuracy"
+  scale="Share of test digits read right"
+  rows={[
+    { label: 'Simplest (no hidden layer)', value: 0.9255, display: '92.6%' },
+    { label: 'One hidden layer of 128', value: 0.981, display: '98.1%', hi: true },
+  ]}
+/>
+
+The simple network can only draw straight lines between digits. The hidden layer lets the network combine strokes into shapes, like "a loop on top of a line", which is what tells a 9 from a 4.
+
+## Where it went wrong
+
+The better network was strong on every digit, scoring between 97% and 99% on each. The **8** was the hardest. Of the first nine digits it got wrong, three were 8s it read as 2s, and the others were a 2 read as a 3, a 2 as a 7, a 4 as a 2, a 4 as a 9, a 5 as a 3 and a 6 as a 0. Many of them are hard for a person too: squashed, broken or written at a steep slant.
+
+## Looking back
+
+- **I trained for too long.** I ran 100 rounds of training. The better network ended at 100% on its training digits but 98.1% on test digits, and its error on test digits was far higher than on training ones. It had started memorising. Holding back some digits to check on during training, and stopping when they stop improving, would fix that.
+- **Pictures have shape.** Flattening each picture into a row of 784 numbers throws away which pixels sit next to each other. A convolutional network keeps that, and usually does better.
+
+## What I took from it
+
+The lesson I keep coming back to is the one from the mistakes: a model can be 98% right and still fail in ways that look reasonable. Showing _why_ it was unsure matters as much as the score.

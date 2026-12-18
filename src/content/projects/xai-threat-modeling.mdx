@@ -1,0 +1,159 @@
+---
+title: 'Catching attacks on factory sensors, and saying why'
+kind: 'Research project'
+dates: 'Jan – May 2026'
+outcome: 'A model that spots attacks on a water plant, says which sensor looks wrong and what kind of attack it might be, and still works when the attacker knows it is there.'
+summary: "We taught a model to catch attacks on a water plant's sensors. It also says what kind of attack each one looks like, so a person can check."
+tags: ['Explainable AI', 'Security', 'Team project']
+meta:
+  - label: 'Supervisor'
+    value: 'Dr. Ashish Kumar Dwivedi, LNMIIT'
+  - label: 'Team'
+    value: '5 students'
+  - label: 'Data'
+    value: 'SWaT water treatment dataset, iTrust, SUTD'
+  - label: 'Methods'
+    value: 'LSTM autoencoder with attention, STRIDE threat mapping, PGD attacks, adversarial training'
+figures:
+  - value: '96%'
+    label: 'of readings judged right'
+  - value: '86%'
+    label: 'of attacks caught'
+order: 2
+tone: lilac
+doodle: warning
+next: indivision
+---
+
+## The short version
+
+- **The problem:** Water plants, power grids and factories are run by computers. If someone hacks them, people can get hurt. In 2021, an attacker broke into a water plant in Oldsmar, Florida, and changed the chemical levels from far away.
+- **What we built:** A model that watches a water plant's sensors and raises an alert when something looks wrong. It doesn't just say "attack." It says which sensor looks off, when it started, and what kind of attack it looks like, so a person can check it.
+- **The twist:** We then played the attacker. A clever attacker can nudge the readings just enough to hide. We showed that this works on our first model, then trained a tougher one that it doesn't work on.
+
+## Why "saying why" matters
+
+Most attack detectors are black boxes. They raise an alarm but can't say why, so the person on duty has to guess where to look. That's slow, and in a water plant, slow is dangerous.
+
+Security teams already use a checklist called **STRIDE** to think about threats. It has six kinds: faking a reading (Spoofing), changing a command (Tampering), hiding your tracks (Repudiation), leaking data (Information disclosure), jamming the system (Denial of service) and taking control you shouldn't have (Elevation of privilege). But STRIDE is used on paper, while a system is being designed. It doesn't watch anything live.
+
+We wanted both: a detector that watches live, and explains each alert in the words security teams already use.
+
+## The data
+
+We used **SWaT**, a real test water plant in Singapore built for security research. It cleans water in six stages, and every second it records 51 readings: water flow, tank levels, valves, pumps, chemical sensors and pressure.
+
+<Steps
+  label="The SWaT dataset"
+  items={[
+    { big: '1.4M+', title: 'seconds of readings', text: 'about 16 days of the plant running' },
+    { big: '51', title: 'sensors and switches', text: 'flow, level, valves, pumps, chemicals, pressure' },
+    { big: '36', title: 'staged attacks', text: 'across all six stages of the plant' },
+    { big: '3.8%', title: 'of readings are attacks', text: 'so attacks are rare, like in real life' },
+  ]}
+/>
+
+## How it works
+
+<Steps
+  variant="phases"
+  label="From readings to an explained alert"
+  items={[
+    {
+      title: 'Learn normal',
+      text: 'The model only ever sees the plant working normally. It learns to rebuild 50 seconds of readings at a time.',
+    },
+    {
+      title: 'Spot the odd one',
+      text: "If it can't rebuild a stretch well, something is unusual. The cut-off is set from normal data: the worst 3% of normal mistakes.",
+    },
+    {
+      title: 'Say where and when',
+      text: 'It shows which sensors it rebuilt worst, and which seconds it paid most attention to.',
+    },
+    {
+      title: 'Name the threat',
+      text: 'Simple rules turn the kind of sensor into a STRIDE threat. A valve or pump that looks wrong points to Tampering.',
+    },
+  ]}
+/>
+
+### Why not a normal classifier?
+
+We started with XGBoost, a popular model that learns from labelled examples of attacks. It scored well, but it had two problems. It looks at each second on its own, so it misses how readings change over time. And it needs examples of attacks to learn from, which a real plant usually doesn't have.
+
+So we switched to an **autoencoder**: a model that learns to copy normal behaviour. It never needs to see an attack. Anything it can't copy well is suspicious. Ours uses LSTM layers, which are good with sequences, plus an **attention** layer that marks which moments in the window matter most.
+
+## What we found
+
+### It catches most attacks, with few false alarms
+
+Out of every 100 readings, the model judged 96 correctly. It caught 86% of attack readings, and only 2.4% of normal readings set off a false alarm.
+
+| What happened          | Count   | Share           |
+| ---------------------- | ------- | --------------- |
+| Attacks caught         | 46,974  | 86% of attacks  |
+| Attacks missed         | 7,647   | 14% of attacks  |
+| Normal, correctly left | 385,627 | 97.6% of normal |
+| False alarms           | 9,621   | 2.4% of normal  |
+
+Most missed attacks barely changed the plant, so they looked almost normal. Most false alarms came from short, harmless spikes in pressure or flow. Across every possible cut-off, the score separated attacks from normal very well (AUC = 0.997, where 1 is perfect).
+
+### It points to the right place
+
+For each alert, the model ranks the sensors that look most wrong. Across all attacks, two stood out: the flow into the reverse osmosis filter (FIT401, stage 4) and the level of the ultra-filtration tank (LIT301, stage 3). That matches where SWaT's attacks are aimed.
+
+Here is what one alert looked like:
+
+<Callout title="One alert, explained">
+  The flow sensor FIT401, the tank level LIT301 and the chemical sensor AIT201 look most wrong. Flow, level
+  and a chemical reading going wrong together looks like someone **faking sensor readings** (Spoofing),
+  possibly to hide a change (Tampering). The trouble starts around seconds 23 to 28 of the 50-second window.
+</Callout>
+
+### Most attacks were tampering or faking
+
+When we added up the threats the rules named, two kinds made up almost two thirds of them.
+
+<BarChart
+  max={25}
+  tableCaption="How often each STRIDE threat was named, across mapped attack instances"
+  labelHeader="Threat"
+  valueHeader="Times named"
+  scale="Times named, out of 66"
+  rows={[
+    { label: 'Tampering (changed commands)', value: 24, display: '24', hi: true },
+    { label: 'Spoofing (faked readings)', value: 18, display: '18', hi: true },
+    { label: 'Denial of service', value: 8, display: '8' },
+    { label: 'Elevation of privilege', value: 7, display: '7' },
+    { label: 'Information disclosure', value: 5, display: '5' },
+    { label: 'Repudiation (hidden tracks)', value: 4, display: '4' },
+  ]}
+/>
+
+## Playing the attacker
+
+A real attacker might know there's a detector. So they could change the plant **and** add tiny tweaks to the readings, just enough that the model rebuilds them well and stays quiet.
+
+We tested this with a standard attack called **PGD**. It takes 20 small steps, each nudging the readings in the direction that hides the attack best. We tried four sizes of nudge, from 1% to 10% of a sensor's range.
+
+| Size of nudge | First model        | Tougher model |
+| ------------- | ------------------ | ------------- |
+| 1%            | Still caught       | Still caught  |
+| 3%            | Still caught       | Still caught  |
+| 5%            | **Attacker hides** | Still caught  |
+| 10%           | **Attacker hides** | Still caught  |
+
+A 5% nudge was enough to hide a real attack from our first model. That's a small change.
+
+To fix it, we trained the model on a mix: 80% normal training, 20% practice against these tweaked readings. The balance mattered. When we tried an even split, the model got so relaxed about tweaks that it stopped catching real attacks too. With 80/20, it caught attacks at every nudge size we tested.
+
+## Limits
+
+- **The rules are hand-written.** They link sensor types to threats. They're easy to read, but they miss attacks that spread across stages in unusual ways.
+- **We assumed the attacker knows everything** about the model. Real attackers usually know less, which needs its own tests.
+- **One plant.** We only tested on SWaT. Other public datasets, like WADI and BATADAL, would show if it carries over.
+
+## What I took from it
+
+This project is the security side of the question I care about in my HCI work: **when should people trust an AI's warning?** An alarm that says which sensor, when, and what it might mean gives the operator something to check, instead of something to blindly obey or ignore.

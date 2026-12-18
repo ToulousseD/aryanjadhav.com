@@ -93,6 +93,9 @@ const scale = studies.filter((s) => !s.data.citation);
           ))}
         </ul>
         <T as="p" class="rp-text" text={p.text} />
+        <p class="rp-link">
+          <a href={p.href}>{r.projectLinkLabel}</a>
+        </p>
       </section>
     ))}
   </section>
@@ -275,6 +278,10 @@ const scale = studies.filter((s) => !s.data.citation);
     margin: 0 0.75rem 0.15rem;
     border-radius: 50%;
     background: var(--pop);
+  }
+  .rp-link {
+    margin-top: var(--space-3);
+    font-weight: 700;
   }
   .rp-text {
     margin-top: var(--space-5);

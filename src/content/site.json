@@ -125,14 +125,16 @@
         {
           "title": "Catching attacks on factory sensors, and saying why",
           "meta": "Research · 2026",
-          "href": "/research/#xai-threat-modeling"
+          "href": "/projects/xai-threat-modeling/"
         },
         {
           "title": "IndiVision: teaching AI about Indian festivals",
           "meta": "Team project · 2026",
-          "href": "/research/#indivision"
+          "href": "/projects/indivision/"
         }
-      ]
+      ],
+      "allLabel": "All projects",
+      "allHref": "/projects/"
     }
   },
   "work": {
@@ -204,11 +206,11 @@
           },
           {
             "label": "Attack spotting",
-            "href": "#xai-threat-modeling"
+            "href": "/projects/xai-threat-modeling/"
           },
           {
             "label": "IndiVision",
-            "href": "#indivision"
+            "href": "/projects/indivision/"
           }
         ]
       }
@@ -232,7 +234,8 @@
           }
         ],
         "chips": ["1.4 million+ readings", "36 attacks", "Right 96% of the time", "Caught 86% of attacks"],
-        "text": "I taught a model to catch attacks on a water plant's sensors. It also says what kind of attack each one looks like, so a person can check."
+        "text": "We taught a model to catch attacks on a water plant's sensors. It also says what kind of attack each one looks like, so a person can check.",
+        "href": "/projects/xai-threat-modeling/"
       },
       {
         "id": "indivision",
@@ -253,9 +256,18 @@
           "144 parts of the model tested",
           "Only 7.6% really mattered"
         ],
-        "text": "Most photos used to train AI come from the West. We made a set of 2,500 photos of Indian festivals, then tested which parts of the model really matter."
+        "text": "Most photos used to train AI come from the West. We made a set of 2,500 photos of Indian festivals, then tested which parts of the model really matter.",
+        "href": "/projects/indivision/"
       }
     ]
+  },
+  "projects": {
+    "title": "Projects",
+    "description": "Other projects by Aryan Jadhav: AI security, computer vision, energy, film and games.",
+    "intro": "Things I made or studied outside my HCI work: course projects, papers and side projects.",
+    "moreLine": "Looking for the design work?",
+    "workLinkLabel": "See work",
+    "researchLinkLabel": "See research"
   },
   "about": {
     "title": "About",
@@ -383,19 +395,29 @@
         "title": "Pandit, Not Bai: The Coloniality of Gender in Anvita Dutt’s Qala",
         "org": "CGSN course paper, team of 2",
         "text": "Co-wrote a 12-page analysis of the film Qala (2022), arguing that the lead’s breakdown reflects a colonial-modern reordering of who could inherit Hindustani music, rather than individual psychosis. Drew on María Lugones’s coloniality of gender, Aníbal Quijano, Nelson Maldonado-Torres and the history of the anti-nautch campaigns.",
-        "dates": "Nov 2026"
+        "dates": "Nov 2026",
+        "href": "/projects/qala/"
       },
       {
         "title": "Techno-Economic Analysis of India’s National Green Hydrogen Mission",
         "org": "Under Dr. Somnath Biswas, LNMIIT",
         "dates": "Jan – May 2026",
-        "text": "Conducted a sensitivity analysis of the Mission’s $1/kg target, modeling the levelized cost of hydrogen (LCOH) across 32 parameter combinations using IEA/IRENA methodology."
+        "text": "Conducted a sensitivity analysis of the Mission’s $1/kg target, modeling the levelized cost of hydrogen (LCOH) across 32 parameter combinations using IEA/IRENA methodology.",
+        "href": "/projects/green-hydrogen/"
       },
       {
         "title": "2D Tile-Based Adventure Game",
         "org": "Java, Swing, Graphics2D",
         "text": "Built a Java game with a Swing GUI, pixel-perfect collision detection, 8-directional sprite animation, a 50×50 tile world with a scrolling camera and a 60 FPS game loop.",
-        "dates": "Jul 2025"
+        "dates": "Jul 2025",
+        "href": "/projects/tile-game/"
+      },
+      {
+        "title": "Handwritten Digit Recognition",
+        "org": "Python, TensorFlow, Keras",
+        "text": "Trained two neural networks to read handwritten digits from the MNIST set of 70,000 images. A one-layer network got 92.6% right; adding a hidden layer of 128 units raised it to 98.1%.",
+        "dates": "May 2025",
+        "href": "/projects/digit-recognition/"
       },
       {
         "title": "Fake News Detector",
@@ -671,7 +693,8 @@
     "citationLabel": "Citation",
     "paperLinkLabel": "Read the paper",
     "paperLinkMissing": "PH: Link to the paper.",
-    "openFull": "Open full size"
+    "openFull": "Open full size",
+    "backLabelProjects": "All projects"
   },
   "notFound": {
     "title": "Page not found",

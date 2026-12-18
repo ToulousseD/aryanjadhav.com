@@ -91,7 +91,7 @@ const a = site.about;
         {a.projects.map((pr) => (
           <li class="lead-item no-photos">
             <div class="lead-text">
-              <h3>{pr.title}</h3>
+              <h3>{'href' in pr && pr.href ? <a href={pr.href}>{pr.title}</a> : pr.title}</h3>
               <p class="meta-line">{[pr.org, pr.dates].filter(Boolean).join(' · ')}</p>
               <p>{pr.text}</p>
             </div>

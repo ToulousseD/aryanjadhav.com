@@ -37,14 +37,26 @@ results:
 - **What we built:** A website that reads machine sensors, predicts five kinds of failure and warns the team.
 - **My part:** I designed the interface in Figma, built the live dashboard, and led how the whole system fits together.
 
+## Who it's for
+
+We wrote down who would use it before designing anything:
+
+- **Maintenance engineers** get the alerts and fix machines before they fail.
+- **Plant managers** watch the health of every machine, plan maintenance and assign engineers.
+- **An admin** looks after the model itself, retraining it when the machines or the data change.
+
+Each role sees a different amount: the admin can change everything, engineers see predictions and alerts, and operators see only the basic status.
+
 ## How it works
 
 1. **Readings come in:** air temperature, process temperature, rotation speed, torque and tool wear. For our project they came from a public practice dataset (AI4I 2020).
-2. **A model predicts trouble.** We trained a model (XGBoost) on that data. It also shows which readings pushed the risk up.
-3. **The dashboard raises an alert.**
+2. **A model predicts trouble.** We trained a model (XGBoost) on that data. It says whether a machine is at risk, which of five failures is coming (tool wear, too much heat, power, overstrain or a random fault), and how sure it is. It also shows which readings pushed the risk up.
+3. **The dashboard raises an alert** when the risk passes a line the team can set, for example 70%. Missing a real failure is worse than a false alarm, so we tuned for catching failures.
 4. **Someone acts.** They resolve it or report it, and it's saved to the history.
 
 We picked a model that can explain itself, on purpose. Research on maintenance tools ([Uçar et al., 2024](https://www.mdpi.com/2076-3417/14/2/898)) shows people trust a warning more when they can see why it was raised.
+
+We built it in rounds, showing a rough version early and improving it, because things like the alert line and the charts only became clear once we could try them.
 
 ## The design
 

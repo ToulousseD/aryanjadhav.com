@@ -89,4 +89,29 @@ const research = defineCollection({
   }),
 });
 
-export const collections = { work, research };
+/**
+ * Other projects: course work, side projects and papers outside HCI. Same page template as research,
+ * without a card drawing; listed on /projects/.
+ */
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/projects' }),
+  schema: z.object({
+    order: z.number(),
+    tone: tone.default('sky'),
+    doodle: doodle.default('pencil'),
+    title: z.string(),
+    kind: z.string(),
+    dates: z.string(),
+    outcome: z.string(),
+    summary: z.string(),
+    tags: z.array(z.string()).default([]),
+    meta,
+    figures: figures.default([]),
+    disclosure: z.string().optional(),
+    citation: z.string().optional(),
+    paperUrl: z.string().optional(),
+    next: reference('projects'),
+  }),
+});
+
+export const collections = { work, research, projects };

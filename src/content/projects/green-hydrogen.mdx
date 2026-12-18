@@ -1,0 +1,116 @@
+---
+title: 'Can India make green hydrogen for $1 a kilo?'
+kind: 'Course report'
+dates: 'Jan – May 2026'
+outcome: "I modelled the cost of green hydrogen in India across 32 combinations of machine cost, power price and running time. None of them reached the government's $1/kg target without subsidies."
+summary: "A cost analysis of India's National Green Hydrogen Mission. I tested 32 cost scenarios and found which input is really holding the $1/kg target back."
+tags: ['Energy', 'Cost modelling', 'Policy']
+meta:
+  - label: 'Course'
+    value: 'Hydrogen Energy: Science, Engineering and Economics, LNMIIT'
+  - label: 'Supervisor'
+    value: 'Dr. Somnath Biswas'
+  - label: 'Author'
+    value: 'Just me'
+  - label: 'Method'
+    value: 'Levelised cost of hydrogen (LCOH), IEA and IRENA method, sensitivity analysis'
+figures:
+  - value: '32'
+    label: 'cost scenarios'
+  - value: '$1.54'
+    label: 'cheapest one, per kg'
+order: 4
+tone: lime
+doodle: line-chart
+next: tile-game
+---
+
+## The short version
+
+- **The question:** In 2023, India set out to make 5 million tonnes of green hydrogen a year by 2030, at **$1 per kilo**. Today it costs about $4 to $6. Can the gap close?
+- **What I did:** I built a cost model and ran it across 32 combinations of the two things that matter most: what the machines cost and what the electricity costs.
+- **What I found:** No combination reached $1/kg on market prices alone. The cheapest was **$1.54**. Electricity is getting cheap fast; the real blocker is the cost of the machines, most of which India imports.
+
+## Why hydrogen, and why green
+
+Some industries can't just plug into clean electricity. Steel needs hydrogen to turn ore into iron, and fertiliser plants need it to make ammonia. India already uses about 6 million tonnes of hydrogen a year, and almost all of it is **grey**: made from natural gas, giving off about 10 kg of CO₂ for every kilo.
+
+**Green** hydrogen is made by splitting water with electricity from the sun or wind. No carbon comes out, and India wouldn't need to import gas for it. The catch is cost: grey costs about $1.50 to $2 a kilo, green about $4 to $6.
+
+## How I worked out the cost
+
+The standard way to compare is the **levelised cost of hydrogen**: everything it costs to build and run a plant over 20 years, divided by every kilo it makes. It has two parts:
+
+- **The machine part:** what the electrolyser (the machine that splits water) costs, spread over every kilo it makes. The more hours it runs, the cheaper each kilo.
+- **The power part:** it takes about 55 kWh of electricity to make one kilo, times the price of that electricity.
+
+I tested machine costs from $300 to $1,000 per kW, and power prices from ₹1.5 to ₹3.0 per kWh. I ran it all twice: once for a plant on **solar only**, which runs about a quarter of the time, and once for a **hybrid** plant with wind or the grid, which runs 45% of the time. Before trusting it, I checked one case against the IEA's own estimate. They matched.
+
+## What I found
+
+### Solar alone can't get there
+
+| Machine cost | ₹1.5/kWh  | ₹2.0/kWh | ₹2.5/kWh | ₹3.0/kWh |
+| ------------ | --------- | -------- | -------- | -------- |
+| $300/kW      | **$1.97** | $2.30    | $2.64    | $2.97    |
+| $500/kW      | $2.63     | $2.96    | $3.29    | $3.62    |
+| $700/kW      | $3.28     | $3.61    | $3.94    | $4.27    |
+| $1,000/kW    | $4.26     | $4.59    | $4.92    | $5.25    |
+
+Cost per kilo, solar-only plant. Even the best case is almost double the target.
+
+### Running longer helps a lot, but not enough
+
+| Machine cost | ₹1.5/kWh  | ₹2.0/kWh | ₹2.5/kWh | ₹3.0/kWh |
+| ------------ | --------- | -------- | -------- | -------- |
+| $300/kW      | **$1.54** | $1.87    | $2.20    | $2.53    |
+| $500/kW      | $1.90     | $2.23    | $2.56    | $2.89    |
+| $700/kW      | $2.26     | $2.59    | $2.93    | $3.26    |
+| $1,000/kW    | $2.81     | $3.14    | $3.47    | $3.80    |
+
+Cost per kilo, hybrid plant. Running the machines longer cut costs by up to a third, but the best case is still 54% over the target.
+
+### Where India stands
+
+<BarChart
+  max={4.5}
+  refs={[{ value: 1, label: 'Target' }]}
+  tableCaption="Cost of hydrogen per kilo in different cases, in US dollars"
+  labelHeader="Case"
+  valueHeader="Cost per kg"
+  scale="US dollars per kilo"
+  rows={[
+    { label: 'India today, my model (solar only)', value: 4.26, display: '$4.26' },
+    { label: 'India today, CareEdge estimate', value: 3.74, display: '$3.74' },
+    { label: 'India today, my model (hybrid)', value: 2.96, display: '$2.96' },
+    { label: 'Grey hydrogen, from gas', value: 1.8, display: '$1.80' },
+    { label: 'Best case by 2030', value: 1.54, display: '$1.54', hi: true },
+    { label: 'Government target', value: 1, display: '$1.00' },
+  ]}
+/>
+
+<Callout title="The maths that settles it">
+  Even at ₹1.5 per kWh, the cheapest power India expects by 2030, the electricity alone costs **$0.99** for
+  each kilo. That leaves less than one cent to pay for the machines and everything else. So the $1/kg target
+  only works with a subsidy on top. It's a subsidised price, not a market price.
+</Callout>
+
+### What's holding it back
+
+- **Electricity: on track.** Solar auction prices fell from ₹2.36/kWh in 2020 to about ₹2.00 in 2023, and are expected to reach ₹1.5 by 2030.
+- **Machines: the real blocker.** Electrolysers cost about $900/kW today, and India imports about 90% of them, paying 10 to 15% more than the global price. They'd need to fall by about two thirds.
+- **Running time: needs building.** Solar-only plants don't run enough hours. Hybrid plants need wind farms, grid links or storage.
+
+### The cost nobody quotes
+
+The $1 target is the price at the factory gate. Getting hydrogen to a steel plant adds squeezing it into tanks, storing it and trucking or piping it, which adds roughly **$1.30 to $2.80** per kilo. Grey hydrogen is usually made on site, so it skips most of that. India's best solar land is in Rajasthan and Gujarat, which are dry, far from the factories, and short of the water hydrogen-making needs.
+
+## What I'd tell the government
+
+1. **Make electrolysers in India**, at scale. It's the single biggest lever.
+2. **Sort out water** in the solar states, with treated wastewater or desalination by the coast.
+3. **Run plants longer** with hybrid solar and wind, grid links or storage. Solar on its own can't hit the target, whatever happens to prices.
+
+## What I took from it
+
+This was outside my usual field, and that was the fun of it. The skill carries over, though. A target like "$1 a kilo" sounds simple. Breaking it into the pieces people can actually change shows which promise is realistic and which one needs help, a lot like breaking a user's problem down before designing for it.
