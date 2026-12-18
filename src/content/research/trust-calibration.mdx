@@ -33,7 +33,7 @@ next: nudging-scale
 
 I read 50 sources on how people trust AI. Making an answer easy to check stops people trusting AI too much. Smooth, confident explanations do the opposite: people trust the AI more, even when it's wrong.
 
-I then sorted the ways a screen can give people control into three kinds, by who holds the control and when.
+Then I sorted the ways a screen can give people control into three kinds, by who sets it, and whether it's set before use or used during it.
 
 ## The question
 
@@ -41,7 +41,7 @@ How can a screen help people trust AI the right amount, not too much and not too
 
 ## How I did it
 
-I gathered 50 sources on trust in machines, screen design, user control, chatbots (LLMs) and laws about watching over AI. For each finding, I noted whether it changes trusting too much, too little, or both.
+I started from key works on trust in machines and followed the sources of three big reviews. I kept 50: 48 papers and 2 policy texts, and read 34 in full. For each finding, I noted whether it changes trusting too much, too little, or both.
 
 ## What I found
 
@@ -49,30 +49,39 @@ I gathered 50 sources on trust in machines, screen design, user control, chatbot
   items={[
     'Making an answer easy to check stops people trusting AI too much.',
     'Smooth, confident explanations make people trust AI more, even when it is wrong.',
-    'No one has tested a control that people hold themselves against both mistakes, too much and too little trust, including with chatbots.',
+    'Giving people control made them use AI more. But no study has tested a control people hold themselves against both mistakes, too much and too little trust, including with chatbots.',
+    'Only control moved by the system cut trusting too much without causing trusting too little, and in just one study.',
+    'Laws like the EU AI Act let people override or stop AI, but do not ask for proof that they do it well.',
   ]}
 />
 
-<Figure
-  caption="Three kinds of control, by when they happen. Each box will hold the matching idea from the paper."
-  wide
-  draft
->
+<Figure caption="Three kinds of control, set before use or used during it. The empty box is a gap: no study has tried it.">
   <FrameworkGrid
     caption="Kinds of control, by timing"
     rows={[
-      { title: 'User-held', text: 'The person using it decides.' },
-      { title: 'Designer-fixed', text: 'The designer sets it in advance.' },
+      { title: 'User-held', text: 'You choose.' },
+      { title: 'Designer-fixed', text: 'The designer sets it for everyone.' },
       { title: 'System-moved', text: 'The system changes it by itself.' },
     ]}
-    cols={['PH: Timing 1', 'PH: Timing 2', 'PH: Timing 3']}
+    cols={['Set before use', 'During use']}
+    cells={[
+      [
+        'You say what to expect, or write rules for when the AI acts alone.',
+        "You adjust the AI's answer, or ask for advice only when you want it.",
+      ],
+      [
+        "A limit on how far you can change the AI's answer.",
+        "You must answer first, or wait, before you see the AI's advice.",
+      ],
+      ['None found.', 'The system decides when to show or hide its advice.'],
+    ]}
   />
 </Figure>
 
 ## What it adds
 
-Seven ideas, each graded by how strong the evidence is, and a plan for six studies to test them. The legal frame is the EU AI Act, Article 14, which says people must be able to watch over AI.
+A framework with 7 parts, plus 7 ideas, each marked by how strong the evidence is. It also gives tips for designers and lawmakers. The legal frame is the EU AI Act, Article 14, which says people must be able to override or stop risky AI.
 
 ## What's next
 
-<PH>Which of the six studies you would run first, in one line.</PH>
+The paper plans six studies to test these ideas. The first would test a control people hold themselves against both mistakes, the paper's biggest gap.

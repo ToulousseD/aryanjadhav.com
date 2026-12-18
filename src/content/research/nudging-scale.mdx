@@ -5,67 +5,69 @@ dates: Aug 2025 – present
 order: 1
 featured: true
 outcome: 'A survey that measures how people see the nudges on their screens.'
-summary: 'Do nudges that respect what people need make them surer of their choices? I built an 18-question survey to find out, and 286 people took it.'
+summary: 'Do nudges that respect what people need make them surer of their choices? I built an 18-question survey to find out, and 318 young people answered.'
 meta:
   - { label: Supervisor, value: 'Dr. Rajbala Singh, LNMIIT' }
   - { label: Dates, value: Aug 2025 – present }
   - {
       label: Methods,
-      value: 'Building a survey scale, factor analysis, moderated mediation (PROCESS Model 7)',
+      value: 'Building a survey scale, factor analysis (EFA and CFA), mediation and moderated mediation (PROCESS Models 4 and 7)',
     }
-  - { label: Tools, value: 'SPSS, R' }
+  - { label: Tools, value: 'R (psych, lavaan)' }
 # TODO: confirm permission to publish these results before going live.
 figures:
   - { value: '286', label: Responses after attention checks (318 collected) }
   - { value: '18', label: Items across 4 factors }
   - { value: 'CFI .98', label: 'Model fit, with RMSEA = .02' }
-  - { value: 'β = .30', label: 'Perceived need support on decision confidence, p < .001' }
+  - { value: 'β = .30', label: 'Perceived digital nudging on decision confidence (total effect), p < .001' }
 drawing: nudging
 tone: lime
 doodle: fork-road
 status: In progress
 tags: [Survey study, Building a scale, Statistics]
 results:
-  - 286 people took part
+  - 318 young people answered
 next: trust-calibration
 ---
 
 ## Summary
 
-Apps nudge us all the time, like a box that's already ticked. I wanted to know: when a nudge respects what people need, does it change how hard they think and how sure they feel about a choice?
+Apps nudge us all the time. YouTube plays the next video after a countdown. A shop marks a product "Best Seller". I wanted to know how people feel about these nudges, and whether that changes how hard they think and how sure they feel about a choice.
 
-I built a survey to measure this, the Perceived Digital Nudging Scale, and 286 people took it. People who felt a nudge supported their needs felt surer of their choice.
+I built a survey to measure this, the Perceived Digital Nudging Scale. 318 people aged 18 to 25 answered. People who felt nudges supported their needs felt surer of their choices. Feeling able to choose well mattered most.
 
 ## The question
 
-Do nudges that support people's needs change how hard they think, and how sure they feel about a choice?
+Do nudges that support people's needs change how hard they think, and how sure they feel about a choice? Does being impulsive change that?
 
 ## How I did it
 
-1. **I wrote short everyday scenes, each with a nudge.** Each one matches a need from Self-Determination Theory (feeling free to choose, able, and connected to others) and a reason people go along with requests.
-2. **318 people answered.** I removed those who failed the attention checks, leaving 286.
-3. **I checked the survey's shape** with factor analysis, then tested how the parts connect (PROCESS Model 7, 5,000 bootstraps).
+1. **I found the apps young people use most.** I looked at about 80 screen-time screenshots and talked to 15 people. The answer: social media, shopping and streaming apps.
+2. **I turned common nudges into 9 short scenes**, like autoplay, a pre-selected plan or a cookie banner. Each scene had questions about three needs from Self-Determination Theory: feeling free to choose, feeling able, and feeling connected.
+3. **318 people answered.** 286 passed the attention checks.
+4. **I checked the survey's shape** with factor analysis, then tested how the parts connect (PROCESS Models 4 and 7, 5,000 bootstraps), all in R.
 
 {/* TODO: confirm permission to publish these results before going live. */}
 
 <Figure
-  caption="How the parts connect. How impulsive you are changes the link between feeling supported and how hard you think."
+  caption="What I tested, with the results. Solid lines held up. Thinking harder did not explain the link, and being impulsive did not change it."
   wide
-  draft
 >
   <MediationDiagram
-    x="Feeling supported by the nudge"
+    x="Feeling supported by nudges"
     m="How hard you think"
     y="How sure you feel"
     w="How impulsive you are"
-    moderates="Changes this link"
-    direct="Direct link: β = .30, p < .001"
+    pathA="β = .21"
+    pathB="β = .11, n.s."
+    moderates="No effect (p = .34)"
+    direct="Direct link: β = .28, p < .001"
     description={[
-      'Start: feeling supported by the nudge.',
-      'In between: how hard you think.',
-      'Changes the first link: how impulsive you are.',
+      'Start: feeling supported by nudges.',
+      'In between: how hard you think. Feeling supported went with thinking harder (β = .21), but thinking harder did not add to feeling sure once support was counted (β = .11, not significant).',
+      'Being impulsive did not change the first link (p = .34).',
       'End: how sure you feel about your choice.',
-      'Feeling supported made people surer of their choice, directly (β = .30, p < .001).',
+      'Feeling supported made people surer of their choice directly (β = .28, p < .001).',
     ]}
   />
 </Figure>
@@ -74,16 +76,20 @@ Do nudges that support people's needs change how hard they think, and how sure t
 
 <Findings
   items={[
-    'The survey holds up: 18 questions sort into 4 groups (CFI = .98, RMSEA = .02), and this held on both halves of the data.',
-    'The other measures were reliable too (α = .79 to .85).',
-    'When people felt a nudge supported their needs, they felt surer of their choice (β = .30, p < .001).',
+    'The survey has 4 parts, not the 3 I planned: feeling in control, not feeling pushed by the app, feeling able, and feeling connected.',
+    'With 2 questions removed, the 18-question version fits well (CFI = .98, RMSEA = .02) and held up across 100 random half-samples.',
+    'People who felt nudges supported their needs felt surer of their choices (β = .30, p < .001). Feeling able mattered most (β = .26).',
+    'Thinking harder did not explain that link (indirect effect = 0.044, 95% CI [−0.003, 0.111]).',
+    'Being impulsive did not change the link, but more impulsive people thought less hard (b = −0.36, p = .002).',
+    'Many people felt pushed by autoplay countdowns, pre-selected plans and highlighted buttons. That part scored lowest (2.79 out of 5).',
   ]}
 />
 
-<PH>Two short sentences on what you found about how hard people think and how impulsive they are.</PH>
-
 ## What's next
 
-Other researchers can use the survey to measure how people see nudges.
+Other researchers can use the survey to see nudges from the user's side. Next, I'd like to:
 
-<PH>Where the study stands now, and what comes next, in one or two lines.</PH>
+- **Test it on real app screens**, and record what people do, not just what they say.
+- **Ask a wider group**, including working people from different places.
+- **Confirm the 4 parts** with a new group of people.
+- **Add other kinds of nudges**, like "only 1 left" or "others bought this".
