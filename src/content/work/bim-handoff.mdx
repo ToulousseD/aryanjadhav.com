@@ -1,25 +1,25 @@
 ---
-title: "Relay: one question, two time zones"
+title: 'Relay: one question, two time zones'
 slug: bim-handoff
-kind: "Case study"
-oneLiner: "Helping an Indian BIM team and its US clients stop losing a day to every question."
-tags: ["UX research", "Workflow design", "B2B tool"]
-role: "UX research and workflow engineering intern"
-organisation: "Enteledge Private Limited, Aurangabad"
-timeline: "May – Jul 2026"
-team: "Just me, with 5 people I interviewed"
-methods: ["Walkthrough interviews", "Journey map", "Personas", "Lo-fi wireframes", "Prototype review"]
-tools: ["Figma"]
+kind: 'Case study'
+oneLiner: 'Helping a team in India and its clients in the US stop losing a day to every question.'
+tags: ['UX research', 'Workflow design', 'B2B tool']
+role: 'UX research and workflow engineering intern'
+organisation: 'Enteledge Private Limited, Aurangabad'
+timeline: 'May – Jul 2026'
+team: 'Just me, with 5 people I interviewed'
+methods: ['Interviews while people worked', 'Journey map', 'Personas', 'Rough sketches', 'Prototype review']
+tools: ['Figma']
 keyFigures:
-  - value: "1 day"
-    label: "the shortest wait for any client answer"
-  - value: "45 min"
-    label: "spent every evening, per project, writing the update email"
-  - value: "12 hrs"
-    label: "of modelling lost to one wrong guess, in the journey I mapped"
-hero: "bim-handoff/bim-journey-map.png"
-heroAlt: "Journey map following one question across seven stages and two time zones"
-needsApproval: false   # Enteledge has approved
+  - value: '1 day'
+    label: 'the shortest wait for any client answer'
+  - value: '45 min'
+    label: 'spent every evening, per project, writing the update email'
+  - value: '12 hrs'
+    label: 'of modelling lost to one wrong guess, in the journey I mapped'
+hero: 'bim-handoff/bim-journey-map.png'
+heroAlt: 'Journey map following one question across seven stages and two time zones'
+needsApproval: false # Enteledge has approved
 next: museum-app
 # Site fields: card drawing, colour, doodle, badge and card result
 order: 1
@@ -31,21 +31,27 @@ status: Handed to company
 results:
   - Prototype now with Enteledge
 ---
+
 ## The short version
 
 - **The problem:** The team in India and its clients in the US are almost never awake at the same time. Every question waits at least a day. While it waits, people guess, and wrong guesses mean redoing work.
 - **What I did:** I sat with five people while they worked, followed one question from start to finish, and designed a tool called Relay.
-- **The big idea:** Every question comes with a suggested answer and a reply-by time. If the client doesn't reply in time, the team goes ahead with the suggestion. Silence keeps work moving.
+- **The big idea:** Every question comes with a suggested answer and a reply-by time. No reply? The team goes ahead with the suggestion. Silence keeps work moving.
 
 ## The context
 
 Enteledge builds detailed 3D models of buildings (called BIM) for clients in the US. When the team's day in India ends, the client's day is just starting.
 
-When a modeller spots a problem in the drawings, her question travels through a coordinator, an evening email, the client's inbox, sometimes an engineer, and back. Nobody had ever designed this handoff. It just grew.
+When a modeller spots a problem in the drawings, her question goes to a coordinator, into an evening email, to the client, sometimes to an engineer, and back. Nobody had ever designed this handoff. It just grew.
 
 ## One question, two time zones
 
-<Figure src="bim-handoff/bim-journey-map.png" alt="Journey map of one question passing through seven stages: spot, ask, relay, triage, wait, answer, rework" caption="One question passed through 3 people, 5 tools and 2 time zones. It took about 42 hours to answer." wide />
+<Figure
+  src="bim-handoff/bim-journey-map.png"
+  alt="Journey map of one question passing through seven stages: spot, ask, relay, triage, wait, answer, rework"
+  caption="One question passed through 3 people, 5 tools and 2 time zones. It took about 42 hours to answer."
+  wide
+/>
 
 1. **Tuesday, 3 pm in India:** Sneha, a modeller, sees the drawings put an electrical panel in a room that is now a storeroom.
 2. **She asks** her coordinator on WhatsApp, with screenshots.
@@ -55,14 +61,15 @@ When a modeller spots a problem in the drawings, her question travels through a 
 6. **Thursday, the answer arrives.** Her guess was wrong. She redoes the six hours.
 
 <Callout title="What I learned">
-Waiting wasn't what hurt most. What hurt was what people did while they waited. With no update and no approved fallback, they guessed, and wrong guesses became rework.
+  Waiting wasn't what hurt most. What hurt was what people did while they waited. With no news and no backup
+  plan, they guessed, and wrong guesses meant doing the work twice.
 </Callout>
 
 ## What got in the way
 
 - **Questions disappear.** Once sent, the modeller can't tell if anyone has seen it.
 - **Answers come back without the question.** "Go with the arch" doesn't say which drawing, so the cycle starts again.
-- **Everything lives in different places:** WhatsApp, email and a private Excel sheet.
+- **Everything is in different places:** WhatsApp, email and a private Excel sheet.
 - **Evenings go to reporting.** The coordinator spends 40 to 45 minutes per project writing the update, often until 9 pm.
 - **Easy questions get answered first.** The ones that block work wait longest.
 
@@ -74,57 +81,87 @@ Waiting wasn't what hurt most. What hurt was what people did while they waited. 
 
 I interviewed 5 people at Enteledge. From what they told me, I made 5 personas: 3 on the team and 2 on the client side. The names are made up.
 
-| Persona | Role | What they need |
-|---|---|---|
-| Sneha | Modeller, Aurangabad | To know where her question is, and whether she can go ahead |
-| Rohan | Coordinator, Pune | One shared list that writes the evening update for him |
-| Vikram | Client project manager, Dallas | Questions he can answer from his phone, in one tap |
-| Anjali | Delivery manager, Pune | To see what waiting costs, in hours |
-| Arjun | Client VDC manager, Newark | Questions tied to a spot in the model, and a memory of past answers |
+| Persona | Role                              | What they need                                                      |
+| ------- | --------------------------------- | ------------------------------------------------------------------- |
+| Sneha   | Modeller, Aurangabad              | To know where her question is, and whether she can go ahead         |
+| Rohan   | Coordinator, Pune                 | One shared list that writes the evening update for him              |
+| Vikram  | Client project manager, Dallas    | Questions he can answer from his phone, in one tap                  |
+| Anjali  | Delivery manager, Pune            | To see what waiting costs, in hours                                 |
+| Arjun   | Client's 3D model manager, Newark | Questions tied to a spot in the model, and a memory of past answers |
 
 ## The question
 
 **How might we turn an overnight wait into a decision, instead of a lost day?**
 
-I kept ideas that made questions clearer, faster, easier to see and less work. I dropped the rest, like live chat and video calls, because the two sides are never awake at the same time.
+I kept ideas that made questions clearer, faster, easier to see and less work. I dropped live chat and video calls, because the two sides are never awake at the same time.
 
 ## The big idea: go ahead by default
 
-Every question carries a suggested answer and a reply-by time. No reply by the end of the client's day? The team goes ahead with the suggestion.
+Every question has a suggested answer and a reply-by time. No reply by the end of the client's day? The team goes ahead with the suggestion.
 
 The idea came from the interviews. A coordinator had already tried it on one project. It worked because the client only had to reply when he disagreed.
 
 ## The design
 
 ### 1. Ask once, with everything attached
+
 The drawing, the spot in the model, screenshots, and two options with one suggested. Relay also checks whether the question was already answered.
 
-<Figure src="bim-handoff/bim-new-question.png" alt="New Question screen with fields for the problem, drawing reference, location, screenshots and two options" caption="Asking a question, with a similar past decision on the right." />
+<Figure
+  src="bim-handoff/bim-new-question.png"
+  alt="New Question screen with fields for the problem, drawing reference, location, screenshots and two options"
+  caption="Asking a question, with a similar past decision on the right."
+/>
 
 ### 2. Track it like a parcel
-Raised, sent, seen, with the engineer, answered. With no approved fallback, it says so plainly: "Don't model this area."
 
-<Figure src="bim-handoff/bim-my-questions.png" alt="My Questions screen with a status tracker from raised to answered" caption="The modeller's view of her questions." />
+Raised, sent, seen, with the engineer, answered. If there's no backup plan, it says so plainly: "Don't model this area."
+
+<Figure
+  src="bim-handoff/bim-my-questions.png"
+  alt="My Questions screen with a status tracker from raised to answered"
+  caption="The modeller's view of her questions."
+/>
 
 ### 3. The evening email writes itself
+
 Relay builds the evening update from the open questions, and warns about missing references or answers that add work.
 
-<Figure src="bim-handoff/bim-end-of-day-handoff.png" alt="End-of-day handoff screen listing questions that need a decision, questions waiting on an engineer, and checks before sending" caption="The evening update, built for the coordinator." />
+<Figure
+  src="bim-handoff/bim-end-of-day-handoff.png"
+  alt="End-of-day handoff screen listing questions that need a decision, questions waiting on an engineer, and checks before sending"
+  caption="The evening update, built for the coordinator."
+/>
 
 ### 4. Answer from your phone, no login
+
 The client opens a link from the email, sees a choice instead of a paragraph, and approves in one tap.
 
-<Figure src="bim-handoff/bim-mobile-client.png" alt="Three phone screens: a list of questions, one question with two options, and an approval confirmation" caption="Most answers take one tap." />
+<Figure
+  src="bim-handoff/bim-mobile-client.png"
+  alt="Three phone screens: a list of questions, one question with two options, and an approval confirmation"
+  caption="Most answers take one tap."
+/>
 
 ### 5. See what waiting costs
+
 Hours lost to waiting, per client, in numbers the manager can share.
 
-<Figure src="bim-handoff/bim-projects-waiting-cost.png" alt="Projects screen with a bar chart of hours lost to waiting per client" caption="Waiting time per client. Sample data." />
+<Figure
+  src="bim-handoff/bim-projects-waiting-cost.png"
+  alt="Projects screen with a bar chart of hours lost to waiting per client"
+  caption="Waiting time per client. Sample data."
+/>
 
 ### 6. Answers saved for next time
-Every answer is searchable and synced with the client's issue tracker. New people get a one-page project card instead of a 60-page manual.
 
-<Figure src="bim-handoff/bim-decisions.png" alt="Decisions screen with a search bar, saved decisions and a project card" caption="Decided once, easy to find later." />
+Every answer is saved, easy to search, and shows up in the client's own tracker too. New people get a one-page project card instead of a 60-page manual.
+
+<Figure
+  src="bim-handoff/bim-decisions.png"
+  alt="Decisions screen with a search bar, saved decisions and a project card"
+  caption="Decided once, easy to find later."
+/>
 
 ## How I checked it
 

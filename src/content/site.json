@@ -57,7 +57,7 @@
         "href": "/cv/"
       }
     ],
-    "smallPrint": "Made by Aryan Jadhav. Set in Atkinson Hyperlegible Next, a font made to be easy to read."
+    "smallPrint": "Made by Aryan Jadhav, in a font made to be easy to read."
   },
   "home": {
     "title": "Aryan Jadhav: design, choices and trust in AI",
@@ -102,7 +102,7 @@
           "tone": "peach"
         },
         {
-          "text": "AI people can rightly trust",
+          "text": "When to trust AI",
           "doodle": "balance-scale",
           "tone": "lilac"
         }
@@ -165,7 +165,7 @@
           "href": "/work/predictive-maintenance/"
         },
         {
-          "title": "Spotting attacks on industrial sensors, and saying why",
+          "title": "Catching attacks on factory sensors, and saying why",
           "meta": "Research · 2026",
           "href": "/research/#xai-threat-modeling"
         },
@@ -186,7 +186,7 @@
   },
   "research": {
     "title": "Research",
-    "description": "Aryan Jadhav's research on nudges, trust in AI and AI that explains itself.",
+    "description": "Aryan Jadhav's research on nudges and on when to trust AI.",
     "intro": "",
     "interestsHeading": "What I study",
     "interests": [
@@ -236,7 +236,7 @@
         ]
       },
       {
-        "title": "AI people can rightly trust",
+        "title": "When to trust AI",
         "text": "",
         "doodle": "balance-scale",
         "links": [
@@ -262,7 +262,7 @@
     "projects": [
       {
         "id": "xai-threat-modeling",
-        "title": "Spotting attacks on industrial sensors, and saying why",
+        "title": "Catching attacks on factory sensors, and saying why",
         "meta": [
           {
             "label": "When",
@@ -273,8 +273,8 @@
             "value": "Dr. Ashish Kumar Dwivedi, LNMIIT"
           }
         ],
-        "chips": ["1.4M+ samples", "36 attacks", "AUC 0.997", "96% accuracy", "86% recall"],
-        "text": "I trained a model to spot attacks on an industrial control system's sensors. It also says what kind of threat each attack looks like, so a person can check it."
+        "chips": ["1.4 million+ readings", "36 attacks", "Right 96% of the time", "Caught 86% of attacks"],
+        "text": "I taught a model to catch attacks on a water plant's sensors. It also says what kind of attack each one looks like, so a person can check."
       },
       {
         "id": "indivision",
@@ -289,8 +289,13 @@
             "value": "A team of 5"
           }
         ],
-        "chips": ["2,500 photos", "87.8% accuracy", "144 attention heads tested", "only 7.6% mattered most"],
-        "text": "Most photo sets that train AI are Western. We made one with 2,500 photos of Indian festivals, then tested which parts of the model really matter."
+        "chips": [
+          "2,500 photos",
+          "Right 87.8% of the time",
+          "144 parts of the model tested",
+          "Only 7.6% really mattered"
+        ],
+        "text": "Most photos used to train AI come from the West. We made a set of 2,500 photos of Indian festivals, then tested which parts of the model really matter."
       }
     ]
   },
@@ -566,7 +571,7 @@
     "backLabelResearch": "All research",
     "tocLabel": "On this page",
     "nextLabel": "Next",
-    "draftIllustration": "Draft illustration",
+    "draftIllustration": "Rough drawing for now",
     "citationLabel": "Citation",
     "paperLinkLabel": "Read the paper",
     "paperLinkMissing": "PH: Link to the paper.",

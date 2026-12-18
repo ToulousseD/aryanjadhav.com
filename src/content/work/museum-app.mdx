@@ -1,19 +1,28 @@
 ---
-title: "A museum app that answers before you ask"
+title: 'A museum app that answers before you ask'
 slug: museum-app
-kind: "Design project"
-oneLiner: "Helping families and visitors with access needs decide on a museum visit in seconds, not phone calls."
-tags: ["Mobile app", "UX design", "Accessibility"]
-role: "Sole designer, from idea to high-fidelity prototype"
-organisation: "Google UX Design Certificate, capstone project"
-timeline: "Aug – Sep 2026"
-team: "Just me"
-methods: ["Desk research", "Simulated interviews", "Empathy maps", "Personas", "Journey maps", "Wireframes", "Simulated usability tests"]
-tools: ["Figma"]
-disclosure: "The museum is fictional. The interviews and usability tests used AI-generated personas, not actual people."
+kind: 'Design project'
+oneLiner: 'Helping families and visitors with access needs decide on a museum visit in seconds, not phone calls.'
+tags: ['Mobile app', 'UX design', 'Accessibility']
+role: 'Only designer, from idea to finished prototype'
+organisation: 'Google UX Design Certificate, capstone project'
+timeline: 'Aug – Sep 2026'
+team: 'Just me'
+methods:
+  [
+    'Reading visitor surveys',
+    'Simulated interviews',
+    'Empathy maps',
+    'Personas',
+    'Journey maps',
+    'Wireframes',
+    'Simulated usability tests',
+  ]
+tools: ['Figma']
+disclosure: 'The museum is fictional. The interviews and usability tests used AI-generated personas, not actual people.'
 keyFigures: []
-hero: "museum-app/museum-verified-access.png"
-heroAlt: "Access details screen where each item shows the date staff last checked it, with a live alert about a lift"
+hero: 'museum-app/museum-verified-access.png'
+heroAlt: 'Access details screen where each item shows the date staff last checked it, with a live alert about a lift'
 next: predictive-maintenance
 # Site fields: card drawing, colour, doodle, badge and card result
 order: 2
@@ -30,33 +39,35 @@ results:
 
 - **The problem:** Planning a museum visit means hunting for prices, times and access details across many places, and often phoning the museum.
 - **What I did:** I designed a booking app for a fictional museum, from research to a clickable prototype.
-- **The big idea:** Show everything you need to decide before you commit: the total cost, how long it takes, whether kids can touch things, and access details that staff have actually checked.
+- **The big idea:** Show everything you need to decide, before you book: the total cost, how long it takes, whether kids can touch things, and access details staff have actually checked.
 
 ## Research
 
 **Reading first.** I started with recent museum visitor surveys. Parents with children visit museums more than any other group: 44% of them do ([Museums Association](https://www.museumsassociation.org/museums-journal/news/2025/07/new-research-sheds-light-on-changing-visitor-behaviour-and-demographics/)). Many families plan early but still book at the last minute.
 
-**Interviews, simulated.** From that reading I wrote three personas, then interviewed each one through an AI role-play.
+**Interviews, simulated.** From that reading I wrote three personas, then interviewed each one by having an AI play the part.
 
 <Callout title="Why this matters">
-Talking to AI personas was good practice for running interviews. It tells us nothing certain about actual visitors. Everything below still needs testing with them.
+  Talking to AI personas was good practice for running interviews. It tells us nothing certain about actual
+  visitors. Everything below still needs testing with them.
 </Callout>
 
-| Persona | Who they are | What they said (simulated) |
-|---|---|---|
-| Maya | Parent of two, aged 6 and 9 | "Just tell me upfront, in plain language." |
-| Devon | Decides on the day | "I just want to know if I should go this weekend or not." |
-| Renata | Uses a cane, visits often | "I don't book, I don't plan my day, until I've settled the accessibility question." |
+| Persona | Who they are                | What they said (simulated)                                                          |
+| ------- | --------------------------- | ----------------------------------------------------------------------------------- |
+| Maya    | Parent of two, aged 6 and 9 | "Just tell me upfront, in plain language."                                          |
+| Devon   | Decides on the day          | "I just want to know if I should go this weekend or not."                           |
+| Renata  | Uses a cane, visits often   | "I don't book, I don't plan my day, until I've settled the accessibility question." |
 
 ## What got in the way
 
-- **Family prices are hidden.** They sit in FAQs and PDFs, so parents do maths under pressure late at night.
+- **Family prices are hidden** in FAQs and PDFs, so parents do sums late at night.
 - **You must make an account just to buy a ticket.** Many people give up there.
-- **You can't tell what's still on.** Checking takes ten minutes for a ten-second answer.
+- **You can't tell what's still on.** It takes ten minutes to find a ten-second answer.
 - **Access information is vague.** "Accessible entrance available," with no detail and no date. So people phone ahead every time.
 
 <Callout title="What I learned">
-For visitors with access needs, access information isn't one step of booking. It decides whether there's a visit at all.
+  For visitors with access needs, access information isn't one step of booking. It decides whether there's a
+  visit at all.
 </Callout>
 
 ## The big idea
@@ -67,41 +78,72 @@ For visitors with access needs, access information isn't one step of booking. It
 ## The design
 
 ### 1. What's on, right now
+
 Filter by now, this weekend or free. Every card shows the price, how long it takes, touch or look-only, when it ends, whether it's step-free, and whether you can just walk in.
 
-<Figure src="museum-app/museum-whats-on.png" alt="Three versions of the What's On screen with filters for now, weekend and free" caption="What's on, with the details that decide a visit on every card." />
+<Figure
+  src="museum-app/museum-whats-on.png"
+  alt="Three versions of the What's On screen with filters for now, weekend and free"
+  caption="What's on, with the details that decide a visit on every card."
+/>
 
 ### 2. Tell us who's coming
+
 Add adults, kids and their ages, and any access needs like step-free, seating or low sensory. Everything else adjusts to fit.
 
-<Figure src="museum-app/museum-who-is-coming.png" alt="Exhibit screen asking for adults, kids, kids' ages and access needs, with a running total" caption="Kids' ages change the age advice. Access needs filter everything." />
+<Figure
+  src="museum-app/museum-who-is-coming.png"
+  alt="Exhibit screen asking for adults, kids, kids' ages and access needs, with a running total"
+  caption="Kids' ages change the age advice. Access needs filter everything."
+/>
 
 ### 3. The answer at a glance
+
 The top of each exhibit shows your total, a typical visit time, and whether it's hands-on. Everything else is one tap away.
 
-<Figure src="museum-app/museum-exhibit-summary.png" alt="Exhibit summary showing the family's total price, typical visit length and hands-on level" caption="The first screen is small on purpose." />
+<Figure
+  src="museum-app/museum-exhibit-summary.png"
+  alt="Exhibit summary showing the family's total price, typical visit length and hands-on level"
+  caption="The first screen is small on purpose."
+/>
 
 ### 4. Access details, checked by staff
+
 Each item shows the date staff last checked it. Old checks fade, so you can see what might be out of date. Live alerts sit on top, like "Easy lift out of service today." There's also a route for today: north entrance, north lift, gallery 3.
 
-<Figure src="museum-app/museum-verified-access.png" alt="Access checklist with dates for entrance, thresholds, seating, restrooms and parking, and a live alert" caption="Restrooms were last checked 56 days ago, so they're shown as not re-checked recently." />
+<Figure
+  src="museum-app/museum-verified-access.png"
+  alt="Access checklist with dates for entrance, thresholds, seating, restrooms and parking, and a live alert"
+  caption="Restrooms were last checked 56 days ago, so they're shown as not re-checked recently."
+/>
 
 ### 5. Book without an account
+
 Pick a time, pay, done. Add the ticket to your phone's wallet, and get a message if anything changes before your visit.
 
-<Figure src="museum-app/museum-confirm.png" alt="Confirm screen with an order summary and payment, and no account needed" caption="No account needed." />
+<Figure
+  src="museum-app/museum-confirm.png"
+  alt="Confirm screen with an order summary and payment, and no account needed"
+  caption="No account needed."
+/>
 
 ### 6. No dead ends
+
 When something goes wrong, the app always offers a next step:
+
 - **Sold out?** It shows the next time with space, or says you can walk in before 11.
 - **Lift broken?** Pick a day it's fixed, or book a staff escort.
 - **Access not checked yet?** The app never pretends. It shows no tick and no date, and lets you ask the museum to check.
 
-<Figure src="museum-app/museum-dead-end-states.png" alt="Three dead-end states: sold out, route doesn't work, and access unverified, each with a way forward" caption="Every dead end has a way forward." />
+<Figure
+  src="museum-app/museum-dead-end-states.png"
+  alt="Three dead-end states: sold out, route doesn't work, and access unverified, each with a way forward"
+  caption="Every dead end has a way forward."
+/>
 
 ## Testing
 
-I ran usability tests with the same AI personas, changed the design based on what came up, and moved from wireframes to high-fidelity screens.
+I ran usability tests with the same AI personas, fixed what came up, and turned the rough screens into finished ones.
 
 ## What simulated users can't tell you
 

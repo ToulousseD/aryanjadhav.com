@@ -1,24 +1,24 @@
 ---
-title: "Maintell: a warning before machines break"
+title: 'Maintell: a warning before machines break'
 slug: predictive-maintenance
-kind: "Engineering project"
-oneLiner: "A dashboard that warns a factory team before a machine fails, and helps them act on it."
-tags: ["Dashboard UX", "ML product", "Team project"]
-role: "UI and UX design in Figma, live dashboard frontend, system architecture lead"
-organisation: "Software Development Lab course project, LNMIIT"
-timeline: "Aug – Dec 2025"
-team: "4 students"   # TODO(Aryan): confirm teammates are happy to be named, then list them here
-methods: ["Dashboard design", "Wireframes", "Frontend build"]
-tools: ["Figma", "Next.js", "TypeScript", "Express", "Flask", "XGBoost"]
+kind: 'Engineering project'
+oneLiner: 'A dashboard that warns a factory team before a machine fails, and helps them act on it.'
+tags: ['Dashboard UX', 'ML product', 'Team project']
+role: 'Designed the screens, built the live dashboard, led how the system fits together'
+organisation: 'Software Development Lab course project, LNMIIT'
+timeline: 'Aug – Dec 2025'
+team: '4 students' # TODO(Aryan): confirm teammates are happy to be named, then list them here
+methods: ['Dashboard design', 'Wireframes', 'Frontend build']
+tools: ['Figma', 'Next.js', 'TypeScript', 'Express', 'Flask', 'XGBoost']
 keyFigures:
-  - value: "5"
-    label: "machine readings watched live"
-  - value: "5"
-    label: "kinds of failure predicted"
-  - value: "4"
-    label: "people on the team"
-hero: "predictive-maintenance/pm-dashboard-air-temperature.png"
-heroAlt: "Dashboard showing the air temperature reading with a large chart and tiles for the other readings"
+  - value: '5'
+    label: 'machine readings watched live'
+  - value: '5'
+    label: 'kinds of failure predicted'
+  - value: '4'
+    label: 'people on the team'
+hero: 'predictive-maintenance/pm-dashboard-air-temperature.png'
+heroAlt: 'Dashboard showing the air temperature reading with a large chart and tiles for the other readings'
 next: bim-handoff
 # Site fields: card drawing, colour, doodle, badge and card result
 order: 3
@@ -34,34 +34,49 @@ results:
 ## The short version
 
 - **The problem:** Machines break without warning, and a stopped factory line costs time and money.
-- **What we built:** A web platform that reads machine sensor data, predicts five kinds of failure and alerts the team.
+- **What we built:** A website that reads machine sensors, predicts five kinds of failure and warns the team.
 - **My part:** I designed the interface in Figma, built the live dashboard, and led how the whole system fits together.
 
 ## How it works
 
-1. **Readings come in:** air temperature, process temperature, rotation speed, torque and tool wear. In our build they came from the AI4I 2020 dataset.
-2. **A model predicts trouble.** We trained XGBoost on that data. For each prediction, it also shows which readings pushed the risk up.
+1. **Readings come in:** air temperature, process temperature, rotation speed, torque and tool wear. For our project they came from a public practice dataset (AI4I 2020).
+2. **A model predicts trouble.** We trained a model (XGBoost) on that data. It also shows which readings pushed the risk up.
 3. **The dashboard raises an alert.**
 4. **Someone acts.** They resolve it or report it, and it's saved to the history.
 
-We chose a model that can explain itself on purpose. Research on maintenance tools ([Uçar et al., 2024](https://www.mdpi.com/2076-3417/14/2/898)) shows people trust a warning more when they can see why it was raised.
+We picked a model that can explain itself, on purpose. Research on maintenance tools ([Uçar et al., 2024](https://www.mdpi.com/2076-3417/14/2/898)) shows people trust a warning more when they can see why it was raised.
 
 ## The design
 
 ### 1. One reading at a time
+
 The dashboard shows one reading in a big chart. The other four sit underneath as tiles, so you can switch with one click.
 
-<Figure src="predictive-maintenance/pm-dashboard-air-temperature.png" alt="Dashboard with the air temperature chart and tiles for process temperature, rotation speed, torque and tool wear" caption="The dashboard, showing air temperature." />
+<Figure
+  src="predictive-maintenance/pm-dashboard-air-temperature.png"
+  alt="Dashboard with the air temperature chart and tiles for process temperature, rotation speed, torque and tool wear"
+  caption="The dashboard, showing air temperature."
+/>
 
 ### 2. Alerts grouped by type
-Alerts are grouped by the kind of failure, like tool wear, heat dissipation and overstrain. Each one has two buttons: resolve or report.
 
-<Figure src="predictive-maintenance/pm-alerts.png" alt="All alerts screen with collapsible groups for each failure type and resolve and report buttons" caption="All alerts, with tool wear open." />
+Alerts are grouped by the kind of failure, like a worn-out tool, too much heat or too much strain. Each one has two buttons: resolve or report.
+
+<Figure
+  src="predictive-maintenance/pm-alerts.png"
+  alt="All alerts screen with collapsible groups for each failure type and resolve and report buttons"
+  caption="All alerts, with tool wear open."
+/>
 
 ### 3. History you can search
+
 Every past alert is saved. Search by date or by type of problem.
 
-<Figure src="predictive-maintenance/pm-history-date-range.png" alt="History screen with a date picker open" caption="Searching past alerts by date." />
+<Figure
+  src="predictive-maintenance/pm-history-date-range.png"
+  alt="History screen with a date picker open"
+  caption="Searching past alerts by date."
+/>
 
 ## Looking back
 

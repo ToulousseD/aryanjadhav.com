@@ -4,12 +4,15 @@ kind: Research
 dates: Aug 2025 – present
 order: 1
 featured: true
-outcome: 'PH: One sentence on what the scale lets researchers measure that they could not before.'
-summary: 'PH: Two sentences on the scale you built and what the moderated mediation model showed.'
+outcome: 'A survey that measures how people see the nudges on their screens.'
+summary: 'Do nudges that respect what people need make them surer of their choices? I built an 18-question survey to find out, and 286 people took it.'
 meta:
   - { label: Supervisor, value: 'Dr. Rajbala Singh, LNMIIT' }
   - { label: Dates, value: Aug 2025 – present }
-  - { label: Methods, value: 'Scale development, confirmatory factor analysis, moderated mediation (PROCESS Model 7, 5,000 bootstraps)' }
+  - {
+      label: Methods,
+      value: 'Building a survey scale, factor analysis, moderated mediation (PROCESS Model 7)',
+    }
   - { label: Tools, value: 'SPSS, R' }
 # TODO: confirm permission to publish these results before going live.
 figures:
@@ -21,7 +24,7 @@ drawing: nudging
 tone: lime
 doodle: fork-road
 status: In progress
-tags: [Scale development, Survey study, Mediation analysis]
+tags: [Survey study, Building a scale, Statistics]
 results:
   - 286 people took part
 next: trust-calibration
@@ -29,35 +32,58 @@ next: trust-calibration
 
 ## Summary
 
-<PH>Three or four sentences. The question, the scale, the model and the main result, readable on its own.</PH>
+Apps nudge us all the time, like a box that's already ticked. I wanted to know: when a nudge respects what people need, does it change how hard they think and how sure they feel about a choice?
 
-## Research question
+I built a survey to measure this, the Perceived Digital Nudging Scale, and 286 people took it. People who felt a nudge supported their needs felt surer of their choice.
 
-<PH>The question in one or two sentences, and why it matters for interface design.</PH>
+## The question
 
-## Method
+Do nudges that support people's needs change how hard they think, and how sure they feel about a choice?
 
-<PH>How you built the scenario-based items from Self-Determination Theory needs and compliance principles, how you collected and screened responses, and how you tested the structure and the model.</PH>
+## How I did it
+
+1. **I wrote short everyday scenes, each with a nudge.** Each one matches a need from Self-Determination Theory (feeling free to choose, able, and connected to others) and a reason people go along with requests.
+2. **318 people answered.** I removed those who failed the attention checks, leaving 286.
+3. **I checked the survey's shape** with factor analysis, then tested how the parts connect (PROCESS Model 7, 5,000 bootstraps).
 
 {/* TODO: confirm permission to publish these results before going live. */}
-<Figure caption="The moderated mediation model (PROCESS Model 7, 5,000 bootstraps). Impulsivity moderates the path from perceived need support to cognitive effort." wide draft>
-  <MediationDiagram />
+
+<Figure
+  caption="How the parts connect. How impulsive you are changes the link between feeling supported and how hard you think."
+  wide
+  draft
+>
+  <MediationDiagram
+    x="Feeling supported by the nudge"
+    m="How hard you think"
+    y="How sure you feel"
+    w="How impulsive you are"
+    moderates="Changes this link"
+    direct="Direct link: β = .30, p < .001"
+    description={[
+      'Start: feeling supported by the nudge.',
+      'In between: how hard you think.',
+      'Changes the first link: how impulsive you are.',
+      'End: how sure you feel about your choice.',
+      'Feeling supported made people surer of their choice, directly (β = .30, p < .001).',
+    ]}
+  />
 </Figure>
 
-## Results
+## What I found
 
-<Findings items={[
-  'CFA supported a 4-factor, 18-item structure (CFI = .98, RMSEA = .02), cross-validated on split halves.',
-  'Outcome scales showed good reliability (α = .79 to .85).',
-  'Perceived need support predicted decision confidence directly (β = .30, p < .001).',
-]} />
+<Findings
+  items={[
+    'The survey holds up: 18 questions sort into 4 groups (CFI = .98, RMSEA = .02), and this held on both halves of the data.',
+    'The other measures were reliable too (α = .79 to .85).',
+    'When people felt a nudge supported their needs, they felt surer of their choice (β = .30, p < .001).',
+  ]}
+/>
 
-<PH>Two sentences on what the moderated mediation showed about cognitive effort and impulsivity.</PH>
+<PH>Two short sentences on what you found about how hard people think and how impulsive they are.</PH>
 
-## Contribution
+## What's next
 
-<PH>What the scale adds for HCI and nudging research.</PH>
+Other researchers can use the survey to measure how people see nudges.
 
-## Status and next steps
-
-<PH>Where the study stands now, and what comes next.</PH>
+<PH>Where the study stands now, and what comes next, in one or two lines.</PH>

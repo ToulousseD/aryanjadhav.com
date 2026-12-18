@@ -5,13 +5,13 @@ kind: Paper
 dates: Oct – Nov 2026
 order: 2
 featured: true
-outcome: 'PH: One sentence on the framework and the gap it points to.'
-summary: 'PH: Two sentences on the review, the finding about authority cues and the control-by-timing framework.'
+outcome: 'How can a screen help people trust AI the right amount, not too much and not too little?'
+summary: 'I read 50 sources on trust in AI. Making answers easy to check helps. Confident-sounding explanations make people trust AI more, right or wrong.'
 meta:
   - { label: Type, value: Literature review and framework }
   - { label: Published in, value: 'IJFMR, vol. 8, no. 6, 2026' }
   - { label: Dates, value: Oct – Nov 2026 }
-  - { label: Governance frame, value: 'EU AI Act, Article 14' }
+  - { label: Legal frame, value: 'EU AI Act, Article 14' }
 figures:
   - { value: '50', label: Sources reviewed }
   - { value: '3', label: 'Kinds of control: user-held, designer-fixed, system-moved' }
@@ -23,7 +23,7 @@ drawing: trust
 tone: lilac
 doodle: balance-scale
 status: Published
-tags: [Literature review, Framework, Human-centred AI]
+tags: [Literature review, Framework, Trust in AI]
 results:
   - Published in IJFMR, 2026
 next: nudging-scale
@@ -31,40 +31,48 @@ next: nudging-scale
 
 ## Summary
 
-<PH>Three or four sentences. What the review covered, what it found about verification cues and authority cues, the gap, and the framework.</PH>
+I read 50 sources on how people trust AI. Making an answer easy to check stops people trusting AI too much. Smooth, confident explanations do the opposite: people trust the AI more, even when it's wrong.
 
-## Research question
+I then sorted the ways a screen can give people control into three kinds, by who holds the control and when.
 
-<PH>The question in one or two sentences.</PH>
+## The question
 
-## Method
+How can a screen help people trust AI the right amount, not too much and not too little?
 
-<PH>How you searched, selected and coded the 50 sources, including coding each result by over-reliance, under-reliance or both.</PH>
+## How I did it
 
-## Results
+I gathered 50 sources on trust in machines, screen design, user control, chatbots (LLMs) and laws about watching over AI. For each finding, I noted whether it changes trusting too much, too little, or both.
 
-<Findings items={[
-  'Cues that make an output easier to verify reduce over-reliance.',
-  'Authority cues such as fluent explanations raise reliance whether or not the output is correct.',
-  'No user-held control design has been tested against both error types, including with LLMs.',
-]} />
+## What I found
 
-<Figure caption="The framework: three kinds of control crossed with timing. Each cell will hold the matching proposition from the paper." wide draft>
+<Findings
+  items={[
+    'Making an answer easy to check stops people trusting AI too much.',
+    'Smooth, confident explanations make people trust AI more, even when it is wrong.',
+    'No one has tested a control that people hold themselves against both mistakes, too much and too little trust, including with chatbots.',
+  ]}
+/>
+
+<Figure
+  caption="Three kinds of control, by when they happen. Each box will hold the matching idea from the paper."
+  wide
+  draft
+>
   <FrameworkGrid
-    caption="Kinds of control crossed with timing"
+    caption="Kinds of control, by timing"
     rows={[
-      { title: 'User-held', text: 'PH: One line on what the user controls.' },
-      { title: 'Designer-fixed', text: 'PH: One line on what the designer sets in advance.' },
-      { title: 'System-moved', text: 'PH: One line on what the system adjusts on its own.' },
+      { title: 'User-held', text: 'The person using it decides.' },
+      { title: 'Designer-fixed', text: 'The designer sets it in advance.' },
+      { title: 'System-moved', text: 'The system changes it by itself.' },
     ]}
     cols={['PH: Timing 1', 'PH: Timing 2', 'PH: Timing 3']}
   />
 </Figure>
 
-## Contribution
+## What it adds
 
-<PH>What the framework and the seven propositions offer designers and researchers.</PH>
+Seven ideas, each graded by how strong the evidence is, and a plan for six studies to test them. The legal frame is the EU AI Act, Article 14, which says people must be able to watch over AI.
 
-## Status and next steps
+## What's next
 
-<PH>The six-study research agenda in brief, and which study you would run first.</PH>
+<PH>Which of the six studies you would run first, in one line.</PH>
