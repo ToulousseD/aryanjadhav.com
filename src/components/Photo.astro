@@ -4,7 +4,7 @@
  * Until the file exists (file is empty), a line drawing stands in, marked as a draft illustration.
  * To swap in a real photo: put it in src/assets/photos and set "file" in site.json.
  */
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import T from './T.astro';
 import { getPhoto, site, stripPH } from '../lib/content';
 
@@ -18,6 +18,8 @@ interface Props {
   eager?: boolean;
   /** Widths to generate; wide banners need bigger ones */
   widths?: number[];
+  /** Which part stays in view when the frame crops, e.g. "50% 20%" */
+  position?: string;
 }
 const {
   file,
@@ -28,22 +30,49 @@ const {
   sizes = '(min-width: 64rem) 400px, 100vw',
   eager = false,
   widths = [400, 700, 1000, 1400],
+  position,
 } = Astro.props;
 const img = getPhoto(file);
+// The whole, uncropped photo, opened on click
+const full = img ? await getImage({ src: img, width: Math.min(img.width, 2000), format: 'webp' }) : undefined;
+const cleanAlt = stripPH(alt);
 ---
 
 <figure class="photo">
   <div class="frame" style={`aspect-ratio:${ratio}`}>
-    {img ? (
-      <Picture
-        src={img}
-        alt={stripPH(alt)}
-        formats={['avif', 'webp']}
-        widths={widths.filter((w) => w <= img.width)}
-        sizes={sizes}
-        loading={eager ? 'eager' : 'lazy'}
-        fetchpriority={eager ? 'high' : undefined}
-      />
+    {img && full ? (
+      <button
+        type="button"
+        class="zoom"
+        data-full={full.src}
+        data-alt={cleanAlt}
+        data-caption={caption ? stripPH(caption) : ''}
+        aria-label={`${cleanAlt} Open the whole photo.`}
+        aria-haspopup="dialog"
+      >
+        <Picture
+          src={img}
+          alt=""
+          formats={['avif', 'webp']}
+          widths={widths.filter((w) => w <= img.width)}
+          sizes={sizes}
+          loading={eager ? 'eager' : 'lazy'}
+          fetchpriority={eager ? 'high' : undefined}
+          style={position ? `object-position:${position}` : undefined}
+        />
+        <span class="expand" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"></path>
+          </svg>
+        </span>
+      </button>
     ) : (
       <div class="drawing" aria-hidden="true">
         <span class="draft">{site.caseStudy.draftIllustration}</span>
@@ -96,6 +125,43 @@ const img = getPhoto(file);
     overflow: hidden;
     background: var(--tint);
   }
+  .zoom {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+  .expand {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--dark);
+    border: 2px solid var(--dark);
+    opacity: 0.92;
+    transition: transform 0.15s ease;
+  }
+  .expand svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .zoom:hover .expand,
+  .zoom:focus-visible .expand {
+    transform: scale(1.12);
+  }
+  .zoom:focus-visible {
+    outline: 3px solid var(--main);
+    outline-offset: -3px;
+  }
   .frame :global(picture) {
     display: block;
     height: 100%;
@@ -133,4 +199,101 @@ const img = getPhoto(file);
     color: var(--ink2);
     font-size: var(--fs-small);
   }
+
+  /* The viewer is made by the script below, so its styles are global */
+  :global(.lightbox) {
+    width: min(96vw, 1400px);
+    max-width: none;
+    max-height: 94vh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  :global(.lightbox::backdrop) {
+    background: rgb(10 18 38 / 0.88);
+  }
+  :global(.lightbox figure) {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: center;
+  }
+  :global(.lightbox img) {
+    max-width: 100%;
+    max-height: calc(94vh - 5rem);
+    width: auto;
+    height: auto;
+    border-radius: var(--radius);
+    background: var(--tint);
+  }
+  :global(.lightbox figcaption) {
+    color: #fff;
+    font-size: var(--fs-small);
+    text-align: center;
+    max-width: 60ch;
+  }
+  :global(.lightbox .close) {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--dark);
+    background: var(--surface);
+    color: var(--dark);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.lightbox[open]) {
+      animation: lb-in 0.2s ease-out;
+    }
+    @keyframes lb-in {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+    }
+  }
 </style>
+
+<script>
+  // One shared viewer: click a photo to see the whole, uncropped image. Esc, the button or the backdrop closes it.
+  let box: HTMLDialogElement | null = null;
+  let opener: HTMLElement | null = null;
+
+  function viewer() {
+    if (box) return box;
+    box = document.createElement('dialog');
+    box.className = 'lightbox';
+    box.setAttribute('aria-label', 'Photo');
+    box.innerHTML =
+      '<button type="button" class="close">Close <span aria-hidden="true">✕</span></button><figure><img alt="" /><figcaption></figcaption></figure>';
+    box.querySelector('.close')!.addEventListener('click', () => box!.close());
+    box.addEventListener('click', (e) => {
+      if (e.target === box) box!.close();
+    });
+    box.addEventListener('close', () => opener?.focus());
+    document.body.append(box);
+    return box;
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>('.zoom');
+    if (!btn) return;
+    const d = viewer();
+    const img = d.querySelector('img')!;
+    const cap = d.querySelector('figcaption')!;
+    img.src = btn.dataset.full!;
+    img.alt = btn.dataset.alt ?? '';
+    cap.textContent = btn.dataset.caption ?? '';
+    cap.hidden = !btn.dataset.caption;
+    opener = btn;
+    d.showModal();
+    (d.querySelector('.close') as HTMLElement).focus();
+  });
+</script>

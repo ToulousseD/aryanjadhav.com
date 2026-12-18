@@ -272,6 +272,10 @@ const fullSentence = `${hero.headlineStart} ${words.slice(0, -1).join(', ')} and
     overflow: hidden;
     border: 3px solid var(--dark);
   }
+  /* The oval would clip the corner badge; the zoom cursor still shows it opens */
+  .portrait :global(.expand) {
+    display: none;
+  }
   .portrait :global(.frame) {
     border-radius: 0;
     background: var(--sky);

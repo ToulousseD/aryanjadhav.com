@@ -276,7 +276,8 @@
             "file": "tedx-candid.jpg",
             "alt": "Aryan in a grey blazer and a TEDxLNMIIT lanyard, laughing at a table.",
             "caption": "At TEDxLNMIIT. Photo: Imagination, LNMIIT photography club.",
-            "drawing": "stage"
+            "drawing": "stage",
+            "position": "50% 22%"
           },
           {
             "file": "tedx-team.jpg",

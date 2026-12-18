@@ -51,6 +51,7 @@ const a = site.about;
                     alt={ph.alt}
                     caption={ph.caption}
                     drawing={ph.drawing as any}
+                    position={(ph as { position?: string }).position}
                     ratio="4 / 3"
                     sizes="(min-width: 56rem) 420px, 100vw"
                   />
