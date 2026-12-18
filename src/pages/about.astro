@@ -16,7 +16,7 @@ const a = site.about;
     <Photo
       file={a.portrait.file}
       alt={a.portrait.alt}
-      ratio="21 / 9"
+      ratio="16 / 9"
       drawing="portrait"
       sizes="100vw"
       widths={[640, 1000, 1400, 2000, 2800]}
@@ -90,18 +90,6 @@ const a = site.about;
   .banner :global(.frame) {
     border-radius: 0;
     border-bottom: 2px solid var(--dark);
-  }
-  .banner :global(img) {
-    object-position: 50% 40%;
-  }
-  @media (max-width: 40rem) {
-    /* Phones: taller crop, kept on Aryan (right of centre) */
-    .banner :global(.frame) {
-      aspect-ratio: 4 / 3 !important;
-    }
-    .banner :global(img) {
-      object-position: 64% 40%;
-    }
   }
   .intro {
     padding-top: var(--space-7);
