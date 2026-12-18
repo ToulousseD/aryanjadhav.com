@@ -6,9 +6,9 @@ import sitemap from '@astrojs/sitemap';
 /**
  * SITE_URL is the address the site is served from. It is used for canonical URLs,
  * Open Graph tags and the sitemap. Change this one line when you move to a custom domain,
- * for example 'https://aryanjadhav.in'.
+ * for example 'https://aryanjadhav.com'.
  */
-const SITE_URL = 'https://touloussed.github.io';
+const SITE_URL = 'https://aryanjadhav.com';
 
 export default defineConfig({
   site: SITE_URL,
