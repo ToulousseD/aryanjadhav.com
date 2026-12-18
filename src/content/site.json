@@ -391,16 +391,16 @@
         "text": "Conducted a sensitivity analysis of the Mission’s $1/kg target, modeling the levelized cost of hydrogen (LCOH) across 32 parameter combinations using IEA/IRENA methodology."
       },
       {
-        "title": "Fake News Detector",
-        "org": "Course project, team of 4",
-        "dates": "Jan – May 2025",
-        "text": "Built a full-stack web app combining OWL ontology reasoning with ML classification. Designed the ontology in Protégé using OWL and RDFS and contributed to data preprocessing, model training, backend and frontend."
-      },
-      {
         "title": "2D Tile-Based Adventure Game",
         "org": "Java, Swing, Graphics2D",
         "text": "Built a Java game with a Swing GUI, pixel-perfect collision detection, 8-directional sprite animation, a 50×50 tile world with a scrolling camera and a 60 FPS game loop.",
         "dates": "Jul 2025"
+      },
+      {
+        "title": "Fake News Detector",
+        "org": "Course project, team of 4",
+        "dates": "Jan – May 2025",
+        "text": "Built a full-stack web app combining OWL ontology reasoning with ML classification. Designed the ontology in Protégé using OWL and RDFS and contributed to data preprocessing, model training, backend and frontend."
       }
     ]
   },
