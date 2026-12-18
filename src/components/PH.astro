@@ -1,0 +1,12 @@
+---
+/**
+ * Placeholder paragraph for MDX bodies. Usage: <PH>Two sentences on why client replies were slow.</PH>
+ * Add inline to render a span instead of a paragraph.
+ */
+interface Props {
+  inline?: boolean;
+}
+const Tag = Astro.props.inline ? 'span' : 'p';
+---
+
+<Tag data-placeholder><slot /></Tag>

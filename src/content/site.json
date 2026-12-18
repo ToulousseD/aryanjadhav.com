@@ -1,0 +1,430 @@
+{
+  "settings": {
+    "showDraftBar": true,
+    "draftBarText": "Draft: grey text is placeholder.",
+    "cvPdf": ""
+  },
+  "meta": {
+    "name": "Aryan Jadhav",
+    "description": "Aryan Jadhav studies how interface design shapes people's choices and their trust in AI. Portfolio of UX research, design and behavioural research.",
+    "skipLink": "Skip to content"
+  },
+  "nav": {
+    "label": "Main",
+    "homeLabel": "Aryan Jadhav, home",
+    "menuOpen": "Menu",
+    "menuClose": "Close menu",
+    "items": [
+      { "label": "Work", "href": "/work/" },
+      { "label": "Research", "href": "/research/" },
+      { "label": "About", "href": "/about/" },
+      { "label": "CV", "href": "/cv/" }
+    ]
+  },
+  "footer": {
+    "heading": "Get in touch",
+    "lead": "PH: One line inviting faculty or recruiters to write, and what you are happy to talk about.",
+    "email": "aryanjadhav090304@gmail.com",
+    "copyLabel": "Copy email",
+    "copiedLabel": "Copied",
+    "copiedAnnouncement": "Email address copied to the clipboard.",
+    "blockedMessage": "Copying is blocked here. Select the address to copy it.",
+    "links": [
+      { "label": "LinkedIn", "href": "https://www.linkedin.com/in/aryanmjadhav", "external": true },
+      { "label": "GitHub", "href": "https://github.com/ToulousseD", "external": true },
+      { "label": "CV", "href": "/cv/" }
+    ],
+    "smallPrint": "Built by Aryan Jadhav with Astro. Set in Atkinson Hyperlegible Next, a typeface the Braille Institute designed for legibility."
+  },
+  "home": {
+    "title": "Aryan Jadhav, HCI and behavioural research",
+    "description": "Aryan Jadhav studies how interface design shapes people's choices and their trust in AI. Selected UX research, design and research projects.",
+    "hero": {
+      "nameLines": ["Aryan", "Jadhav"],
+      "lead": "PH: One line on what you study, in your own words.",
+      "status": "B.Tech Computer Science and Engineering, LNMIIT Jaipur. Graduating May 2027.",
+      "applying": "PH: One line on the HCI master's programmes you are applying to.",
+      "primaryButton": { "label": "See selected work", "href": "#selected-work" },
+      "secondaryButton": { "label": "Read the CV", "href": "/cv/" }
+    },
+    "interests": {
+      "heading": "Research interests",
+      "items": [
+        "Human-computer interaction",
+        "Digital nudging and choice architecture",
+        "Behavioural research methods",
+        "Human-centred and explainable AI"
+      ]
+    },
+    "figure": {
+      "label": "Annotated example of a nudged checkout screen",
+      "caption": "How a nudged choice is built: the parts my research looks at.",
+      "screenTitle": "Choose delivery",
+      "standard": { "name": "Standard", "detail": "Free, arrives in 3 to 5 days" },
+      "socialNorm": "Most people choose Standard",
+      "express": { "name": "Express", "detail": "₹99, arrives tomorrow" },
+      "suggestion": { "text": "Suggested for you: Standard", "why": "Why this?" },
+      "confidence": { "label": "How sure are you?", "value": 72 },
+      "continue": "Continue",
+      "annotations": {
+        "default": { "title": "Default option", "text": "Pre-selected, so doing nothing is a choice." },
+        "norm": { "title": "Social norm cue", "text": "Tells people what others picked." },
+        "ai": { "title": "AI suggestion with a reason", "text": "An explanation can raise trust, right or wrong." },
+        "confidence": { "title": "Decision confidence", "text": "What my scale study measures." }
+      }
+    },
+    "selectedWork": {
+      "heading": "Selected work",
+      "intro": "PH: One sentence on what ties these four projects together.",
+      "items": ["work/bim-handoff", "research/nudging-scale", "research/trust-calibration", "work/museum-app"]
+    },
+    "moreProjects": {
+      "heading": "More projects",
+      "items": [
+        { "title": "Predictive maintenance dashboard", "meta": "Engineering project · Aug – Dec 2025", "href": "/work/predictive-maintenance/" },
+        { "title": "Explainable threat modelling for cyber-physical systems", "meta": "Research · Jan – May 2026", "href": "/research/#xai-threat-modeling" },
+        { "title": "IndiVision-Festival: cultural vision dataset and ViT ablation", "meta": "Course project · Jan – May 2026", "href": "/research/#indivision" }
+      ]
+    }
+  },
+  "work": {
+    "title": "Work",
+    "description": "UX research, design and engineering projects by Aryan Jadhav.",
+    "intro": "PH: Two sentences introducing your design and engineering work, and how research shapes it.",
+    "researchLine": "Looking for the studies and the paper?",
+    "researchLinkLabel": "See research"
+  },
+  "research": {
+    "title": "Research",
+    "description": "Aryan Jadhav's research on digital nudging, trust calibration in AI-assisted interfaces and explainable AI.",
+    "intro": "PH: Two sentences on the questions that drive your research.",
+    "interestsHeading": "Interests and where they show up",
+    "interests": [
+      {
+        "title": "Human-computer interaction",
+        "text": "PH: One line on what draws you to HCI.",
+        "links": [
+          { "label": "BIM client handoff", "href": "/work/bim-handoff/" },
+          { "label": "Museum booking app", "href": "/work/museum-app/" },
+          { "label": "Predictive maintenance dashboard", "href": "/work/predictive-maintenance/" }
+        ]
+      },
+      {
+        "title": "Digital nudging and choice architecture",
+        "text": "PH: One line on what you want to understand about nudges.",
+        "links": [{ "label": "Perceived Digital Nudging Scale", "href": "/research/nudging-scale/" }]
+      },
+      {
+        "title": "Behavioural research methods",
+        "text": "PH: One line on the methods you use and want to learn.",
+        "links": [
+          { "label": "Perceived Digital Nudging Scale", "href": "/research/nudging-scale/" },
+          { "label": "BIM client handoff interviews", "href": "/work/bim-handoff/" }
+        ]
+      },
+      {
+        "title": "Human-centred and explainable AI",
+        "text": "PH: One line on why calibrated trust in AI matters to you.",
+        "links": [
+          { "label": "Trust calibration paper", "href": "/research/trust-calibration/" },
+          { "label": "Explainable threat modelling", "href": "#xai-threat-modeling" },
+          { "label": "IndiVision-Festival", "href": "#indivision" }
+        ]
+      }
+    ],
+    "publicationsHeading": "Publications",
+    "publicationLinkLabel": "Read about the paper",
+    "projectsHeading": "Research projects",
+    "projectLinkLabel": "Read the study",
+    "projects": [
+      {
+        "id": "xai-threat-modeling",
+        "title": "Explainable threat modelling for cyber-physical systems",
+        "meta": [
+          { "label": "Dates", "value": "Jan – May 2026" },
+          { "label": "Supervisor", "value": "Dr. Ashish Kumar Dwivedi, LNMIIT" },
+          { "label": "Data", "value": "SWaT industrial control dataset" },
+          { "label": "Model", "value": "LSTM autoencoder with attention, hardened with weighted adversarial training" }
+        ],
+        "chips": ["1.4M+ samples", "36 attack scenarios", "AUC 0.997", "96% accuracy", "86% recall", "STRIDE-linked explanations"],
+        "text": "PH: Two or three sentences on the question, what you built and what the explanations let an analyst do."
+      },
+      {
+        "id": "indivision",
+        "title": "IndiVision-Festival: cultural vision dataset and ViT ablation",
+        "meta": [
+          { "label": "Dates", "value": "Jan – May 2026" },
+          { "label": "Context", "value": "Course project, team of 5" },
+          { "label": "Model", "value": "Fine-tuned ViT-Base" }
+        ],
+        "chips": ["2,500 festival images", "87.8% accuracy", "144 attention heads ablated", "7.6% high-importance, all in early layers"],
+        "text": "PH: Two or three sentences on the Western-centric bias problem and what the ablation showed."
+      }
+    ]
+  },
+  "about": {
+    "title": "About",
+    "description": "About Aryan Jadhav: education, certifications, skills, leadership and languages.",
+    "heading": "About me",
+    "portrait": { "file": "", "alt": "Portrait of Aryan Jadhav" },
+    "bio": [
+      "PH: Paragraph one. Who you are and what you study.",
+      "PH: Paragraph two. How you came to HCI and behavioural research, and what you have learnt so far.",
+      "PH: Paragraph three. What you want to study in a master's programme, and why."
+    ],
+    "educationHeading": "Education",
+    "education": [
+      {
+        "title": "B.Tech in Computer Science and Engineering",
+        "org": "The LNM Institute of Information Technology (LNMIIT), Jaipur",
+        "dates": "Aug 2023 – May 2027 (expected)"
+      }
+    ],
+    "courseworkHeading": "Relevant coursework",
+    "coursework": [
+      "Design and Implementation of Human-Computer Interfaces (NPTEL)",
+      "Psychology, Technology and Society",
+      "Probability and Statistics",
+      "Data Science",
+      "Software Engineering",
+      "Artificial Intelligence",
+      "Responsible and Safe AI Systems (NPTEL)"
+    ],
+    "certificationsHeading": "Certifications",
+    "certifications": [
+      { "title": "Design and Implementation of Human-Computer Interfaces", "org": "IIT Guwahati, NPTEL", "result": "Elite + Silver, top 5% nationally", "dates": "Jul – Oct 2026" },
+      { "title": "Responsible and Safe AI Systems", "org": "IIIT Hyderabad, NPTEL", "result": "Elite + Silver, top 5% nationally", "dates": "Jul – Oct 2026" },
+      { "title": "Google UX Design Professional Certificate", "org": "Coursera", "result": "", "dates": "Sep 2026" },
+      { "title": "Foundations and Theories of Human-Machine Communication", "org": "Sage Publications, Coursera", "result": "", "dates": "Nov 2026" },
+      { "title": "Human-Centered AI", "org": "Google Cloud, Coursera", "result": "", "dates": "Nov 2026" }
+    ],
+    "skillsHeading": "Skills",
+    "skills": [
+      { "group": "HCI and UX design", "items": "Figma, user research, usability testing, wireframing, low- and high-fidelity prototyping, UI design" },
+      { "group": "Research methods", "items": "Psychometric scale development, behavioural study design, SPSS, R" },
+      { "group": "Programming", "items": "Python, Java, C, JavaScript" },
+      { "group": "ML and deep learning", "items": "PyTorch, Keras, scikit-learn, Hugging Face, Transformers, ViT, LSTM autoencoders, XGBoost" },
+      { "group": "Computer vision", "items": "Semantic segmentation, OpenCV, attention mechanisms" },
+      { "group": "Web and databases", "items": "React, Flask, HTML, CSS, REST APIs, MySQL, MongoDB" },
+      { "group": "Tools", "items": "Git, OWL ontology, Stable Diffusion, LoRA" }
+    ],
+    "leadershipHeading": "Leadership and writing",
+    "leadership": [
+      {
+        "title": "Content creator, TEDxLNMIIT",
+        "dates": "2024, 2025",
+        "text": "Wrote event content and emails, and worked with speakers to refine their scripts. One of 6 content writers in 2024 and 5 in 2025, in a core team of about 40.",
+        "photos": [
+          { "file": "", "alt": "PH: Describe the candid TEDx photo.", "caption": "PH: Caption for the candid TEDx photo. Photo: Imagination, LNMIIT photography club.", "drawing": "stage" },
+          { "file": "", "alt": "PH: Describe the TEDx team photo.", "caption": "PH: Caption for the TEDx team photo. Photo: Imagination, LNMIIT photography club.", "drawing": "team" }
+        ]
+      },
+      {
+        "title": "Head organiser, Ganesh Chaturthi, LNMIIT",
+        "dates": "2025",
+        "text": "Led a 50-member team to run a 3-day festival, from the idol installation and dhol-tasha processions to games, prayers and the gulal celebration. Funded by the college and student contributions, with about 1,000 attendees across all events.",
+        "photos": [
+          { "file": "", "alt": "PH: Describe the Ganesh Chaturthi team photo, for example who is in it and where.", "caption": "PH: Caption with the year, once confirmed.", "drawing": "team" }
+        ]
+      },
+      {
+        "title": "Member, Media Cell and Literary Committee, LNMIIT",
+        "dates": "2023 – 2025",
+        "text": "PH: One sentence on what you did for the Media Cell and the Literary Committee.",
+        "photos": []
+      }
+    ],
+    "languagesHeading": "Languages",
+    "languages": ["English", "Hindi", "Marathi"]
+  },
+  "cv": {
+    "title": "CV",
+    "description": "The CV of Aryan Jadhav, B.Tech Computer Science and Engineering at LNMIIT Jaipur.",
+    "heading": "Curriculum vitae",
+    "intro": "Aryan Manoj Jadhav. B.Tech Computer Science and Engineering, LNMIIT Jaipur, graduating May 2027.",
+    "downloadLabel": "Download CV (PDF)",
+    "pdfMissing": "PH: PDF download goes here once the version without phone number and address is ready.",
+    "sections": [
+      {
+        "heading": "Research interests",
+        "text": "Human-computer interaction, digital nudging and choice architecture, behavioural research methods, human-centred and explainable AI."
+      },
+      {
+        "heading": "Education",
+        "entries": [
+          {
+            "title": "B.Tech in Computer Science and Engineering",
+            "org": "The LNM Institute of Information Technology (LNMIIT), Jaipur, India",
+            "dates": "Aug 2023 – May 2027 (expected)",
+            "bullets": [
+              "Relevant coursework: Design and Implementation of Human-Computer Interfaces (NPTEL); Psychology, Technology and Society; Probability and Statistics; Data Science; Software Engineering; Artificial Intelligence; Responsible and Safe AI Systems (NPTEL)."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Experience",
+        "entries": [
+          {
+            "title": "Intern, UX research and workflow engineering",
+            "org": "Enteledge Private Limited, Aurangabad, India",
+            "dates": "May – Jul 2026",
+            "link": { "label": "Case study", "href": "/work/bim-handoff/" },
+            "bullets": [
+              "Project: improving asynchronous client communication in distributed BIM projects.",
+              "Ran a self-directed, user-centred study of how India-based Building Information Modelling (BIM) teams communicate with overseas clients who have little or no overlap in working hours, a handoff process that had never been formally studied or designed.",
+              "Interviewed 5 team members as they walked through their daily workflow, and mapped friction points in the clarification handoff between modellers and clients, where questions about missing drawings, ambiguous scope items or design conflicts often waited a full working day for a reply, and unclear answers added further cycles.",
+              "Designed a Figma prototype of a new clarification handoff, aimed at getting clear, complete answers from clients in a single cycle, reviewed it with the same 5 participants, and handed the final prototype over to the company."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Research experience",
+        "entries": [
+          {
+            "title": "Digital nudging and user behaviour",
+            "org": "Under Dr. Rajbala Singh, LNMIIT",
+            "dates": "Aug 2025 – present",
+            "link": { "label": "Study page", "href": "/research/nudging-scale/" },
+            "bullets": [
+              "Investigating how digital nudges grounded in Self-Determination Theory affect users' cognitive effort and decision confidence.",
+              "Developed the Perceived Digital Nudging Scale (PDNS), a scenario-based instrument classifying nudges by SDT needs and compliance principles. CFA supported a 4-factor, 18-item structure (CFI = .98, RMSEA = .02), cross-validated on split halves.",
+              "Collected 318 responses (N = 286 after attention checks). Outcome scales showed good reliability (α = .79 to .85).",
+              "Tested a moderated mediation model (PROCESS Model 7, 5,000 bootstraps) with cognitive effort as mediator and impulsivity as moderator. Perceived need support predicted decision confidence directly (β = .30, p < .001)."
+            ]
+          },
+          {
+            "title": "Explainable AI-based threat modelling for cyber-physical systems",
+            "org": "Under Dr. Ashish Kumar Dwivedi, LNMIIT",
+            "dates": "Jan – May 2026",
+            "link": { "label": "Project summary", "href": "/research/#xai-threat-modeling" },
+            "bullets": [
+              "Applied STRIDE threat modelling to the SWaT industrial control dataset (1.4M+ samples, 36 attack scenarios).",
+              "Built an LSTM autoencoder with attention for unsupervised anomaly detection, reaching 96% accuracy, 86% recall and an AUC of 0.997.",
+              "Produced STRIDE-linked threat explanations that analysts can interpret, using feature-level reconstruction error and sensor-type rule matching.",
+              "Tested robustness against PGD adversarial attacks and hardened the model with weighted adversarial training (0.8/0.2 loss)."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Publications",
+        "entries": [
+          {
+            "title": "A. M. Jadhav, \"Trust Calibration and User Control in AI-Assisted Interfaces: Literature Review and Framework,\" IJFMR, vol. 8, no. 6, 2026.",
+            "org": "",
+            "dates": "Oct – Nov 2026",
+            "link": { "label": "Paper page", "href": "/research/trust-calibration/" },
+            "bullets": [
+              "Integrative literature review of 50 sources on trust in automation, interface cues, user control, LLMs and AI oversight regulation, coding each empirical result by whether it affects over-reliance, under-reliance or both.",
+              "Found that cues making an output easier to verify reduce over-reliance, while authority cues such as fluent explanations raise reliance whether or not the output is correct.",
+              "Proposed a framework of three kinds of control (user-held, designer-fixed, system-moved) crossed with timing, a governance frame (EU AI Act Article 14) and seven evidence-graded propositions, plus a six-study research agenda."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Projects",
+        "entries": [
+          {
+            "title": "Public museum app, Google UX Design Certificate capstone",
+            "org": "",
+            "dates": "Aug – Sep 2026",
+            "link": { "label": "Case study", "href": "/work/museum-app/" },
+            "bullets": [
+              "Designed an exhibition-booking mobile app for a fictional public museum end to end, from concept to an interactive high-fidelity prototype in Figma.",
+              "Built personas, empathy maps and journey maps from simulated interviews with AI-generated personas, and ran simulated usability tests with the same personas.",
+              "Designed a booking flow that needs no account, shows access details with the date staff last verified them, and offers an alternative at dead ends such as a sold-out slot or an out-of-service lift."
+            ]
+          },
+          {
+            "title": "Predictive maintenance system (course project, team of 4)",
+            "org": "",
+            "dates": "Aug – Dec 2025",
+            "link": { "label": "Case study", "href": "/work/predictive-maintenance/" },
+            "bullets": [
+              "As a team, built a full-stack ML platform (Next.js, TypeScript, Express, Flask) that uses XGBoost on AI4I 2020 data to forecast five failure modes with feature-level attributions, plus role-based dashboards, automated alerts and CSV exports.",
+              "Individually designed the UI and UX in Figma, built the real-time dashboard frontend and led system architecture."
+            ]
+          },
+          {
+            "title": "IndiVision-Festival: cultural vision dataset and ViT ablation (course project, team of 5)",
+            "org": "",
+            "dates": "Jan – May 2026",
+            "bullets": [
+              "Co-built a 2,500-image Indian festival dataset to address Western-centric bias in vision benchmarks.",
+              "With one teammate, ran an ablation across all 144 attention heads of a fine-tuned ViT-Base (87.8% accuracy), finding that only 7.6% were high-importance, all in the early layers."
+            ]
+          },
+          {
+            "title": "Fake news detector (course project, team of 4)",
+            "org": "",
+            "dates": "Jan – May 2025",
+            "bullets": [
+              "Built a full-stack web app combining OWL ontology reasoning with ML classification. Designed the ontology in Protégé using OWL and RDFS, and contributed to data preprocessing, model training, backend and frontend."
+            ]
+          },
+          {
+            "title": "Techno-economic analysis of India's National Green Hydrogen Mission",
+            "org": "Under Dr. Somnath Biswas, LNMIIT",
+            "dates": "Jan – May 2026",
+            "bullets": [
+              "Ran a sensitivity analysis of the Mission's $1/kg target, modelling the levelised cost of hydrogen (LCOH) across 32 parameter combinations using IEA/IRENA methodology."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Certifications",
+        "entries": [
+          { "title": "Design and Implementation of Human-Computer Interfaces", "org": "IIT Guwahati, NPTEL. Elite + Silver, top 5% nationally (80/100)", "dates": "Jul – Oct 2026" },
+          { "title": "Responsible and Safe AI Systems", "org": "IIIT Hyderabad, NPTEL. Elite + Silver, top 5% nationally (79/100)", "dates": "Jul – Oct 2026" },
+          { "title": "Google UX Design Professional Certificate", "org": "Coursera. Eight courses: UX research, wireframing, low- and high-fidelity prototyping in Figma, usability testing, responsive web UI design", "dates": "Sep 2026" },
+          { "title": "Foundations and Theories of Human-Machine Communication", "org": "Sage Publications, Coursera", "dates": "Nov 2026" },
+          { "title": "Human-Centered AI", "org": "Google Cloud, Coursera", "dates": "Nov 2026" },
+          { "title": "BlockBase 2025, Web3 and DeFi workshop", "org": "Finance and Economics Club, IIT Guwahati", "dates": "Apr 2025" }
+        ]
+      },
+      {
+        "heading": "Skills",
+        "list": [
+          "HCI and UX design: Figma, user research, usability testing, wireframing, low- and high-fidelity prototyping, UI design",
+          "Research methods: psychometric scale development, behavioural study design, SPSS, R",
+          "Programming: Python, Java, C, JavaScript",
+          "ML and deep learning: PyTorch, Keras, scikit-learn, Hugging Face, Transformers, ViT, LSTM autoencoders, XGBoost",
+          "Computer vision: semantic segmentation, OpenCV, attention mechanisms",
+          "Web and databases: React, Flask, HTML, CSS, REST APIs, MySQL, MongoDB",
+          "Tools: Git, OWL ontology, Stable Diffusion, LoRA",
+          "Languages: English, Hindi, Marathi"
+        ]
+      },
+      {
+        "heading": "Leadership",
+        "list": [
+          "Content creator, TEDxLNMIIT (2024, 2025): wrote event content and emails, and worked with speakers to refine their scripts, as one of 6 content writers in 2024 and 5 in 2025, in a core team of about 40.",
+          "Head organiser, Ganesh Chaturthi, LNMIIT (2025): led a 50-member team to run a 3-day festival with about 1,000 attendees across all events.",
+          "Member, Media Cell and Literary Committee, LNMIIT (2023 – 2025)."
+        ]
+      }
+    ]
+  },
+  "caseStudy": {
+    "backLabel": "All work",
+    "backLabelResearch": "All research",
+    "tocLabel": "On this page",
+    "nextLabel": "Next case study",
+    "draftIllustration": "Draft illustration",
+    "citationLabel": "Citation",
+    "paperLinkLabel": "Read the paper",
+    "paperLinkMissing": "PH: Link to the paper once the URL is available."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page doesn't exist, or it has moved.",
+    "links": [
+      { "label": "Go to the home page", "href": "/" },
+      { "label": "See the work", "href": "/work/" }
+    ]
+  }
+}
