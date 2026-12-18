@@ -158,7 +158,8 @@ const statusKey = (d.status ?? '').toLowerCase().replace(/[^a-z]+/g, '-');
   }
   [data-status='published'] .dot,
   [data-status='handed-to-company'] .dot,
-  [data-status='completed'] .dot {
+  [data-status='completed'] .dot,
+  [data-status='capstone-project'] .dot {
     background: var(--accent);
   }
   [data-status='in-progress'] .dot {
