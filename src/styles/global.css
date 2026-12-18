@@ -133,11 +133,11 @@ a:hover {
   padding-inline: var(--gutter);
 }
 .band-main {
-  background: var(--main);
+  background: var(--main-fill);
   color: var(--on-main);
 }
 .band-dark {
-  background: var(--dark);
+  background: var(--band-dark);
   color: var(--on-dark);
 }
 .band-accent {
@@ -189,12 +189,12 @@ a:hover {
 }
 .btn-primary {
   background: var(--pop);
-  color: var(--dark);
+  color: var(--on-pop);
   box-shadow: inset 0 0 0 2px var(--dark);
 }
 .btn-primary:hover {
   background: var(--dark);
-  color: #fff;
+  color: var(--on-ink);
 }
 .btn-secondary {
   background: transparent;
@@ -272,4 +272,11 @@ a:hover {
   @view-transition {
     navigation: none;
   }
+}
+
+/* Theme switch: the new theme spreads out of the toggle (Header.astro animates the circle) */
+html.theme-spreading::view-transition-old(root),
+html.theme-spreading::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

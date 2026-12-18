@@ -30,19 +30,54 @@ const { nav } = site;
       </div>
     </nav>
 
-    <button class="menu-btn" type="button" popovertarget="site-menu" aria-label={nav.menuOpen}>
-      <svg
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.25"
-        stroke-linecap="round"
+    <div class="tools">
+      <button
+        class="theme-btn"
+        type="button"
+        aria-label={nav.themeLabel}
+        title={nav.themeLabel}
+        aria-pressed="false"
+        data-theme-toggle
       >
-        <path d="M4 7h16M4 12h16M4 17h16"></path>
-      </svg>
-      <span>{nav.menuOpen}</span>
-    </button>
+        <svg
+          class="moon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"></path>
+        </svg>
+        <svg
+          class="sun"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <circle cx="12" cy="12" r="4.2"></circle>
+          <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path>
+        </svg>
+      </button>
+      <button class="menu-btn" type="button" popovertarget="site-menu" aria-label={nav.menuOpen}>
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.25"
+          stroke-linecap="round"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <span>{nav.menuOpen}</span>
+      </button>
+    </div>
 
     <div id="site-menu" class="menu-panel" popover>
       <nav aria-label={nav.label}>
@@ -119,6 +154,55 @@ const { nav } = site;
     document.fonts?.ready.then(() => place(current, false));
   }
   initPill();
+
+  // Dark mode. The choice is saved; Base.astro applies it before first paint.
+  // Where the browser supports view transitions, the new theme spreads out of the
+  // button as a growing circle. Reduced motion, or no support: it switches at once.
+  function initTheme() {
+    const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+    if (!btn) return;
+    const root = document.documentElement;
+    const isDark = () => root.dataset.theme === 'dark';
+    const sync = () => btn.setAttribute('aria-pressed', String(isDark()));
+    sync();
+
+    btn.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      const apply = () => {
+        if (next === 'dark') root.dataset.theme = 'dark';
+        else delete root.dataset.theme;
+        sync();
+        try {
+          localStorage.setItem('theme', next);
+        } catch {}
+      };
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!document.startViewTransition || reduce) {
+        apply();
+        return;
+      }
+      const r = btn.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 2;
+      const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.classList.add('theme-spreading');
+      const vt = document.startViewTransition(apply);
+      vt.ready
+        .then(() => {
+          root.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+            {
+              duration: 700,
+              easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
+              pseudoElement: '::view-transition-new(root)',
+            },
+          );
+        })
+        .catch(() => {});
+      vt.finished.finally(() => root.classList.remove('theme-spreading'));
+    });
+  }
+  initTheme();
 </script>
 
 <style>
@@ -152,6 +236,7 @@ const { nav } = site;
     border-radius: 42% 58% 50% 50% / 55% 45% 55% 45%;
     background: var(--pop);
     border: 2px solid var(--dark);
+    color: var(--on-pop);
     font-size: 0.95rem;
     letter-spacing: 0;
     transform: rotate(-6deg);
@@ -210,6 +295,49 @@ const { nav } = site;
       transform var(--dur-2) var(--ease-out),
       opacity var(--dur-1) ease;
     pointer-events: none;
+  }
+
+  .nav-desktop {
+    margin-left: auto;
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .theme-btn {
+    display: inline-grid;
+    place-items: center;
+    width: var(--target);
+    height: var(--target);
+    padding: 0;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--dark);
+    border: 1.5px solid var(--border-strong);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-1) ease,
+      transform var(--dur-2) var(--ease-out);
+  }
+  .theme-btn:hover {
+    background: var(--tint);
+  }
+  .theme-btn:hover svg {
+    transform: rotate(-14deg);
+  }
+  .theme-btn svg {
+    grid-area: 1 / 1;
+    width: 1.3rem;
+    height: 1.3rem;
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .theme-btn .sun,
+  :global([data-theme='dark']) .theme-btn .moon {
+    display: none;
+  }
+  :global([data-theme='dark']) .theme-btn .sun {
+    display: block;
   }
 
   .menu-btn {

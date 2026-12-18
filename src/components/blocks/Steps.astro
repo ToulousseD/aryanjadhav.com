@@ -58,7 +58,7 @@ const { items, variant = 'numbers', label } = Astro.props;
     gap: 0.25rem;
     padding: var(--space-4);
     border-radius: 16px;
-    background: #fff;
+    background: var(--surface);
     border: 2px solid var(--dark);
     box-shadow: 3px 3px 0 var(--dark);
   }
@@ -87,6 +87,7 @@ const { items, variant = 'numbers', label } = Astro.props;
     border-radius: 50%;
     background: var(--pop);
     border: 2px solid var(--dark);
+    color: var(--on-pop);
     font-weight: 800;
   }
   .phases .title {
