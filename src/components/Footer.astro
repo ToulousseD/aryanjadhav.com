@@ -1,0 +1,190 @@
+---
+import { site } from '../lib/content';
+import T from './T.astro';
+const f = site.footer;
+---
+
+<footer class="site-footer band-dark on-dark">
+  <div class="wrap">
+    <h2 class="heading">{f.heading}</h2>
+    <T as="p" class="lead" text={f.lead} />
+
+    <div class="email-row">
+      <a class="email" href={`mailto:${f.email}`} id="footer-email">{f.email}</a>
+      <button class="copy btn" type="button" data-copy-email={f.email} data-copied={f.copiedLabel}>
+        <span class="icons" aria-hidden="true">
+          <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+            <path d="M5 15V6a2 2 0 0 1 2-2h9"></path>
+          </svg>
+          <svg class="i-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+          </svg>
+        </span>
+        <span class="label">{f.copyLabel}</span>
+      </button>
+    </div>
+    <p class="status" role="status" aria-live="polite" data-copy-status data-ok={f.copiedAnnouncement} data-blocked={f.blockedMessage}></p>
+
+    <ul class="links">
+      {
+        f.links.map((l) => (
+          <li>
+            <a href={l.href} rel={l.external ? 'me noopener' : undefined}>
+              {l.label}
+              {l.external && (
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              )}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="small">{f.smallPrint}</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+    const label = btn.querySelector('.label')!;
+    const original = label.textContent;
+    const status = document.querySelector<HTMLElement>('[data-copy-status]')!;
+    let timer: number | undefined;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copyEmail!);
+        btn.classList.add('is-copied');
+        label.textContent = btn.dataset.copied!;
+        status.textContent = status.dataset.ok!;
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          btn.classList.remove('is-copied');
+          label.textContent = original;
+          status.textContent = '';
+        }, 2400);
+      } catch {
+        status.textContent = status.dataset.blocked!;
+        const email = document.getElementById('footer-email');
+        if (email) {
+          const range = document.createRange();
+          range.selectNodeContents(email);
+          const sel = window.getSelection();
+          sel?.removeAllRanges();
+          sel?.addRange(range);
+        }
+      }
+    });
+  });
+</script>
+
+<style>
+  .site-footer {
+    padding-block: var(--space-8) var(--space-6);
+    margin-top: var(--space-9);
+  }
+  .heading {
+    font-size: var(--fs-h1);
+    line-height: var(--lh-tight);
+    font-weight: 800;
+  }
+  .lead {
+    margin-top: var(--space-3);
+    max-width: var(--measure);
+    font-size: var(--fs-lead);
+  }
+  .email-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    margin-top: var(--space-6);
+  }
+  .email {
+    font-size: clamp(1.25rem, 0.9rem + 1.8vw, 2rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .email:hover {
+    color: var(--on-dark-2);
+  }
+  .copy {
+    background: oklch(100% 0 0 / 0.1);
+    color: #fff;
+    box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.35);
+  }
+  .copy:hover {
+    background: oklch(100% 0 0 / 0.18);
+  }
+  .icons {
+    position: relative;
+    width: 1.15em;
+    height: 1.15em;
+  }
+  .icons svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition:
+      opacity var(--dur-2) ease,
+      filter var(--dur-2) ease,
+      transform var(--dur-2) var(--ease-out);
+  }
+  /* Blurred icon swap (H7): the only blurred animation on the site */
+  .i-tick {
+    opacity: 0;
+    filter: blur(3px);
+    transform: scale(0.6);
+  }
+  .is-copied .i-copy {
+    opacity: 0;
+    filter: blur(3px);
+    transform: scale(0.6);
+  }
+  .is-copied .i-tick {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+  .status {
+    min-height: 1.6em;
+    margin-top: var(--space-2);
+    color: var(--on-dark-2);
+    font-size: var(--fs-small);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-5);
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    min-height: var(--target);
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+  .links a:hover {
+    color: var(--on-dark-2);
+  }
+  .links svg {
+    width: 1em;
+    height: 1em;
+  }
+  .small {
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid oklch(100% 0 0 / 0.16);
+    color: var(--on-dark-2);
+    font-size: var(--fs-small);
+    max-width: var(--measure);
+  }
+</style>

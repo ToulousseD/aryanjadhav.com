@@ -1,0 +1,94 @@
+---
+import '../styles/global.css';
+import fontLatin from '../assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/content';
+
+interface Props {
+  title: string; // page name; " | Aryan Jadhav" is added
+  description: string;
+  fullTitle?: boolean; // use title as-is (home page)
+  ogImage?: string;
+}
+const { title, description, fullTitle = false, ogImage = '/og/default.png' } = Astro.props;
+const pageTitle = fullTitle ? title : `${title} | ${site.meta.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogUrl = new URL(ogImage, Astro.site);
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#1f4e8c" />
+    <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.meta.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{site.meta.skipLink}</a>
+    {
+      site.settings.showDraftBar && (
+        <p class="draft-bar" data-draft-bar>
+          {site.settings.draftBarText}
+        </p>
+      )
+    }
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: var(--space-3);
+    top: var(--space-3);
+    z-index: 100;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-inner);
+    background: var(--surface);
+    color: var(--main);
+    font-weight: 700;
+    box-shadow: var(--shadow-md);
+    transform: translateY(-200%);
+  }
+  .skip:focus {
+    transform: none;
+  }
+  .draft-bar {
+    padding: 0.35rem var(--gutter);
+    background: var(--dark);
+    color: var(--on-dark);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    text-align: center;
+  }
+  main:focus {
+    outline: none;
+  }
+</style>
