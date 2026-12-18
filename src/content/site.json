@@ -79,8 +79,8 @@
         "href": "/cv/"
       },
       "photo": {
-        "file": "",
-        "alt": "Portrait of Aryan Jadhav"
+        "file": "aryan-home.jpg",
+        "alt": "Aryan Jadhav smiling on a rooftop under a cloudy sky."
       }
     },
     "interests": {
@@ -261,8 +261,8 @@
     "description": "About Aryan Jadhav.",
     "heading": "About me",
     "portrait": {
-      "file": "",
-      "alt": "Portrait of Aryan Jadhav"
+      "file": "aryan-about.jpg",
+      "alt": "Aryan Jadhav smiling at night, with city lights behind him."
     },
     "bio": ["PH: Who you are, in two short lines.", "PH: Why you love this work, in two short lines."],
     "leadershipHeading": "Outside class",
@@ -273,15 +273,15 @@
         "text": "I wrote the event's words and emails, and helped speakers polish their talks.",
         "photos": [
           {
-            "file": "",
-            "alt": "PH: Describe the candid TEDx photo.",
-            "caption": "PH: Caption for the candid TEDx photo. Photo: Imagination, LNMIIT photography club.",
+            "file": "tedx-candid.jpg",
+            "alt": "Aryan in a grey blazer and a TEDxLNMIIT lanyard, laughing at a table.",
+            "caption": "At TEDxLNMIIT. Photo: Imagination, LNMIIT photography club.",
             "drawing": "stage"
           },
           {
-            "file": "",
-            "alt": "PH: Describe the TEDx team photo.",
-            "caption": "PH: Caption for the TEDx team photo. Photo: Imagination, LNMIIT photography club.",
+            "file": "tedx-team.jpg",
+            "alt": "A big group in formal clothes and lanyards, posing together in a hall.",
+            "caption": "The TEDxLNMIIT team. Photo: Imagination, LNMIIT photography club.",
             "drawing": "team"
           }
         ]
@@ -292,10 +292,22 @@
         "text": "I led a team of 50 to run a 3-day festival for about 1,000 people.",
         "photos": [
           {
-            "file": "",
-            "alt": "PH: Describe the Ganesh Chaturthi team photo, for example who is in it and where.",
-            "caption": "PH: Caption with the year, once confirmed.",
+            "file": "ganesh-team.jpg",
+            "alt": "About 45 students on a red stage in front of the Ganesh idol, under hanging paper decorations.",
+            "caption": "The team on the festival stage. Photo: Imagination, LNMIIT photography club.",
             "drawing": "team"
+          },
+          {
+            "file": "ganesh-crowd.jpg",
+            "alt": "Students dancing at night as pink and yellow colour powder flies over a truck carrying the idol.",
+            "caption": "The procession. Photo: Imagination, LNMIIT photography club.",
+            "drawing": "team"
+          },
+          {
+            "file": "ganesh-idol.jpg",
+            "alt": "The Ganesh idol on a gold throne, lit pink and yellow, with paper decorations beside it.",
+            "caption": "The idol. Photo: Imagination, LNMIIT photography club.",
+            "drawing": "stage"
           }
         ]
       },

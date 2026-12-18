@@ -145,8 +145,13 @@ const a = site.about;
     max-width: 28rem;
   }
   @media (min-width: 40rem) {
-    .lead-photos.n-2 {
+    .lead-photos.n-2,
+    .lead-photos.n-3 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /* Three photos: the first one wide on top, two below */
+    .lead-photos.n-3 > :global(:first-child) {
+      grid-column: 1 / -1;
     }
   }
   @media (min-width: 56rem) {
