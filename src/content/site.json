@@ -1,8 +1,8 @@
 {
   "settings": {
-    "showDraftBar": true,
+    "showDraftBar": false,
     "draftBarText": "Draft. Grey text is a placeholder.",
-    "cvPdf": ""
+    "cvPdf": "/files/Aryan_Jadhav_CV.pdf"
   },
   "meta": {
     "name": "Aryan Jadhav",
@@ -69,7 +69,7 @@
       "headlineEnd": ".",
       "lead": "",
       "status": "Computer science student at LNMIIT Jaipur. Graduating in 2027.",
-      "applying": "PH: The HCI master's programmes you're applying to, in one line.",
+      "applying": "Applying to HCI master's programmes for fall 2027.",
       "primaryButton": {
         "label": "See my work",
         "href": "#selected-work"
@@ -264,7 +264,10 @@
       "file": "aryan-about.jpg",
       "alt": "Aryan Jadhav smiling at night, with a city’s lights spread out below him."
     },
-    "bio": ["PH: Who you are, in two short lines.", "PH: Why you love this work, in two short lines."],
+    "bio": [
+      "I'm Aryan. I study computer science at LNMIIT Jaipur and graduate in May 2027. My work is about how people make choices on screens, and when they trust AI.",
+      "I like how much small things matter on a screen. Swap the order of two buttons and people choose differently. I want those small things to help people, not trick them."
+    ],
     "leadershipHeading": "Outside class",
     "leadership": [
       {
@@ -315,7 +318,7 @@
       {
         "title": "Media Cell and Literary Committee, member",
         "dates": "2023 – 2025",
-        "text": "PH: What you did there, in one line.",
+        "text": "For the Media Cell, I ran Family Feud and Duologue. For the Literary Committee, I ran Potpourri and our reading sessions.",
         "photos": []
       }
     ],
