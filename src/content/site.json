@@ -318,7 +318,7 @@
       {
         "title": "Media Cell and Literary Committee, member",
         "dates": "2023 – 2025",
-        "text": "For the Media Cell, I ran Family Feud and Duologue. For the Literary Committee, I ran Potpourri and our reading sessions.",
+        "text": "For the Media Cell, we ran Family Feud and Duologue. For the Literary Committee, we ran Potpourri and our reading sessions.",
         "photos": []
       }
     ],
@@ -331,50 +331,7 @@
         "org": "Google, Coursera",
         "dates": "Sep 2026",
         "note": "Eight courses: UX research, wireframing, low- and high-fidelity prototyping in Figma, usability testing, responsive web UI design",
-        "href": "https://coursera.org/verify/professional-cert/K2O5TZH79NKF",
-        "coursesLabel": "The eight courses",
-        "courses": [
-          {
-            "title": "Foundations of User Experience (UX) Design",
-            "dates": "Aug 2026",
-            "href": "https://coursera.org/verify/SZSVDQS2SIDJ"
-          },
-          {
-            "title": "Start the UX Design Process: Empathize, Define, and Ideate",
-            "dates": "Aug 2026",
-            "href": "https://coursera.org/verify/M0EQA8Y2KH18"
-          },
-          {
-            "title": "Build Wireframes and Low-Fidelity Prototypes",
-            "dates": "Aug 2026",
-            "href": "https://coursera.org/verify/WLFWYK95PXB2"
-          },
-          {
-            "title": "Conduct UX Research and Test Early Concepts",
-            "dates": "Aug 2026",
-            "href": "https://coursera.org/verify/ZNIRK2RKO6QN"
-          },
-          {
-            "title": "Create High-Fidelity Designs and Prototypes in Figma",
-            "dates": "Sep 2026",
-            "href": "https://coursera.org/verify/FCB8Q8GXJ2J6"
-          },
-          {
-            "title": "Build Dynamic User Interfaces (UI) for Websites",
-            "dates": "Sep 2026",
-            "href": "https://coursera.org/verify/OTZDOM1PWFQX"
-          },
-          {
-            "title": "Design a User Experience for Social Good & Prepare for Jobs",
-            "dates": "Sep 2026",
-            "href": "https://coursera.org/verify/9W9A92GB4VWI"
-          },
-          {
-            "title": "Accelerate Your Job Search with AI",
-            "dates": "Sep 2026",
-            "href": "https://coursera.org/verify/MN8E20LYFF8S"
-          }
-        ]
+        "href": "https://coursera.org/verify/professional-cert/K2O5TZH79NKF"
       },
       {
         "title": "Design & Implementation of Human-Computer Interfaces",
@@ -432,6 +389,16 @@
         "org": "Under Dr. Somnath Biswas, LNMIIT",
         "dates": "Jan – May 2026",
         "text": "Conducted a sensitivity analysis of the Mission’s $1/kg target, modeling the levelized cost of hydrogen (LCOH) across 32 parameter combinations using IEA/IRENA methodology."
+      },
+      {
+        "title": "Pandit, Not Bai: The Coloniality of Gender in Anvita Dutt’s Qala",
+        "org": "CGSN course paper, team of 2",
+        "text": "Co-wrote a 12-page analysis of the film Qala (2022), arguing that the lead’s breakdown reflects a colonial-modern reordering of who could inherit Hindustani music, rather than individual psychosis. Drew on María Lugones’s coloniality of gender, Aníbal Quijano, Nelson Maldonado-Torres and the history of the anti-nautch campaigns."
+      },
+      {
+        "title": "2D Tile-Based Adventure Game",
+        "org": "Java, Swing, Graphics2D",
+        "text": "Built a Java game with a Swing GUI, pixel-perfect collision detection, 8-directional sprite animation, a 50×50 tile world with a scrolling camera and a 60 FPS game loop."
       }
     ]
   },
