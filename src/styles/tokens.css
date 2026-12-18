@@ -9,11 +9,12 @@
 
   /* Brand */
   --main: #1f4e8c; /* oklch(42.6% .115 256.6) — 7.1:1 on --light */
-  --light: #e5eef9; /* page background */
+  --light: oklch(98.9% 0.006 256.6); /* page background: paper with a breath of blue */
+  --light-2: #e5eef9; /* the original light blue, for quiet panels */
   --dark: #0c1e35; /* body text, 14.3:1 on --light */
   --accent: #647f1c; /* olive, primary buttons only. White text 4.6:1 */
   --ink2: #425979; /* secondary text and placeholders, 6.1:1 on --light */
-  --surface: #f3f7fe; /* cards and figures */
+  --surface: #fff; /* cards and figures */
   --tint: oklch(91.5% 0.03 256.6); /* diagram fills, thumbnails */
 
   /* Derived blue family (hue 256.6) */
@@ -32,6 +33,22 @@
   --accent-ink: oklch(40% 0.1 124); /* olive text on light olive band, 7.2:1 */
   --accent-band: oklch(91% 0.08 124); /* research interests band, --dark text 13:1 */
   --accent-band-2: oklch(86% 0.1 124);
+
+  /* Pastels for cards, key figures and spot panels. Navy text on each is above 12:1. */
+  --sky: oklch(92% 0.045 240);
+  --sky-2: oklch(84% 0.08 240);
+  --lime: oklch(93% 0.1 124);
+  --lime-2: oklch(86% 0.14 124);
+  --peach: oklch(92% 0.055 55);
+  --peach-2: oklch(84% 0.09 50);
+  --lilac: oklch(91% 0.045 295);
+  --lilac-2: oklch(83% 0.08 295);
+  --butter: oklch(95.5% 0.07 95);
+  --butter-2: oklch(89% 0.12 92);
+
+  /* Doodles: hand-drawn line art in the main blue */
+  --doodle: var(--main);
+  --doodle-sw: 2.4;
 
   /* Lines and depth */
   --border: oklch(23.3% 0.051 255.5 / 0.14);

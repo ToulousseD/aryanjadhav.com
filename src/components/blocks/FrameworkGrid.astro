@@ -19,25 +19,27 @@ const { caption, corner = 'Kind of control', rows, cols, cells = [] } = Astro.pr
     <thead>
       <tr>
         <th scope="col">{corner}</th>
-        {cols.map((c) => <th scope="col"><T text={c} /></th>)}
+        {cols.map((c) => (
+          <th scope="col">
+            <T text={c} />
+          </th>
+        ))}
       </tr>
     </thead>
     <tbody>
-      {
-        rows.map((r, i) => (
-          <tr>
-            <th scope="row">
-              <T text={r.title} />
-              {r.text && <T as="span" class="row-text" text={r.text} />}
-            </th>
-            {cols.map((_, j) => (
-              <td>
-                <T text={cells[i]?.[j] ?? 'PH: Cell'} />
-              </td>
-            ))}
-          </tr>
-        ))
-      }
+      {rows.map((r, i) => (
+        <tr>
+          <th scope="row">
+            <T text={r.title} />
+            {r.text && <T as="span" class="row-text" text={r.text} />}
+          </th>
+          {cols.map((_, j) => (
+            <td>
+              <T text={cells[i]?.[j] ?? 'PH: Cell'} />
+            </td>
+          ))}
+        </tr>
+      ))}
     </tbody>
   </table>
 </div>

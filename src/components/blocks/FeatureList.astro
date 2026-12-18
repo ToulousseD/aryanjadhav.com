@@ -8,18 +8,16 @@ const { items } = Astro.props;
 ---
 
 <dl class="features">
-  {
-    items.map((f) => (
-      <div>
-        <dt>
-          <T text={f.title} />
-        </dt>
-        <dd>
-          <T text={f.text} />
-        </dd>
-      </div>
-    ))
-  }
+  {items.map((f) => (
+    <div>
+      <dt>
+        <T text={f.title} />
+      </dt>
+      <dd>
+        <T text={f.text} />
+      </dd>
+    </div>
+  ))}
 </dl>
 
 <style>

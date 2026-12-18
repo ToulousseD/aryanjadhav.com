@@ -16,14 +16,20 @@ export const fmt = (h: number) => {
 export function segments(start: number, end: number, utc: number): [number, number][] {
   const s = wrap(start - utc + IST);
   const e = s + (end - start);
-  return e <= 24 ? [[s, e]] : [[s, 24], [0, e - 24]];
+  return e <= 24
+    ? [[s, e]]
+    : [
+        [s, 24],
+        [0, e - 24],
+      ];
 }
 
 export function overlap(a: [number, number][], b: [number, number][]) {
   const out: [number, number][] = [];
   for (const [s1, e1] of a)
     for (const [s2, e2] of b) {
-      const s = Math.max(s1, s2), e = Math.min(e1, e2);
+      const s = Math.max(s1, s2),
+        e = Math.min(e1, e2);
       if (e > s) out.push([s, e]);
     }
   return out;

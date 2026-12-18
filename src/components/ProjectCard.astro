@@ -1,8 +1,10 @@
 ---
 /**
- * A project card for the home collage and the work index.
- * The whole card is clickable (stretched link on the title); hovering or focusing it
- * plays the drawing's animation. If the project has a cover image, it replaces the drawing.
+ * A project card: big pastel image on top with a status badge, then tag chips, title,
+ * one line and up to two results. The whole card is clickable (stretched link on the title);
+ * hovering or focusing it lifts the card and plays the drawing's animation.
+ * If the project has a cover image, it replaces the drawing.
+ * size="wide" puts the image beside the text from tablet width up.
  */
 import { Picture } from 'astro:assets';
 import Thumb from './Thumb.astro';
@@ -11,50 +13,106 @@ import { projectHref, projectMeta, getCover, type Project } from '../lib/content
 
 interface Props {
   project: Project;
-  size?: 'large' | 'medium' | 'wide';
+  size?: 'medium' | 'wide';
   headingLevel?: 'h2' | 'h3';
 }
 const { project, size = 'medium', headingLevel: H = 'h3' } = Astro.props;
 const d = project.data;
 const cover = getCover(d.cover);
+const statusKey = (d.status ?? '').toLowerCase().replace(/[^a-z]+/g, '-');
 ---
 
-<article class:list={['card', `card-${size}`, 'thumb-play']}>
+<article class:list={['card', `card-${size}`, `tone-${d.tone}`, 'thumb-play']}>
   <div class="media">
-    {
-      cover ? (
-        <Picture src={cover} formats={['avif', 'webp']} alt="" widths={[480, 800, 1200]} sizes="(min-width: 60rem) 60vw, 100vw" />
-      ) : (
-        <Thumb name={d.thumbnail} tone={d.tone} />
-      )
-    }
+    {cover ? (
+      <Picture
+        src={cover}
+        formats={['avif', 'webp']}
+        alt=""
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 60rem) 50vw, 100vw"
+      />
+    ) : (
+      <Thumb name={d.thumbnail} tone={d.tone} />
+    )}
+    {d.status && (
+      <p class="status" data-status={statusKey}>
+        <span class="dot" aria-hidden="true" />
+        {d.status}
+      </p>
+    )}
   </div>
   <div class="body">
-    <p class="meta-line">{projectMeta(project)}</p>
+    {d.tags.length > 0 && (
+      <ul class="tags" aria-label="Tags">
+        {d.tags.map((t) => (
+          <li>{t}</li>
+        ))}
+      </ul>
+    )}
     <H class="title">
       <a href={projectHref(project)}>{d.title}</a>
     </H>
     <T as="p" class="summary" text={d.summary} />
+    {d.results.length > 0 && (
+      <ul class="results">
+        {d.results.map((r) => (
+          <li>
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 13l5 5L20 6" />
+            </svg>
+            <span>{r}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+    <p class="meta-line">{projectMeta(project)}</p>
   </div>
 </article>
 
 <style>
   .card {
+    --card-bg: var(--sky);
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: var(--space-2);
-    border-radius: var(--radius);
+    padding: 0.625rem;
+    border-radius: 1.5rem;
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--border);
     box-shadow: var(--shadow-sm);
     transition:
       transform var(--dur-2) var(--ease-out),
-      box-shadow var(--dur-2) ease;
+      box-shadow var(--dur-2) ease,
+      border-color var(--dur-2) ease;
+  }
+  .tone-sky {
+    --card-bg: var(--sky);
+  }
+  .tone-lime {
+    --card-bg: var(--lime);
+  }
+  .tone-peach {
+    --card-bg: var(--peach);
+  }
+  .tone-lilac {
+    --card-bg: var(--lilac);
+  }
+  .tone-butter {
+    --card-bg: var(--butter);
   }
   .card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px) rotate(-0.4deg);
     box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
   }
   .card:focus-within {
     outline: 3px solid var(--main);
@@ -63,10 +121,13 @@ const cover = getCover(d.cover);
   .card :focus-visible {
     outline: none;
   }
+
   .media {
-    border-radius: var(--radius-inner);
+    position: relative;
+    border-radius: 1rem;
     overflow: hidden;
-    aspect-ratio: 8 / 5;
+    aspect-ratio: 16 / 10;
+    background: var(--card-bg);
   }
   .media :global(.thumb),
   .media :global(img) {
@@ -75,16 +136,69 @@ const cover = getCover(d.cover);
     object-fit: cover;
   }
   .media :global(.thumb svg) {
-    padding: 6% 8%;
+    padding: 9% 10% 6%;
   }
+
+  .status {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.75rem 0.3rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--dark);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    box-shadow: var(--shadow-sm);
+  }
+  .dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--main);
+  }
+  [data-status='published'] .dot,
+  [data-status='handed-to-company'] .dot {
+    background: var(--accent);
+  }
+  [data-status='in-progress'] .dot {
+    background: oklch(68% 0.16 60);
+  }
+  [data-status='concept'] .dot {
+    background: oklch(60% 0.12 295);
+  }
+
   .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    flex: 1;
     padding: var(--space-4) var(--space-3) var(--space-3);
   }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    padding: 0;
+  }
+  .tags li {
+    padding: 0.15rem 0.65rem;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--border-strong);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--ink2);
+  }
   .title {
-    margin-top: var(--space-2);
-    font-size: var(--fs-h3);
+    font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem);
     font-weight: 800;
-    line-height: 1.2;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
   }
   .title a {
     color: var(--dark);
@@ -94,41 +208,63 @@ const cover = getCover(d.cover);
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: var(--radius);
+    border-radius: 1.5rem;
   }
   .card:hover .title a {
     color: var(--main);
     text-decoration: underline;
     text-decoration-thickness: 2px;
+    text-underline-offset: 0.15em;
   }
   .summary {
-    margin-top: var(--space-2);
     max-width: 60ch;
   }
-
-  .card-large .title {
-    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
-    line-height: 1.12;
+  .results {
+    display: grid;
+    gap: 0.35rem;
+    list-style: none;
+    padding: 0;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.4;
   }
-  .card-large .media {
-    flex: 1;
-    min-height: 16rem;
-    aspect-ratio: auto;
+  .results li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  .results svg {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.1rem;
+    padding: 0.12rem;
+    border-radius: 50%;
+    background: var(--card-bg);
+    color: var(--main);
+  }
+  .body .meta-line {
+    margin-top: auto;
+    padding-top: var(--space-2);
   }
 
   @media (min-width: 48rem) {
     .card-wide {
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-      align-items: center;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: stretch;
       gap: var(--space-4);
     }
-    .card-wide .body {
-      padding: var(--space-5);
+    .card-wide .media {
+      aspect-ratio: auto;
+      min-height: 18rem;
     }
-    .card-wide .title {
-      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
-      line-height: 1.12;
+    .card-wide .body {
+      justify-content: center;
+      padding: var(--space-5) var(--space-5) var(--space-5) var(--space-2);
+    }
+    .card-wide .body .meta-line {
+      margin-top: 0;
     }
   }
 </style>

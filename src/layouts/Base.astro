@@ -47,14 +47,20 @@ const ogUrl = new URL(ogImage, Astro.site);
     <meta name="twitter:image" content={ogUrl} />
   </head>
   <body>
-    <a class="skip" href="#main">{site.meta.skipLink}</a>
-    {
-      site.settings.showDraftBar && (
-        <p class="draft-bar" data-draft-bar>
-          {site.settings.draftBarText}
-        </p>
-      )
-    }
+    <a class="skip" href="#main">
+      {site.meta.skipLink}
+    </a>
+    <svg class="doodle-defs" aria-hidden="true" focusable="false" width="0" height="0">
+      <filter id="doodle-rough" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" />
+        <feDisplacementMap in="SourceGraphic" scale="1.6" />
+      </filter>
+    </svg>
+    {site.settings.showDraftBar && (
+      <p class="draft-bar" data-draft-bar>
+        {site.settings.draftBarText}
+      </p>
+    )}
     <Header />
     <main id="main" tabindex="-1">
       <slot />
@@ -82,11 +88,18 @@ const ogUrl = new URL(ogImage, Astro.site);
   }
   .draft-bar {
     padding: 0.35rem var(--gutter);
-    background: var(--dark);
-    color: var(--on-dark);
+    background: var(--butter);
+    color: var(--dark);
+    border-bottom: 1px solid var(--border);
     font-size: var(--fs-small);
     font-weight: 700;
     text-align: center;
+  }
+  .doodle-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
   }
   main:focus {
     outline: none;

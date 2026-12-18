@@ -16,4 +16,6 @@ const { text, as: Tag = 'span', class: cls, id } = Astro.props;
 const ph = isPlaceholder(text);
 ---
 
-<Tag class={cls} id={id} data-placeholder={ph ? '' : undefined}>{stripPH(text)}</Tag>
+<Tag class={cls} id={id} data-placeholder={ph ? '' : undefined}>
+  {stripPH(text)}
+</Tag>

@@ -1,10 +1,12 @@
 ---
 /**
- * Deep blue header band for inner pages: back link, title, outcome sentence,
- * meta rows, key figures and an optional disclosure note.
- * Title and key figures rise 12px and fade in once on load.
+ * Light header for inner pages: back link, title with a doodle spot beside it,
+ * outcome sentence, meta rows, key figures on the page's pastel and an optional disclosure.
+ * The only load motion is the doodle drawing itself in.
  */
 import T from './T.astro';
+import Doodle from './Doodle.astro';
+import type { DoodleName } from '../lib/doodles';
 
 interface Props {
   title: string;
@@ -15,75 +17,119 @@ interface Props {
   figures?: { value: string; label: string }[];
   disclosure?: string;
   compact?: boolean;
+  doodle?: DoodleName;
+  tone?: 'sky' | 'lime' | 'peach' | 'lilac' | 'butter';
 }
-const { title, eyebrow, intro, back, meta = [], figures = [], disclosure, compact = false } = Astro.props;
+const {
+  title,
+  eyebrow,
+  intro,
+  back,
+  meta = [],
+  figures = [],
+  disclosure,
+  compact = false,
+  doodle,
+  tone = 'sky',
+} = Astro.props;
 ---
 
-<header class:list={['page-header band-main on-main', { compact }]}>
+<header class:list={['page-header', `tone-${tone}`, { compact }]}>
   <div class="wrap">
-    {
-      back && (
-        <a class="back" href={back.href}>
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 12H5M11 18l-6-6 6-6" />
-          </svg>
-          {back.label}
-        </a>
-      )
-    }
-    {eyebrow && <p class="eyebrow-line">{eyebrow}</p>}
-    <h1 class="enter">{title}</h1>
-    {intro && <T as="p" class="intro enter" text={intro} />}
+    {back && (
+      <a class="back" href={back.href}>
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M19 12H5M11 18l-6-6 6-6" />
+        </svg>
+        {back.label}
+      </a>
+    )}
+    <div class:list={['head', { 'has-doodle': doodle }]}>
+      <div class="head-text">
+        {eyebrow && <p class="eyebrow-line">{eyebrow}</p>}
+        <h1>{title}</h1>
+        {intro && <T as="p" class="intro" text={intro} />}
+      </div>
+      {doodle && (
+        <div class="spot" aria-hidden="true">
+          <Doodle name={doodle} class="spot-doodle" />
+          <Doodle name="sparkle" class="spot-sparkle" delay={500} />
+        </div>
+      )}
+    </div>
 
-    {
-      meta.length > 0 && (
-        <dl class="meta">
-          {meta.map((m) => (
-            <div>
-              <dt>{m.label}</dt>
-              <dd>
-                <T text={m.value} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      )
-    }
+    {meta.length > 0 && (
+      <dl class="meta">
+        {meta.map((m) => (
+          <div>
+            <dt>{m.label}</dt>
+            <dd>
+              <T text={m.value} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+    )}
 
-    {
-      figures.length > 0 && (
-        <ul class="figures" style={`--n:${figures.length}`}>
-          {figures.map((f, i) => (
-            <li class="enter" style={`--i:${i + 1}`}>
-              <span class:list={['value figure-num', { long: f.value.length > 6 }]}>{f.value}</span>
-              <span class="label">{f.label}</span>
-            </li>
-          ))}
-        </ul>
-      )
-    }
+    {figures.length > 0 && (
+      <ul class="figures" style={`--n:${figures.length}`}>
+        {figures.map((f) => (
+          <li>
+            <span class:list={['value figure-num', { long: f.value.length > 6 }]}>{f.value}</span>
+            <span class="label">{f.label}</span>
+          </li>
+        ))}
+      </ul>
+    )}
 
-    {
-      disclosure && (
-        <p class="disclosure">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 11v6M12 7.5v.5" />
-          </svg>
-          <T text={disclosure} />
-        </p>
-      )
-    }
+    {disclosure && (
+      <p class="disclosure">
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.25"
+          stroke-linecap="round"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v6M12 7.5v.5" />
+        </svg>
+        <T text={disclosure} />
+      </p>
+    )}
     <slot />
   </div>
 </header>
 
 <style>
   .page-header {
-    padding-block: var(--space-6) var(--space-8);
+    --tone: var(--sky);
+    padding-block: var(--space-5) var(--space-7);
+    border-bottom: 1.5px solid var(--border);
+  }
+  .tone-lime {
+    --tone: var(--lime);
+  }
+  .tone-peach {
+    --tone: var(--peach);
+  }
+  .tone-lilac {
+    --tone: var(--lilac);
+  }
+  .tone-butter {
+    --tone: var(--butter);
   }
   .page-header.compact {
-    padding-block: var(--space-7) var(--space-7);
+    padding-block: var(--space-7) var(--space-6);
   }
   .back {
     display: inline-flex;
@@ -101,13 +147,25 @@ const { title, eyebrow, intro, back, meta = [], figures = [], disclosure, compac
     width: 1.1em;
     height: 1.1em;
   }
+
+  .head {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
   .eyebrow-line {
-    font-weight: 700;
-    color: var(--on-main-2);
+    display: inline-block;
     margin-bottom: var(--space-3);
+    padding: 0.2rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--tone);
+    font-size: var(--fs-small);
+    font-weight: 700;
   }
   h1 {
     max-width: 22ch;
+    font-size: clamp(2.3rem, 1.6rem + 3vw, 4rem);
+    letter-spacing: -0.02em;
   }
   .intro {
     margin-top: var(--space-4);
@@ -115,13 +173,46 @@ const { title, eyebrow, intro, back, meta = [], figures = [], disclosure, compac
     font-size: var(--fs-lead);
     font-weight: 700;
   }
+  .spot {
+    position: relative;
+    justify-self: start;
+    width: clamp(6.5rem, 4rem + 10vw, 11rem);
+    aspect-ratio: 1;
+    border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%;
+    background: var(--tone);
+    display: grid;
+    place-items: center;
+    order: -1;
+  }
+  .spot :global(.spot-doodle) {
+    width: 68%;
+    --doodle-sw: 2.6;
+  }
+  .spot :global(.spot-sparkle) {
+    position: absolute;
+    top: -6%;
+    right: -8%;
+    width: 30%;
+    --doodle-sw: 3;
+    color: var(--accent);
+  }
+  @media (min-width: 48rem) {
+    .head.has-doodle {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .spot {
+      order: 0;
+      justify-self: end;
+      margin-right: var(--space-5);
+    }
+  }
 
   .meta {
     display: grid;
     gap: var(--space-3) var(--space-6);
     margin-top: var(--space-6);
     padding-top: var(--space-5);
-    border-top: 1px solid var(--border-on-main);
+    border-top: 1.5px dashed var(--border-strong);
     max-width: 62rem;
   }
   .meta > div {
@@ -132,7 +223,7 @@ const { title, eyebrow, intro, back, meta = [], figures = [], disclosure, compac
   dt {
     font-size: var(--fs-small);
     font-weight: 700;
-    color: var(--on-main-2);
+    color: var(--ink2);
   }
   dd {
     margin: 0;
@@ -156,23 +247,25 @@ const { title, eyebrow, intro, back, meta = [], figures = [], disclosure, compac
     align-content: start;
     gap: var(--space-2);
     padding: var(--space-4) var(--space-4) var(--space-5);
-    border-radius: var(--radius);
-    background: oklch(100% 0 0 / 0.08);
-    border: 1px solid var(--border-on-main);
+    border-radius: 1.25rem;
+    background: var(--tone);
+  }
+  .figures li:nth-child(even) {
+    background: color-mix(in oklch, var(--tone) 45%, var(--surface));
   }
   .value {
     font-size: var(--fs-figure);
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.02em;
-    color: var(--accent-band);
+    color: var(--main);
   }
   .value.long {
     font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
     line-height: 1.05;
   }
   .label {
-    color: var(--on-main-2);
+    color: var(--dark);
     font-size: 1rem;
     line-height: 1.45;
   }
@@ -195,7 +288,8 @@ const { title, eyebrow, intro, back, meta = [], figures = [], disclosure, compac
     max-width: 62rem;
     padding: var(--space-4);
     border-radius: var(--radius);
-    background: var(--accent-band);
+    background: var(--butter);
+    border: 1.5px solid var(--butter-2);
     color: var(--dark);
     font-weight: 700;
   }
@@ -204,19 +298,6 @@ const { title, eyebrow, intro, back, meta = [], figures = [], disclosure, compac
     width: 1.4rem;
     height: 1.4rem;
     margin-top: 0.15rem;
-    color: var(--accent-ink);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .enter {
-      animation: enter 0.6s var(--ease-out) both;
-      animation-delay: calc(var(--i, 0) * 70ms);
-    }
-  }
-  @keyframes enter {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
+    color: var(--main);
   }
 </style>

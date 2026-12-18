@@ -15,15 +15,13 @@ const items = headings.filter((h) => h.depth === 2);
   <div class="toc-track">
     <span class="toc-marker" aria-hidden="true"></span>
     <ol>
-      {
-        items.map((h) => (
-          <li>
-            <a href={`#${h.slug}`} data-toc-link={h.slug}>
-              {h.text}
-            </a>
-          </li>
-        ))
-      }
+      {items.map((h) => (
+        <li>
+          <a href={`#${h.slug}`} data-toc-link={h.slug}>
+            {h.text}
+          </a>
+        </li>
+      ))}
     </ol>
   </div>
 </nav>
@@ -43,7 +41,9 @@ const items = headings.filter((h) => h.depth === 2);
     const setActive = (i: number) => {
       if (i === active) return;
       active = i;
-      links.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+      links.forEach((a, j) =>
+        j === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'),
+      );
       const a = links[i];
       marker.style.transform = `translateY(${a.offsetTop}px) scaleY(${a.offsetHeight / 100})`;
       marker.style.opacity = '1';

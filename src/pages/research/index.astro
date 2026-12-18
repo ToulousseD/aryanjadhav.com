@@ -3,6 +3,10 @@ import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import T from '../../components/T.astro';
+import Doodle from '../../components/Doodle.astro';
+import type { DoodleName } from '../../lib/doodles';
+
+const tones = ['sky', 'lime', 'peach', 'lilac'];
 import { site, getSorted, projectHref } from '../../lib/content';
 
 const r = site.research;
@@ -12,27 +16,28 @@ const scale = studies.filter((s) => !s.data.citation);
 ---
 
 <Base title={r.title} description={r.description}>
-  <PageHeader title={r.title} intro={r.intro} compact />
+  <PageHeader title={r.title} intro={r.intro} compact doodle="magnifier" tone="lime" />
 
-  <section class="interests band-accent" aria-labelledby="interests-h">
+  <section class="interests" aria-labelledby="interests-h">
     <div class="wrap">
       <h2 id="interests-h">{r.interestsHeading}</h2>
       <ul class="interest-rows">
-        {
-          r.interests.map((it) => (
-            <li>
-              <h3>{it.title}</h3>
-              <T as="p" class="it-text" text={it.text} />
-              <ul class="it-links">
-                {it.links.map((l) => (
-                  <li>
-                    <a href={l.href}>{l.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))
-        }
+        {r.interests.map((it, i) => (
+          <li class={`tone-${tones[i % tones.length]}`}>
+            <h3>
+              <Doodle name={it.doodle as DoodleName} class="it-doodle" />
+              {it.title}
+            </h3>
+            <T as="p" class="it-text" text={it.text} />
+            <ul class="it-links">
+              {it.links.map((l) => (
+                <li>
+                  <a href={l.href}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
@@ -40,19 +45,25 @@ const scale = studies.filter((s) => !s.data.citation);
   <section class="wrap block" aria-labelledby="pubs-h">
     <h2 id="pubs-h">{r.publicationsHeading}</h2>
     <ul class="pubs">
-      {
-        papers.map((p) => (
-          <li class="pub">
-            <p class="cite">{p.data.citation}</p>
-            <a class="pub-link" href={projectHref(p)}>
-              {r.publicationLinkLabel}
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
-          </li>
-        ))
-      }
+      {papers.map((p) => (
+        <li class="pub">
+          <p class="cite">{p.data.citation}</p>
+          <a class="pub-link" href={projectHref(p)}>
+            {r.publicationLinkLabel}
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </li>
+      ))}
     </ul>
   </section>
 
@@ -60,36 +71,36 @@ const scale = studies.filter((s) => !s.data.citation);
     <h2 id="projects-h">{r.projectsHeading}</h2>
 
     <div class="studies">
-      {scale.map((p) => <ProjectCard project={p} size="wide" />)}
+      {scale.map((p) => (
+        <ProjectCard project={p} size="wide" />
+      ))}
     </div>
 
-    {
-      r.projects.map((p) => (
-        <section class="rp" id={p.id} aria-labelledby={`${p.id}-h`}>
-          <h3 id={`${p.id}-h`}>{p.title}</h3>
-          <dl class="rp-meta">
-            {p.meta.map((m) => (
-              <div>
-                <dt>{m.label}</dt>
-                <dd>{m.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <ul class="chips">
-            {p.chips.map((c) => (
-              <li class="figure-num">{c}</li>
-            ))}
-          </ul>
-          <T as="p" class="rp-text" text={p.text} />
-        </section>
-      ))
-    }
+    {r.projects.map((p) => (
+      <section class="rp" id={p.id} aria-labelledby={`${p.id}-h`}>
+        <h3 id={`${p.id}-h`}>{p.title}</h3>
+        <dl class="rp-meta">
+          {p.meta.map((m) => (
+            <div>
+              <dt>{m.label}</dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <ul class="chips">
+          {p.chips.map((c) => (
+            <li class="figure-num">{c}</li>
+          ))}
+        </ul>
+        <T as="p" class="rp-text" text={p.text} />
+      </section>
+    ))}
   </section>
 </Base>
 
 <style>
   .interests {
-    padding-block: var(--space-7) var(--space-8);
+    padding-top: var(--space-7);
   }
   .interests h2,
   .block > h2 {
@@ -98,16 +109,33 @@ const scale = studies.filter((s) => !s.data.citation);
     line-height: 1.08;
   }
   .interest-rows {
+    display: grid;
+    gap: var(--space-3);
     list-style: none;
     padding: 0;
     margin-top: var(--space-5);
-    border-top: 2px solid oklch(23.3% 0.051 255.5 / 0.25);
   }
   .interest-rows > li {
     display: grid;
     gap: var(--space-2) var(--space-6);
-    padding-block: var(--space-5);
-    border-bottom: 2px solid oklch(23.3% 0.051 255.5 / 0.25);
+    padding: var(--space-5);
+    border-radius: 1.25rem;
+  }
+  .tone-sky {
+    background: var(--sky);
+  }
+  .tone-lime {
+    background: var(--lime);
+  }
+  .tone-peach {
+    background: var(--peach);
+  }
+  .tone-lilac {
+    background: var(--lilac);
+  }
+  .interest-rows h3 :global(.it-doodle) {
+    width: 2.75rem;
+    margin-bottom: var(--space-2);
   }
   .interest-rows h3 {
     font-size: clamp(1.3rem, 1.05rem + 1vw, 1.75rem);
@@ -130,11 +158,11 @@ const scale = studies.filter((s) => !s.data.citation);
     min-height: var(--target);
     font-weight: 700;
     color: var(--dark);
-    text-decoration-color: var(--accent-ink);
+    text-decoration-color: var(--main);
     text-decoration-thickness: 2px;
   }
   .it-links a:hover {
-    color: var(--accent-ink);
+    color: var(--main);
   }
   @media (min-width: 56rem) {
     .interest-rows > li {
@@ -192,7 +220,7 @@ const scale = studies.filter((s) => !s.data.citation);
   .rp {
     margin-top: var(--space-7);
     padding-top: var(--space-5);
-    border-top: 2px solid var(--main);
+    border-top: 1.5px dashed var(--border-strong);
     scroll-margin-top: var(--space-5);
   }
   .rp h3 {

@@ -12,8 +12,20 @@ const { text, source } = Astro.props;
 ---
 
 <figure class="pq">
-  <blockquote><p><span class="q" aria-hidden="true">“</span><T text={text} /><span aria-hidden="true">”</span></p></blockquote>
-  {source && <figcaption><T text={source} /></figcaption>}
+  <blockquote>
+    <p>
+      <span class="q" aria-hidden="true">
+        “
+      </span>
+      <T text={text} />
+      <span aria-hidden="true">”</span>
+    </p>
+  </blockquote>
+  {source && (
+    <figcaption>
+      <T text={source} />
+    </figcaption>
+  )}
 </figure>
 
 <style>

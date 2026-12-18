@@ -9,4 +9,6 @@ interface Props {
 const Tag = Astro.props.inline ? 'span' : 'p';
 ---
 
-<Tag data-placeholder><slot /></Tag>
+<Tag data-placeholder>
+  <slot />
+</Tag>

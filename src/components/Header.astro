@@ -6,9 +6,12 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
 const { nav } = site;
 ---
 
-<header class="site-header band-main on-main">
+<header class="site-header">
   <div class="wrap bar">
     <a class="wordmark" href="/" aria-label={nav.homeLabel}>
+      <span class="mark" aria-hidden="true">
+        AJ
+      </span>
       <span aria-hidden="true">{site.meta.name}</span>
     </a>
 
@@ -16,21 +19,26 @@ const { nav } = site;
       <div class="pill-track" data-pill-nav>
         <span class="pill" aria-hidden="true"></span>
         <ul>
-        {
-          nav.items.map((item) => (
+          {nav.items.map((item) => (
             <li>
               <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
                 {item.label}
               </a>
             </li>
-          ))
-        }
+          ))}
         </ul>
       </div>
     </nav>
 
     <button class="menu-btn" type="button" popovertarget="site-menu" aria-label={nav.menuOpen}>
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.25"
+        stroke-linecap="round"
+      >
         <path d="M4 7h16M4 12h16M4 17h16"></path>
       </svg>
       <span>{nav.menuOpen}</span>
@@ -39,15 +47,17 @@ const { nav } = site;
     <div id="site-menu" class="menu-panel" popover>
       <nav aria-label={nav.label}>
         <ul>
-          {
-            nav.items.map((item, i) => (
-              <li>
-                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined} autofocus={i === 0}>
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
+          {nav.items.map((item, i) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+                autofocus={i === 0}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
       <button class="menu-close" type="button" popovertarget="site-menu" popovertargetaction="hide">
@@ -131,6 +141,24 @@ const { nav } = site;
     font-size: 1.125rem;
     text-decoration: none;
     letter-spacing: -0.005em;
+    color: var(--dark);
+    gap: 0.6rem;
+  }
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 42% 58% 50% 50% / 55% 45% 55% 45%;
+    background: var(--lime);
+    border: 2px solid var(--dark);
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    transform: rotate(-6deg);
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .wordmark:hover .mark {
+    transform: rotate(4deg);
   }
   .wordmark:hover {
     color: inherit;
@@ -157,10 +185,10 @@ const { nav } = site;
     border-radius: var(--radius-pill);
     font-weight: 700;
     text-decoration: none;
-    color: var(--on-main);
+    color: var(--dark);
   }
   .nav-desktop a:hover {
-    color: var(--on-main);
+    color: var(--dark);
   }
   .nav-desktop a[aria-current='page'] {
     text-decoration: underline;
@@ -174,8 +202,8 @@ const { nav } = site;
     height: var(--target);
     width: 0;
     border-radius: var(--radius-pill);
-    background: oklch(100% 0 0 / 0.14);
-    box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.2);
+    background: var(--sky);
+    box-shadow: inset 0 0 0 1.5px oklch(42.6% 0.115 256.6 / 0.25);
     transform-origin: left center;
     opacity: 0;
     transition:
@@ -191,8 +219,9 @@ const { nav } = site;
     min-height: var(--target);
     padding: 0 0.9rem;
     border-radius: var(--radius-pill);
-    background: oklch(100% 0 0 / 0.1);
-    border: 1px solid var(--border-on-main);
+    background: var(--surface);
+    color: var(--dark);
+    border: 1.5px solid var(--border-strong);
     font-weight: 700;
     cursor: pointer;
   }

@@ -1,137 +1,58 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import Thumb from '../../components/Thumb.astro';
-import T from '../../components/T.astro';
-import { site, getSorted, projectHref, projectMeta } from '../../lib/content';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Doodle from '../../components/Doodle.astro';
+import { site, getSorted } from '../../lib/content';
 
 const w = site.work;
 const projects = await getSorted('work');
 ---
 
 <Base title={w.title} description={w.description}>
-  <PageHeader title={w.title} intro={w.intro} compact />
+  <PageHeader title={w.title} intro={w.intro} compact doodle="pencil" tone="peach" />
 
   <div class="wrap">
-    <ol class="rows">
-      {
-        projects.map((p, i) => (
-          <li class:list={['row', 'thumb-play', { flip: i % 2 === 1 }]}>
-            <div class="media">
-              <Thumb name={p.data.thumbnail} tone={p.data.tone} />
-            </div>
-            <div class="text">
-              <p class="meta-line">{projectMeta(p)}</p>
-              <h2>
-                <a href={projectHref(p)}>{p.data.title}</a>
-              </h2>
-              <T as="p" class="summary" text={p.data.summary} />
-              <p class="role">{p.data.meta.find((m) => m.label === 'Role' || m.label === 'My role')?.value}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
+    <div class="cards">
+      {projects.map((p) => (
+        <ProjectCard project={p} headingLevel="h2" />
+      ))}
+    </div>
 
     <p class="to-research">
-      {w.researchLine} <a href="/research/">{w.researchLinkLabel}</a>
+      <Doodle name="magnifier" class="r-doodle" />
+      <span>
+        {w.researchLine} <a href="/research/">{w.researchLinkLabel}</a>
+      </span>
     </p>
   </div>
 </Base>
 
 <style>
-  .rows {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: var(--space-6);
-    padding-top: var(--space-8);
-  }
-  .row {
-    position: relative;
+  .cards {
     display: grid;
     gap: var(--space-5);
-    align-items: center;
-    padding: var(--space-2);
-    border-radius: var(--radius);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-    transition:
-      transform var(--dur-2) var(--ease-out),
-      box-shadow var(--dur-2) ease;
+    padding-top: var(--space-7);
   }
-  .row:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
-  }
-  .row:focus-within {
-    outline: 3px solid var(--main);
-    outline-offset: 3px;
-  }
-  .row :focus-visible {
-    outline: none;
-  }
-  .media {
-    aspect-ratio: 8 / 5;
-    border-radius: var(--radius-inner);
-    overflow: hidden;
-  }
-  .media :global(.thumb) {
-    width: 100%;
-    height: 100%;
-  }
-  .media :global(svg) {
-    padding: 6% 8%;
-  }
-  .text {
-    padding: var(--space-2) var(--space-4) var(--space-4);
-  }
-  h2 {
-    margin-top: var(--space-2);
-    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
-    font-weight: 800;
-    line-height: 1.1;
-  }
-  h2 a {
-    color: var(--dark);
-    text-decoration: none;
-  }
-  h2 a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: var(--radius);
-  }
-  .row:hover h2 a {
-    color: var(--main);
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-  }
-  .summary {
-    margin-top: var(--space-3);
-  }
-  .role {
-    margin-top: var(--space-3);
-    font-weight: 700;
-    font-size: var(--fs-small);
-    color: var(--ink2);
-  }
-  @media (min-width: 56rem) {
-    .row {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      gap: var(--space-6);
-    }
-    .row.flip .media {
-      order: 2;
-    }
-    .text {
-      padding: var(--space-5);
+  @media (min-width: 48rem) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6) var(--space-5);
     }
   }
   .to-research {
-    margin-top: var(--space-7);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+    padding: var(--space-4) var(--space-5);
+    border-radius: 1.25rem;
+    background: var(--lime);
     font-size: var(--fs-lead);
     font-weight: 700;
+  }
+  .to-research :global(.r-doodle) {
+    flex: none;
+    width: 2.75rem;
   }
 </style>

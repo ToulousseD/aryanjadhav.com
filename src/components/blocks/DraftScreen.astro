@@ -11,22 +11,32 @@ const { kind } = Astro.props;
 const list = [0, 1, 2, 3, 4];
 ---
 
-<svg class:list={['screen', kind]} viewBox="0 0 800 500" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<svg
+  class:list={['screen', kind]}
+  viewBox="0 0 800 500"
+  aria-hidden="true"
+  preserveAspectRatio="xMidYMid slice"
+>
   <rect width="800" height="500" class="bg" />
   <rect x="0" y="0" width="800" height="56" class="top" />
   <rect x="28" y="20" width="120" height="16" rx="8" class="top-text" />
   <rect x="640" y="16" width="132" height="24" rx="12" class="top-chip" />
   {/* sidebar list */}
   <rect x="24" y="80" width="220" height="396" rx="12" class="panel" />
-  {
-    list.map((i) => (
-      <g>
-        <rect x="40" y={100 + i * 72} width="188" height="56" rx="8" class:list={['row', i === 1 && 'row-on']} />
-        <rect x="56" y={114 + i * 72} width={120 - (i % 3) * 18} height="10" rx="5" class="line-strong" />
-        <rect x="56" y={134 + i * 72} width="140" height="8" rx="4" class="line" />
-      </g>
-    ))
-  }
+  {list.map((i) => (
+    <g>
+      <rect
+        x="40"
+        y={100 + i * 72}
+        width="188"
+        height="56"
+        rx="8"
+        class:list={['row', i === 1 && 'row-on']}
+      />
+      <rect x="56" y={114 + i * 72} width={120 - (i % 3) * 18} height="10" rx="5" class="line-strong" />
+      <rect x="56" y={134 + i * 72} width="140" height="8" rx="4" class="line" />
+    </g>
+  ))}
   {/* main panel */}
   <rect x="268" y="80" width="508" height="396" rx="12" class="panel" />
   <rect x="292" y="104" width="260" height="18" rx="9" class="line-strong" />

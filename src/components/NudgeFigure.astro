@@ -22,28 +22,47 @@ const notes = [
 <figure class="nudge" aria-labelledby="nudge-caption">
   <div class="nf-grid">
     <div class="nf-card">
-      <p class="nf-title" style="grid-row: r-title">{f.screenTitle}</p>
+      <p class="nf-title" style="grid-row: r-title">
+        {f.screenTitle}
+      </p>
 
       <div class="nf-part nf-option is-selected" data-k="default" style="grid-row: r-default">
         <span class="radio" aria-hidden="true"></span>
-        <span><strong>{f.standard.name}</strong><span class="detail">{f.standard.detail}</span></span>
+        <span>
+          <strong>{f.standard.name}</strong>
+          <span class="detail">{f.standard.detail}</span>
+        </span>
       </div>
 
       <div class="nf-part nf-norm" data-k="norm" style="grid-row: r-norm">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <circle cx="9" cy="8" r="3.2"></circle><path d="M3.5 19a5.5 5.5 0 0 1 11 0"></path>
-          <circle cx="17" cy="9" r="2.6"></circle><path d="M15.5 14.2A4.6 4.6 0 0 1 21 19"></path>
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <circle cx="9" cy="8" r="3.2"></circle>
+          <path d="M3.5 19a5.5 5.5 0 0 1 11 0"></path>
+          <circle cx="17" cy="9" r="2.6"></circle>
+          <path d="M15.5 14.2A4.6 4.6 0 0 1 21 19"></path>
         </svg>
         <span>{f.socialNorm}</span>
       </div>
 
       <div class="nf-part nf-option" style="grid-row: r-express">
         <span class="radio" aria-hidden="true"></span>
-        <span><strong>{f.express.name}</strong><span class="detail">{f.express.detail}</span></span>
+        <span>
+          <strong>{f.express.name}</strong>
+          <span class="detail">{f.express.detail}</span>
+        </span>
       </div>
 
       <div class="nf-part nf-ai" data-k="ai" style="grid-row: r-ai">
-        <span class="ai-badge" aria-hidden="true">AI</span>
+        <span class="ai-badge" aria-hidden="true">
+          AI
+        </span>
         <span>{f.suggestion.text}</span>
         <span class="why">{f.suggestion.why}</span>
       </div>
@@ -57,17 +76,17 @@ const notes = [
         <span class="conf-value figure-num">{f.confidence.value}%</span>
       </div>
 
-      <span class="nf-part nf-continue" style="grid-row: r-continue">{f.continue}</span>
+      <span class="nf-part nf-continue" style="grid-row: r-continue">
+        {f.continue}
+      </span>
     </div>
 
-    {
-      notes.map((n, i) => (
-        <p class="nf-note" data-k={n.key} tabindex="0" style={`grid-row: r-${n.key}-note; --i:${i}`}>
-          <strong>{n.title}</strong>
-          <span>{n.text}</span>
-        </p>
-      ))
-    }
+    {notes.map((n, i) => (
+      <p class="nf-note" data-k={n.key} tabindex="0" style={`grid-row: r-${n.key}-note; --i:${i}`}>
+        <strong>{n.title}</strong>
+        <span>{n.text}</span>
+      </p>
+    ))}
   </div>
   <figcaption id="nudge-caption">{f.caption}</figcaption>
 </figure>
@@ -97,7 +116,7 @@ const notes = [
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--dark);
-    box-shadow: var(--shadow-on-main);
+    box-shadow: var(--shadow-md);
   }
   .nf-title {
     font-weight: 800;
@@ -278,13 +297,13 @@ const notes = [
 
   figcaption {
     margin-top: var(--space-4);
-    color: var(--on-main-2);
+    color: var(--ink2);
     font-size: var(--fs-small);
     font-weight: 700;
     max-width: 34rem;
   }
 
-  /* Wide: notes to the right of the card, on the blue band, joined by leader lines */
+  /* Wide: notes to the right of the card, joined by leader lines */
   @container (min-width: 33rem) {
     .nf-grid {
       grid-template-columns: minmax(16rem, 20rem) minmax(10rem, 15rem);
@@ -299,19 +318,19 @@ const notes = [
       margin: 0.35rem 0;
       padding: 0.15rem 0 0.15rem 0.25rem;
       background: none;
-      color: var(--on-main);
+      color: var(--dark);
       font-size: var(--fs-small);
     }
     .nf-note strong {
-      color: #fff;
+      color: var(--dark);
     }
     .nf-note span {
-      color: var(--on-main-2);
+      color: var(--ink2);
     }
     .nf-note::after {
       inset: -0.4rem -0.6rem;
-      background: oklch(100% 0 0 / 0.1);
-      box-shadow: inset 0 0 0 2px oklch(91% 0.08 124 / 0.8);
+      background: oklch(100% 0 0 / 0.75);
+      box-shadow: inset 0 0 0 2px var(--accent);
       z-index: -1;
     }
     /* Leader line from the card's content edge to the note, with a dot at the part end */
@@ -322,22 +341,9 @@ const notes = [
       right: calc(100% + 0.5rem);
       width: calc(var(--gap) + var(--pad) - 0.5rem);
       height: 2px;
-      background: linear-gradient(to right, var(--accent) 0 8px, oklch(91% 0.08 124) 8px);
+      background: linear-gradient(to right, var(--accent) 0 8px, oklch(42.6% 0.115 256.6 / 0.45) 8px);
       border-radius: 2px;
       transform-origin: left center;
-    }
-    .nf-note:focus-visible {
-      outline-color: #fff;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .nf-note::before {
-        animation: draw 0.5s var(--ease-out) both;
-        animation-delay: calc(0.25s + var(--i) * var(--stagger));
-      }
-      .nf-note {
-        animation: note 0.45s var(--ease-out) both;
-        animation-delay: calc(0.5s + var(--i) * var(--stagger));
-      }
     }
   }
 
@@ -347,17 +353,5 @@ const notes = [
   .nudge:has([data-k='ai']:is(:hover, :focus-visible)) [data-k='ai']::after,
   .nudge:has([data-k='confidence']:is(:hover, :focus-visible)) [data-k='confidence']::after {
     opacity: 1;
-  }
-
-  @keyframes draw {
-    from {
-      transform: scaleX(0);
-    }
-  }
-  @keyframes note {
-    from {
-      opacity: 0;
-      transform: translateX(-8px);
-    }
   }
 </style>

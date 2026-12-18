@@ -17,57 +17,74 @@ interface Props {
   sizes?: string;
   eager?: boolean;
 }
-const { file, alt, caption, drawing = 'portrait', ratio = '4 / 3', sizes = '(min-width: 64rem) 400px, 100vw', eager = false } = Astro.props;
+const {
+  file,
+  alt,
+  caption,
+  drawing = 'portrait',
+  ratio = '4 / 3',
+  sizes = '(min-width: 64rem) 400px, 100vw',
+  eager = false,
+} = Astro.props;
 const img = getPhoto(file);
 ---
 
 <figure class="photo">
   <div class="frame" style={`aspect-ratio:${ratio}`}>
-    {
-      img ? (
-        <Picture
-          src={img}
-          alt={stripPH(alt)}
-          formats={['avif', 'webp']}
-          widths={[400, 700, 1000, 1400].filter((w) => w <= img.width)}
-          sizes={sizes}
-          loading={eager ? 'eager' : 'lazy'}
-          fetchpriority={eager ? 'high' : undefined}
-        />
-      ) : (
-        <div class="drawing" aria-hidden="true">
-          <span class="draft">{site.caseStudy.draftIllustration}</span>
-          <svg viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            {drawing === 'portrait' && (
-              <g>
-                <circle cx="100" cy="62" r="26" />
-                <path d="M52 150c4-30 24-46 48-46s44 16 48 46" />
-              </g>
-            )}
-            {drawing === 'stage' && (
-              <g>
-                <path d="M20 130h160M40 130v-18h120v18" />
-                <circle cx="100" cy="66" r="12" />
-                <path d="M84 112c2-16 8-26 16-26s14 10 16 26" />
-                <path d="M100 30v8M70 38l5 6M130 38l-5 6" />
-              </g>
-            )}
-            {drawing === 'team' && (
-              <g>
-                {[40, 75, 110, 145].map((x, i) => (
-                  <g>
-                    <circle cx={x + (i % 2 ? 4 : 0)} cy={72 - (i % 2) * 8} r="12" />
-                    <path d={`M${x - 18 + (i % 2 ? 4 : 0)} 132c2-20 9-32 18-32s16 12 18 32`} />
-                  </g>
-                ))}
-              </g>
-            )}
-          </svg>
-        </div>
-      )
-    }
+    {img ? (
+      <Picture
+        src={img}
+        alt={stripPH(alt)}
+        formats={['avif', 'webp']}
+        widths={[400, 700, 1000, 1400].filter((w) => w <= img.width)}
+        sizes={sizes}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+      />
+    ) : (
+      <div class="drawing" aria-hidden="true">
+        <span class="draft">{site.caseStudy.draftIllustration}</span>
+        <svg
+          viewBox="0 0 200 160"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          {drawing === 'portrait' && (
+            <g>
+              <circle cx="100" cy="62" r="26" />
+              <path d="M52 150c4-30 24-46 48-46s44 16 48 46" />
+            </g>
+          )}
+          {drawing === 'stage' && (
+            <g>
+              <path d="M20 130h160M40 130v-18h120v18" />
+              <circle cx="100" cy="66" r="12" />
+              <path d="M84 112c2-16 8-26 16-26s14 10 16 26" />
+              <path d="M100 30v8M70 38l5 6M130 38l-5 6" />
+            </g>
+          )}
+          {drawing === 'team' && (
+            <g>
+              {[40, 75, 110, 145].map((x, i) => (
+                <g>
+                  <circle cx={x + (i % 2 ? 4 : 0)} cy={72 - (i % 2) * 8} r="12" />
+                  <path d={`M${x - 18 + (i % 2 ? 4 : 0)} 132c2-20 9-32 18-32s16 12 18 32`} />
+                </g>
+              ))}
+            </g>
+          )}
+        </svg>
+      </div>
+    )}
   </div>
-  {caption && <figcaption><T text={caption} /></figcaption>}
+  {caption && (
+    <figcaption>
+      <T text={caption} />
+    </figcaption>
+  )}
 </figure>
 
 <style>

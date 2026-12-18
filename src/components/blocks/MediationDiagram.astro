@@ -39,7 +39,15 @@ const {
   <div class="diagram" aria-hidden="true">
     <svg viewBox="0 0 100 50" preserveAspectRatio="xMidYMid meet">
       <defs>
-        <marker id="med-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <marker
+          id="med-arrow"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerWidth="5"
+          markerHeight="5"
+          orient="auto-start-reverse"
+        >
           <path d="M0 0L10 5L0 10z" fill="currentColor"></path>
         </marker>
       </defs>
@@ -60,7 +68,11 @@ const {
     <span class="lbl ldir figure-num">{direct}</span>
   </div>
   <ul class="desc">
-    {description.map((d) => <li><T text={d} /></li>)}
+    {description.map((d) => (
+      <li>
+        <T text={d} />
+      </li>
+    ))}
   </ul>
 </div>
 
@@ -111,10 +123,28 @@ const {
     line-height: 1.2;
     transform: translate(-50%, -50%);
   }
-  .bx { left: 14%; top: 83%; }
-  .bm { left: 50%; top: 18%; background: var(--tint); }
-  .by { left: 86%; top: 83%; background: var(--main); color: #fff; }
-  .bw { left: 14%; top: 18%; border-style: dashed; background: var(--accent-band); border-color: var(--accent-ink); }
+  .bx {
+    left: 14%;
+    top: 83%;
+  }
+  .bm {
+    left: 50%;
+    top: 18%;
+    background: var(--tint);
+  }
+  .by {
+    left: 86%;
+    top: 83%;
+    background: var(--main);
+    color: #fff;
+  }
+  .bw {
+    left: 14%;
+    top: 18%;
+    border-style: dashed;
+    background: var(--accent-band);
+    border-color: var(--accent-ink);
+  }
   .lbl {
     position: absolute;
     font-weight: 800;
@@ -122,10 +152,24 @@ const {
     transform: translate(-50%, -50%);
     white-space: nowrap;
   }
-  .la { left: 27%; top: 48%; }
-  .lb { left: 73%; top: 48%; }
-  .lmod { left: 14%; top: 37%; font-size: 0.875rem; color: var(--accent-ink); }
-  .ldir { left: 50%; top: 92%; }
+  .la {
+    left: 27%;
+    top: 48%;
+  }
+  .lb {
+    left: 73%;
+    top: 48%;
+  }
+  .lmod {
+    left: 14%;
+    top: 37%;
+    font-size: 0.875rem;
+    color: var(--accent-ink);
+  }
+  .ldir {
+    left: 50%;
+    top: 92%;
+  }
   .mod {
     stroke-dasharray: 1.4 1.2;
   }

@@ -1,6 +1,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { doodles } from './lib/doodles';
 
 /**
  * Frontmatter for case studies (src/content/work) and research pages (src/content/research).
@@ -15,7 +16,8 @@ const figures = z.array(
 );
 
 const thumbnail = z.enum(['bim', 'museum', 'maintenance', 'nudging', 'trust']);
-const tone = z.enum(['main', 'accent', 'tint', 'dark']);
+const tone = z.enum(['sky', 'lime', 'peach', 'lilac', 'butter']);
+const doodle = z.enum(Object.keys(doodles) as [keyof typeof doodles, ...(keyof typeof doodles)[]]);
 
 const shared = {
   title: z.string(),
@@ -30,7 +32,15 @@ const shared = {
   figures: figures.default([]),
   disclosure: z.string().optional(),
   thumbnail,
-  tone: tone.default('tint'),
+  tone: tone.default('sky'),
+  /** Doodle beside the title on the page header and the next link. */
+  doodle: doodle.default('pencil'),
+  /** Small badge on cards, e.g. "Published". */
+  status: z.string().optional(),
+  /** Tag chips on cards. Keep to two or three. */
+  tags: z.array(z.string()).default([]),
+  /** One or two short results shown on cards. */
+  results: z.array(z.string()).max(2).default([]),
   /** Optional cover image in src/assets/work, e.g. "museum-cover.png". Replaces the drawing on cards. */
   cover: z.string().optional(),
 };

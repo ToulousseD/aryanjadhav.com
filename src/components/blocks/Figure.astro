@@ -22,9 +22,21 @@ const img = getCover(src);
 <figure class:list={['fig', { wide }]}>
   <div class="fig-body">
     {draft && <span class="draft-tag">{site.caseStudy.draftIllustration}</span>}
-    {img ? <Picture src={img} alt={alt} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]} sizes="(min-width: 64rem) 900px, 100vw" /> : <slot />}
+    {img ? (
+      <Picture
+        src={img}
+        alt={alt}
+        formats={['avif', 'webp']}
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 64rem) 900px, 100vw"
+      />
+    ) : (
+      <slot />
+    )}
   </div>
-  <figcaption><T text={caption} /></figcaption>
+  <figcaption>
+    <T text={caption} />
+  </figcaption>
 </figure>
 
 <style>

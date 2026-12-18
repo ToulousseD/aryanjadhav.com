@@ -6,17 +6,15 @@ const n = site.notFound;
 ---
 
 <Base title={n.title} description={n.text}>
-  <PageHeader title={n.title} intro={n.text} compact>
+  <PageHeader title={n.title} intro={n.text} compact doodle="question-bubble" tone="peach">
     <ul class="links">
-      {
-        n.links.map((l, i) => (
-          <li>
-            <a class:list={['btn', i === 0 ? 'btn-primary' : 'btn-secondary']} href={l.href}>
-              {l.label}
-            </a>
-          </li>
-        ))
-      }
+      {n.links.map((l, i) => (
+        <li>
+          <a class:list={['btn', i === 0 ? 'btn-primary' : 'btn-secondary']} href={l.href}>
+            {l.label}
+          </a>
+        </li>
+      ))}
     </ul>
   </PageHeader>
 </Base>

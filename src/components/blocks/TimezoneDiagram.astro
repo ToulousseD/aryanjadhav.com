@@ -53,33 +53,55 @@ const config = JSON.stringify({ start, end, zones, indiaLabel, clientLabel, onli
   <label class="zone">
     <span>{zoneLabel}</span>
     <select>
-      {zones.map((z) => <option value={z.id}>{z.label}</option>)}
+      {zones.map((z) => (
+        <option value={z.id}>{z.label}</option>
+      ))}
     </select>
   </label>
 
   <div class="chart" aria-hidden="true">
     <div class="row">
       <span class="row-label">{indiaLabel}</span>
-      <span class="track" data-track="india">{india.map(([s, e]) => <span class="seg seg-india" style={`left:${pct(s)};width:${pct(e - s)}`} />)}</span>
+      <span class="track" data-track="india">
+        {india.map(([s, e]) => (
+          <span class="seg seg-india" style={`left:${pct(s)};width:${pct(e - s)}`} />
+        ))}
+      </span>
     </div>
     <div class="row">
       <span class="row-label">{clientLabel}</span>
-      <span class="track" data-track="client">{client.map(([s, e]) => <span class="seg seg-client" style={`left:${pct(s)};width:${pct(e - s)}`} />)}</span>
+      <span class="track" data-track="client">
+        {client.map(([s, e]) => (
+          <span class="seg seg-client" style={`left:${pct(s)};width:${pct(e - s)}`} />
+        ))}
+      </span>
     </div>
     <div class="row">
       <span class="row-label">{overlapLabel}</span>
       <span class="track" data-track="both">
-        {both.map(([s, e]) => <span class="seg seg-both" style={`left:${pct(s)};width:${pct(e - s)}`} />)}
-        <span class="none" data-none hidden={both.length > 0}>{noOverlap}</span>
+        {both.map(([s, e]) => (
+          <span class="seg seg-both" style={`left:${pct(s)};width:${pct(e - s)}`} />
+        ))}
+        <span class="none" data-none hidden={both.length > 0}>
+          {noOverlap}
+        </span>
       </span>
     </div>
     <div class="axis">
       <span class="row-label"></span>
-      <span class="ticks">{ticks.map((t) => <span class:list={[{ minor: t % 6 !== 0 }]} style={`left:${pct(t)}`}>{String(t).padStart(2, '0')}</span>)}</span>
+      <span class="ticks">
+        {ticks.map((t) => (
+          <span class:list={[{ minor: t % 6 !== 0 }]} style={`left:${pct(t)}`}>
+            {String(t).padStart(2, '0')}
+          </span>
+        ))}
+      </span>
     </div>
     <div class="now-layer">
       <span class="row-label"></span>
-      <span class="now-track"><span class="now" style={`--t:${initialHour / 24}`} /></span>
+      <span class="now-track">
+        <span class="now" style={`--t:${initialHour / 24}`} />
+      </span>
     </div>
   </div>
 
@@ -87,15 +109,23 @@ const config = JSON.stringify({ start, end, zones, indiaLabel, clientLabel, onli
     <span>{sliderLabel}</span>
     <input type="range" min="0" max="47" step="1" value={initialHour * 2} aria-valuetext={fmt(initialHour)} />
   </label>
-  <output class="readout" aria-live="polite">{fmt(initialHour)}</output>
+  <output class="readout" aria-live="polite">
+    {fmt(initialHour)}
+  </output>
   <p class="note">{note}</p>
 </div>
 
 <script>
   import { segments, overlap, fmt, inside } from '../../lib/timezones';
   type Cfg = {
-    start: number; end: number; zones: { id: string; label: string; utc: number }[];
-    indiaLabel: string; clientLabel: string; online: string; offline: string; noOverlap: string;
+    start: number;
+    end: number;
+    zones: { id: string; label: string; utc: number }[];
+    indiaLabel: string;
+    clientLabel: string;
+    online: string;
+    offline: string;
+    noOverlap: string;
   };
   document.querySelectorAll<HTMLElement>('[data-tz]').forEach((root) => {
     const cfg: Cfg = JSON.parse(root.dataset.config!);

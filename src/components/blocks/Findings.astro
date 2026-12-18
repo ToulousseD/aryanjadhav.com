@@ -8,13 +8,11 @@ const { items } = Astro.props;
 ---
 
 <ul class="findings">
-  {
-    items.map((item) => (
-      <li>
-        <T text={item} />
-      </li>
-    ))
-  }
+  {items.map((item) => (
+    <li>
+      <T text={item} />
+    </li>
+  ))}
 </ul>
 
 <style>

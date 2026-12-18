@@ -6,72 +6,82 @@ import { site } from '../lib/content';
 
 const cv = site.cv;
 const pdf = site.settings.cvPdf;
-type Entry = { title: string; org?: string; dates?: string; bullets?: string[]; link?: { label: string; href: string } };
+type Entry = {
+  title: string;
+  org?: string;
+  dates?: string;
+  bullets?: string[];
+  link?: { label: string; href: string };
+};
 type Section = { heading: string; text?: string; entries?: Entry[]; list?: string[] };
 const sections = cv.sections as Section[];
 ---
 
 <Base title={cv.title} description={cv.description}>
-  <PageHeader title={cv.heading} intro={cv.intro} compact>
+  <PageHeader title={cv.heading} intro={cv.intro} compact doodle="books" tone="lilac">
     <div class="download">
-      {
-        pdf ? (
-          <a class="btn btn-primary" href={pdf} download>
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-            </svg>
-            {cv.downloadLabel}
-          </a>
-        ) : (
-          <T as="p" text={cv.pdfMissing} />
-        )
-      }
+      {pdf ? (
+        <a class="btn btn-primary" href={pdf} download>
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+          </svg>
+          {cv.downloadLabel}
+        </a>
+      ) : (
+        <T as="p" text={cv.pdfMissing} />
+      )}
     </div>
   </PageHeader>
 
   <div class="wrap cv">
-    {
-      sections.map((s) => (
-        <section class="cv-section" aria-labelledby={`cv-${s.heading.toLowerCase().replace(/\W+/g, '-')}`}>
-          <h2 id={`cv-${s.heading.toLowerCase().replace(/\W+/g, '-')}`}>{s.heading}</h2>
-          <div class="cv-body">
-            {s.text && <p>{s.text}</p>}
-            {s.entries && (
-              <ul class="entries">
-                {s.entries.map((e) => (
-                  <li>
-                    <div class="entry-head">
-                      <h3>{e.title}</h3>
-                      {e.dates && <p class="dates">{e.dates}</p>}
-                    </div>
-                    {e.org && <p class="org">{e.org}</p>}
-                    {e.bullets && (
-                      <ul class="bullets">
-                        {e.bullets.map((b) => (
-                          <li>{b}</li>
-                        ))}
-                      </ul>
-                    )}
-                    {e.link && (
-                      <a class="more" href={e.link.href}>
-                        {e.link.label}
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-            {s.list && (
-              <ul class="bullets">
-                {s.list.map((b) => (
-                  <li>{b}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </section>
-      ))
-    }
+    {sections.map((s) => (
+      <section class="cv-section" aria-labelledby={`cv-${s.heading.toLowerCase().replace(/\W+/g, '-')}`}>
+        <h2 id={`cv-${s.heading.toLowerCase().replace(/\W+/g, '-')}`}>{s.heading}</h2>
+        <div class="cv-body">
+          {s.text && <p>{s.text}</p>}
+          {s.entries && (
+            <ul class="entries">
+              {s.entries.map((e) => (
+                <li>
+                  <div class="entry-head">
+                    <h3>{e.title}</h3>
+                    {e.dates && <p class="dates">{e.dates}</p>}
+                  </div>
+                  {e.org && <p class="org">{e.org}</p>}
+                  {e.bullets && (
+                    <ul class="bullets">
+                      {e.bullets.map((b) => (
+                        <li>{b}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {e.link && (
+                    <a class="more" href={e.link.href}>
+                      {e.link.label}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+          {s.list && (
+            <ul class="bullets">
+              {s.list.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+    ))}
   </div>
 </Base>
 

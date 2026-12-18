@@ -1,0 +1,59 @@
+---
+/**
+ * A decorative hand-drawn doodle. Always hidden from screen readers.
+ * On page load each stroke draws itself in once (off for reduced motion);
+ * `delay` (ms) staggers doodles that sit together.
+ */
+import { doodles, type DoodleName } from '../lib/doodles';
+
+interface Props {
+  name: DoodleName;
+  class?: string;
+  delay?: number;
+  style?: string;
+}
+const { name, class: cls, delay = 0, style = '' } = Astro.props;
+// Every stroke gets pathLength=1 (so one dash covers it) and its order, for the stagger.
+let k = 0;
+const inner = doodles[name].replace(
+  /<(path|circle|ellipse)\b/g,
+  (_m, tag) => `<${tag} pathLength="1" style="--s:${k++}"`,
+);
+---
+
+<svg
+  class:list={['doodle', cls]}
+  viewBox="0 0 64 64"
+  aria-hidden="true"
+  focusable="false"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  style={`--delay:${delay}ms;${style}`}
+  set:html={inner}
+/>
+
+<style>
+  .doodle {
+    color: var(--doodle);
+    stroke-width: var(--doodle-sw);
+    filter: url(#doodle-rough);
+    overflow: visible;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .doodle :global(path),
+    .doodle :global(circle),
+    .doodle :global(ellipse) {
+      stroke-dasharray: 1 1;
+      stroke-dashoffset: 1;
+      animation: doodle-draw 0.9s var(--ease-in-out) forwards;
+      animation-delay: calc(var(--delay) + 250ms + var(--s) * 140ms);
+    }
+  }
+  @keyframes doodle-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

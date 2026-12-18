@@ -1,46 +1,79 @@
 ---
 import { site } from '../lib/content';
 import T from './T.astro';
+import Doodle from './Doodle.astro';
 const f = site.footer;
 ---
 
 <footer class="site-footer band-dark on-dark">
   <div class="wrap">
+    <Doodle name="paper-plane" class="plane" />
     <h2 class="heading">{f.heading}</h2>
     <T as="p" class="lead" text={f.lead} />
 
     <div class="email-row">
-      <a class="email" href={`mailto:${f.email}`} id="footer-email">{f.email}</a>
+      <a class="email" href={`mailto:${f.email}`} id="footer-email">
+        {f.email}
+      </a>
       <button class="copy btn" type="button" data-copy-email={f.email} data-copied={f.copiedLabel}>
         <span class="icons" aria-hidden="true">
-          <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <svg
+            class="i-copy"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.25"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
             <rect x="9" y="9" width="11" height="11" rx="2"></rect>
             <path d="M5 15V6a2 2 0 0 1 2-2h9"></path>
           </svg>
-          <svg class="i-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg
+            class="i-tick"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
             <path d="M5 12.5l4.5 4.5L19 7.5"></path>
           </svg>
         </span>
         <span class="label">{f.copyLabel}</span>
       </button>
     </div>
-    <p class="status" role="status" aria-live="polite" data-copy-status data-ok={f.copiedAnnouncement} data-blocked={f.blockedMessage}></p>
+    <p
+      class="status"
+      role="status"
+      aria-live="polite"
+      data-copy-status
+      data-ok={f.copiedAnnouncement}
+      data-blocked={f.blockedMessage}
+    ></p>
 
     <ul class="links">
-      {
-        f.links.map((l) => (
-          <li>
-            <a href={l.href} rel={l.external ? 'me noopener' : undefined}>
-              {l.label}
-              {l.external && (
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M7 17 17 7M9 7h8v8" />
-                </svg>
-              )}
-            </a>
-          </li>
-        ))
-      }
+      {f.links.map((l) => (
+        <li>
+          <a href={l.href} rel={l.external ? 'me noopener' : undefined}>
+            {l.label}
+            {l.external && (
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.25"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7M9 7h8v8" />
+              </svg>
+            )}
+          </a>
+        </li>
+      ))}
     </ul>
     <p class="small">{f.smallPrint}</p>
   </div>
@@ -84,7 +117,19 @@ const f = site.footer;
     padding-block: var(--space-8) var(--space-6);
     margin-top: var(--space-9);
   }
+  .site-footer > .wrap {
+    position: relative;
+  }
+  .site-footer :global(.plane) {
+    position: absolute;
+    top: 0;
+    right: var(--gutter);
+    width: clamp(4rem, 3rem + 6vw, 8rem);
+    color: var(--lime);
+    rotate: -6deg;
+  }
   .heading {
+    padding-right: clamp(4.5rem, 3rem + 6vw, 9rem);
     font-size: var(--fs-h1);
     line-height: var(--lh-tight);
     font-weight: 800;

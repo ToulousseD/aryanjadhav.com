@@ -1,12 +1,13 @@
 ---
 /**
- * Template for case studies and research pages: blue header band, sticky contents list
+ * Template for case studies and research pages: light header with the project's doodle, sticky contents list
  * (desktop), a reading column of at most 68 characters, wider figures, and a next link.
  */
 import Base from './Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Toc from '../components/Toc.astro';
 import T from '../components/T.astro';
+import Doodle from '../components/Doodle.astro';
 import { render, getEntry } from 'astro:content';
 import { site, stripPH, isPlaceholder, projectHref, type Project } from '../lib/content';
 import { mdxComponents } from '../components/blocks';
@@ -20,7 +21,9 @@ const { Content, headings } = await render(entry);
 const next = (await getEntry(d.next as any)) as Project;
 const cs = site.caseStudy;
 const isResearch = entry.collection === 'research';
-const back = isResearch ? { label: cs.backLabelResearch, href: '/research/' } : { label: cs.backLabel, href: '/work/' };
+const back = isResearch
+  ? { label: cs.backLabelResearch, href: '/research/' }
+  : { label: cs.backLabel, href: '/work/' };
 const description = isPlaceholder(d.summary) ? `${d.title}. ${d.kind}, ${d.dates}.` : stripPH(d.summary);
 ---
 
@@ -33,28 +36,36 @@ const description = isPlaceholder(d.summary) ? `${d.title}. ${d.kind}, ${d.dates
     meta={d.meta}
     figures={d.figures}
     disclosure={d.disclosure}
+    doodle={d.doodle}
+    tone={d.tone}
   />
 
-  {
-    'citation' in d && d.citation && (
-      <section class="citation band-accent" aria-label={cs.citationLabel}>
-        <div class="wrap cite-inner">
-          <p class="cite-label">{cs.citationLabel}</p>
-          <p class="cite-text">{d.citation}</p>
-          {d.paperUrl ? (
-            <a class="btn btn-primary" href={d.paperUrl} rel="noopener">
-              {cs.paperLinkLabel}
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 17 17 7M9 7h8v8" />
-              </svg>
-            </a>
-          ) : (
-            <T as="p" text={cs.paperLinkMissing} />
-          )}
-        </div>
-      </section>
-    )
-  }
+  {'citation' in d && d.citation && (
+    <section class="wrap citation" aria-label={cs.citationLabel}>
+      <div class="cite-inner">
+        <p class="cite-label">{cs.citationLabel}</p>
+        <p class="cite-text">{d.citation}</p>
+        {d.paperUrl ? (
+          <a class="btn btn-primary" href={d.paperUrl} rel="noopener">
+            {cs.paperLinkLabel}
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
+          </a>
+        ) : (
+          <T as="p" text={cs.paperLinkMissing} />
+        )}
+      </div>
+    </section>
+  )}
 
   <div class="wrap layout">
     <aside class="side">
@@ -66,27 +77,41 @@ const description = isPlaceholder(d.summary) ? `${d.title}. ${d.kind}, ${d.dates
   </div>
 
   <nav class="wrap next" aria-label={cs.nextLabel}>
-    <a class="next-link thumb-play" href={projectHref(next)}>
+    <a class:list={['next-link', `tone-${next.data.tone}`]} href={projectHref(next)}>
+      <Doodle name={next.data.doodle} class="next-doodle" />
       <span class="next-label">{cs.nextLabel}</span>
       <span class="next-title">
         {next.data.title}
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>
       </span>
-      <span class="meta-line">{next.data.kind} · {next.data.dates}</span>
+      <span class="meta-line">
+        {next.data.kind} · {next.data.dates}
+      </span>
     </a>
   </nav>
 </Base>
 
 <style>
   .citation {
-    padding-block: var(--space-5);
+    padding-top: var(--space-6);
   }
   .cite-inner {
     display: grid;
     gap: var(--space-3);
     justify-items: start;
+    padding: var(--space-5);
+    border-radius: 1.25rem;
+    background: var(--lime);
   }
   .cite-label {
     font-weight: 800;
@@ -161,25 +186,50 @@ const description = isPlaceholder(d.summary) ? `${d.title}. ${d.kind}, ${d.dates
     padding-top: var(--space-9);
   }
   .next-link {
+    --tone: var(--sky);
+    position: relative;
     display: grid;
     gap: var(--space-2);
     padding: var(--space-6);
-    border-radius: var(--radius);
-    background: var(--main);
-    color: #fff;
+    padding-right: clamp(var(--space-6), 18vw, 14rem);
+    border-radius: 1.5rem;
+    background: var(--tone);
+    color: var(--dark);
     text-decoration: none;
-    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .next-link.tone-lime {
+    --tone: var(--lime);
+  }
+  .next-link.tone-peach {
+    --tone: var(--peach);
+  }
+  .next-link.tone-lilac {
+    --tone: var(--lilac);
+  }
+  .next-link.tone-butter {
+    --tone: var(--butter);
   }
   .next-link:hover {
-    color: #fff;
-    background: var(--main-deep);
+    color: var(--dark);
+    transform: translateY(-3px);
   }
-  .next-link:focus-visible {
-    outline-color: var(--main);
+  .next-link :global(.next-doodle) {
+    position: absolute;
+    right: var(--space-5);
+    bottom: 50%;
+    translate: 0 50%;
+    width: clamp(4rem, 12vw, 9rem);
+    --doodle-sw: 2.4;
+    transition: rotate var(--dur-2) var(--ease-out);
+  }
+  .next-link:hover :global(.next-doodle) {
+    rotate: -8deg;
   }
   .next-label {
     font-weight: 700;
-    color: var(--on-main-2);
+    color: var(--ink2);
   }
   .next-title {
     display: flex;
@@ -193,12 +243,10 @@ const description = isPlaceholder(d.summary) ? `${d.title}. ${d.kind}, ${d.dates
     flex: none;
     width: 1em;
     height: 1em;
+    color: var(--main);
     transition: transform var(--dur-2) var(--ease-out);
   }
-  .next-link:hover svg {
+  .next-link:hover .next-title svg {
     transform: translateX(6px);
-  }
-  .next-link .meta-line {
-    color: var(--on-main-2);
   }
 </style>
