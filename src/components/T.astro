@@ -3,11 +3,12 @@
  * Renders a content string. Strings starting with "PH: " are placeholders:
  * the prefix is dropped and the text renders in the secondary ink with data-placeholder.
  */
+import type { HTMLTag } from 'astro/types';
 import { isPlaceholder, stripPH } from '../lib/content';
 
 interface Props {
   text: string;
-  as?: string;
+  as?: HTMLTag;
   class?: string;
   id?: string;
 }

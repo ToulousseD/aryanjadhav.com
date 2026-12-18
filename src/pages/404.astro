@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../lib/content';
+const n = site.notFound;
+---
+
+<Base title={n.title} description={n.text}>
+  <PageHeader title={n.title} intro={n.text} compact>
+    <ul class="links">
+      {
+        n.links.map((l, i) => (
+          <li>
+            <a class:list={['btn', i === 0 ? 'btn-primary' : 'btn-secondary']} href={l.href}>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </PageHeader>
+</Base>
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-6);
+  }
+</style>

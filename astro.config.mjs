@@ -20,4 +20,6 @@ export default defineConfig({
   build: {
     inlineStylesheets: 'auto',
   },
+  // 'class' passes a parent's scoped class through the class prop to child components (e.g. <T class="lead">)
+  scopedStyleStrategy: 'class',
 });

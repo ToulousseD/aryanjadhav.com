@@ -44,7 +44,17 @@ next: nudging-scale
   'No user-held control design has been tested against both error types, including with LLMs.',
 ]} />
 
-<FrameworkGrid />
+<Figure caption="The framework: three kinds of control crossed with timing. Each cell will hold the matching proposition from the paper." wide draft>
+  <FrameworkGrid
+    caption="Kinds of control crossed with timing"
+    rows={[
+      { title: 'User-held', text: 'PH: One line on what the user controls.' },
+      { title: 'Designer-fixed', text: 'PH: One line on what the designer sets in advance.' },
+      { title: 'System-moved', text: 'PH: One line on what the system adjusts on its own.' },
+    ]}
+    cols={['PH: Timing 1', 'PH: Timing 2', 'PH: Timing 3']}
+  />
+</Figure>
 
 ## Contribution
 

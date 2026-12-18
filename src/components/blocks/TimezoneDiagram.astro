@@ -124,9 +124,9 @@ const config = JSON.stringify({ start, end, zones, indiaLabel, clientLabel, onli
       paint('client', client, 'seg-client');
       paint('both', both, 'seg-both');
       root.querySelector<HTMLElement>('[data-none]')!.hidden = both.length > 0;
-      // copy scoped style attribute to new segments
-      const scope = [...root.attributes].find((a) => a.name.startsWith('data-astro-cid'));
-      if (scope) root.querySelectorAll('.seg').forEach((s) => s.setAttribute(scope.name, ''));
+      // give new segments the component's scoped style class
+      const scope = [...root.classList].find((c) => c.startsWith('astro-'));
+      if (scope) root.querySelectorAll('.seg').forEach((s) => s.classList.add(scope));
 
       const h = Number(input.value) / 2;
       const clientHour = h + zone.utc - 5.5;

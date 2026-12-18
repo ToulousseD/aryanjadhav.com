@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import T from '../components/T.astro';
+import { site } from '../lib/content';
+
+const cv = site.cv;
+const pdf = site.settings.cvPdf;
+type Entry = { title: string; org?: string; dates?: string; bullets?: string[]; link?: { label: string; href: string } };
+type Section = { heading: string; text?: string; entries?: Entry[]; list?: string[] };
+const sections = cv.sections as Section[];
+---
+
+<Base title={cv.title} description={cv.description}>
+  <PageHeader title={cv.heading} intro={cv.intro} compact>
+    <div class="download">
+      {
+        pdf ? (
+          <a class="btn btn-primary" href={pdf} download>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+            </svg>
+            {cv.downloadLabel}
+          </a>
+        ) : (
+          <T as="p" text={cv.pdfMissing} />
+        )
+      }
+    </div>
+  </PageHeader>
+
+  <div class="wrap cv">
+    {
+      sections.map((s) => (
+        <section class="cv-section" aria-labelledby={`cv-${s.heading.toLowerCase().replace(/\W+/g, '-')}`}>
+          <h2 id={`cv-${s.heading.toLowerCase().replace(/\W+/g, '-')}`}>{s.heading}</h2>
+          <div class="cv-body">
+            {s.text && <p>{s.text}</p>}
+            {s.entries && (
+              <ul class="entries">
+                {s.entries.map((e) => (
+                  <li>
+                    <div class="entry-head">
+                      <h3>{e.title}</h3>
+                      {e.dates && <p class="dates">{e.dates}</p>}
+                    </div>
+                    {e.org && <p class="org">{e.org}</p>}
+                    {e.bullets && (
+                      <ul class="bullets">
+                        {e.bullets.map((b) => (
+                          <li>{b}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {e.link && (
+                      <a class="more" href={e.link.href}>
+                        {e.link.label}
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {s.list && (
+              <ul class="bullets">
+                {s.list.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .download {
+    margin-top: var(--space-5);
+  }
+  .cv {
+    padding-top: var(--space-7);
+  }
+  .cv-section {
+    display: grid;
+    gap: var(--space-3) var(--space-7);
+    padding-block: var(--space-6);
+    border-top: 2px solid var(--main);
+  }
+  .cv-section h2 {
+    font-size: var(--fs-h3);
+    font-weight: 800;
+    color: var(--main);
+  }
+  @media (min-width: 56rem) {
+    .cv-section {
+      grid-template-columns: 14rem minmax(0, 1fr);
+    }
+  }
+  .cv-body {
+    max-width: 52rem;
+  }
+  .entries {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-6);
+  }
+  .entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-5);
+  }
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 800;
+    max-width: 60ch;
+  }
+  .dates {
+    font-weight: 700;
+    color: var(--ink2);
+    white-space: nowrap;
+  }
+  .org {
+    color: var(--ink2);
+    font-weight: 700;
+  }
+  .bullets {
+    margin-top: var(--space-2);
+    padding-left: 1.2em;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    font-weight: 700;
+  }
+</style>

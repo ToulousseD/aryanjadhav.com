@@ -1,0 +1,248 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import T from '../../components/T.astro';
+import { site, getSorted, projectHref } from '../../lib/content';
+
+const r = site.research;
+const studies = await getSorted('research');
+const papers = studies.filter((s) => s.data.citation);
+const scale = studies.filter((s) => !s.data.citation);
+---
+
+<Base title={r.title} description={r.description}>
+  <PageHeader title={r.title} intro={r.intro} compact />
+
+  <section class="interests band-accent" aria-labelledby="interests-h">
+    <div class="wrap">
+      <h2 id="interests-h">{r.interestsHeading}</h2>
+      <ul class="interest-rows">
+        {
+          r.interests.map((it) => (
+            <li>
+              <h3>{it.title}</h3>
+              <T as="p" class="it-text" text={it.text} />
+              <ul class="it-links">
+                {it.links.map((l) => (
+                  <li>
+                    <a href={l.href}>{l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="pubs-h">
+    <h2 id="pubs-h">{r.publicationsHeading}</h2>
+    <ul class="pubs">
+      {
+        papers.map((p) => (
+          <li class="pub">
+            <p class="cite">{p.data.citation}</p>
+            <a class="pub-link" href={projectHref(p)}>
+              {r.publicationLinkLabel}
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap block" aria-labelledby="projects-h">
+    <h2 id="projects-h">{r.projectsHeading}</h2>
+
+    <div class="studies">
+      {scale.map((p) => <ProjectCard project={p} size="wide" />)}
+    </div>
+
+    {
+      r.projects.map((p) => (
+        <section class="rp" id={p.id} aria-labelledby={`${p.id}-h`}>
+          <h3 id={`${p.id}-h`}>{p.title}</h3>
+          <dl class="rp-meta">
+            {p.meta.map((m) => (
+              <div>
+                <dt>{m.label}</dt>
+                <dd>{m.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul class="chips">
+            {p.chips.map((c) => (
+              <li class="figure-num">{c}</li>
+            ))}
+          </ul>
+          <T as="p" class="rp-text" text={p.text} />
+        </section>
+      ))
+    }
+  </section>
+</Base>
+
+<style>
+  .interests {
+    padding-block: var(--space-7) var(--space-8);
+  }
+  .interests h2,
+  .block > h2 {
+    font-size: clamp(1.75rem, 1.3rem + 2vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.08;
+  }
+  .interest-rows {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-5);
+    border-top: 2px solid oklch(23.3% 0.051 255.5 / 0.25);
+  }
+  .interest-rows > li {
+    display: grid;
+    gap: var(--space-2) var(--space-6);
+    padding-block: var(--space-5);
+    border-bottom: 2px solid oklch(23.3% 0.051 255.5 / 0.25);
+  }
+  .interest-rows h3 {
+    font-size: clamp(1.3rem, 1.05rem + 1vw, 1.75rem);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .it-text {
+    max-width: 48ch;
+  }
+  .it-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    list-style: none;
+    padding: 0;
+  }
+  .it-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    font-weight: 700;
+    color: var(--dark);
+    text-decoration-color: var(--accent-ink);
+    text-decoration-thickness: 2px;
+  }
+  .it-links a:hover {
+    color: var(--accent-ink);
+  }
+  @media (min-width: 56rem) {
+    .interest-rows > li {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+    }
+    .it-links {
+      flex-direction: column;
+      gap: 0;
+    }
+    .it-links a {
+      min-height: 2.25rem;
+    }
+  }
+
+  .block {
+    padding-top: var(--space-8);
+  }
+  .pubs {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-5);
+  }
+  .pub {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    padding: var(--space-6);
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .cite {
+    max-width: 70ch;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .pub-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--target);
+    font-weight: 700;
+  }
+  .pub-link svg {
+    width: 1.1em;
+    height: 1.1em;
+  }
+
+  .studies {
+    margin-top: var(--space-5);
+  }
+  .rp {
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 2px solid var(--main);
+    scroll-margin-top: var(--space-5);
+  }
+  .rp h3 {
+    font-size: var(--fs-h2);
+    font-weight: 800;
+    line-height: 1.15;
+    max-width: 30ch;
+  }
+  .rp-meta {
+    display: grid;
+    gap: var(--space-3) var(--space-6);
+    margin-top: var(--space-4);
+    max-width: 62rem;
+  }
+  .rp-meta > div {
+    display: grid;
+    align-content: start;
+  }
+  .rp-meta dt {
+    font-size: var(--fs-small);
+    font-weight: 700;
+    color: var(--ink2);
+  }
+  .rp-meta dd {
+    margin: 0;
+    font-weight: 700;
+  }
+  @media (min-width: 48rem) {
+    .rp-meta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-5);
+  }
+  .chips li {
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius-pill);
+    background: var(--main);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .rp-text {
+    margin-top: var(--space-5);
+    max-width: var(--measure);
+  }
+</style>
