@@ -25,7 +25,8 @@ const fullSentence = `${hero.headlineStart} ${words.slice(0, -1).join(', ')} and
       <h1 id="hero-heading" class="headline">
         <span class="sr-only">{fullSentence}</span>
         <span aria-hidden="true">
-          {hero.headlineStart}{' '}
+          {hero.headlineStart}
+          <br />
           <span class="cycle" data-cycle data-words={JSON.stringify(words)}>
             <span class="cycle-word">{words[0]}</span>
           </span>
@@ -217,8 +218,10 @@ const fullSentence = `${hero.headlineStart} ${words.slice(0, -1).join(', ')} and
     max-width: 15ch;
     text-wrap: balance;
   }
+  /* The pill always starts its own line, so a longer word never pushes it to a new line mid-cycle. */
   .cycle {
     display: inline-block;
+    margin-top: 0.12em;
     position: relative;
     vertical-align: bottom;
     padding: 0 0.35em 0.05em;
