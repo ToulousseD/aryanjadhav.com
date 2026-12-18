@@ -80,7 +80,7 @@
       },
       "photo": {
         "file": "aryan-home.jpg",
-        "alt": "Aryan Jadhav smiling on a rooftop under a cloudy sky."
+        "alt": "Aryan Jadhav smiling at night, with city lights behind him."
       }
     },
     "interests": {
@@ -265,7 +265,7 @@
       "alt": "Aryan Jadhav smiling at night, with a city’s lights spread out below him."
     },
     "bio": [
-      "I'm Aryan. I study computer science at LNMIIT Jaipur and graduate in May 2027. My work is about how people make choices on screens, and when they trust AI.",
+      "I'm Aryan. I study computer science at LNMIIT Jaipur and graduate in May 2027. My work is about how people make choices on screens, in the apps they use every day.",
       "I like how much small things matter on a screen. Swap the order of two buttons and people choose differently. I want those small things to help people, not trick them."
     ],
     "leadershipHeading": "Outside class",
@@ -379,10 +379,10 @@
     "projectsHeading": "Other projects",
     "projects": [
       {
-        "title": "Fake News Detector",
-        "org": "Course project, team of 4",
-        "dates": "Jan – May 2025",
-        "text": "Built a full-stack web app combining OWL ontology reasoning with ML classification. Designed the ontology in Protégé using OWL and RDFS and contributed to data preprocessing, model training, backend and frontend."
+        "title": "Pandit, Not Bai: The Coloniality of Gender in Anvita Dutt’s Qala",
+        "org": "CGSN course paper, team of 2",
+        "text": "Co-wrote a 12-page analysis of the film Qala (2022), arguing that the lead’s breakdown reflects a colonial-modern reordering of who could inherit Hindustani music, rather than individual psychosis. Drew on María Lugones’s coloniality of gender, Aníbal Quijano, Nelson Maldonado-Torres and the history of the anti-nautch campaigns.",
+        "dates": "Nov 2026"
       },
       {
         "title": "Techno-Economic Analysis of India’s National Green Hydrogen Mission",
@@ -391,14 +391,16 @@
         "text": "Conducted a sensitivity analysis of the Mission’s $1/kg target, modeling the levelized cost of hydrogen (LCOH) across 32 parameter combinations using IEA/IRENA methodology."
       },
       {
-        "title": "Pandit, Not Bai: The Coloniality of Gender in Anvita Dutt’s Qala",
-        "org": "CGSN course paper, team of 2",
-        "text": "Co-wrote a 12-page analysis of the film Qala (2022), arguing that the lead’s breakdown reflects a colonial-modern reordering of who could inherit Hindustani music, rather than individual psychosis. Drew on María Lugones’s coloniality of gender, Aníbal Quijano, Nelson Maldonado-Torres and the history of the anti-nautch campaigns."
+        "title": "Fake News Detector",
+        "org": "Course project, team of 4",
+        "dates": "Jan – May 2025",
+        "text": "Built a full-stack web app combining OWL ontology reasoning with ML classification. Designed the ontology in Protégé using OWL and RDFS and contributed to data preprocessing, model training, backend and frontend."
       },
       {
         "title": "2D Tile-Based Adventure Game",
         "org": "Java, Swing, Graphics2D",
-        "text": "Built a Java game with a Swing GUI, pixel-perfect collision detection, 8-directional sprite animation, a 50×50 tile world with a scrolling camera and a 60 FPS game loop."
+        "text": "Built a Java game with a Swing GUI, pixel-perfect collision detection, 8-directional sprite animation, a 50×50 tile world with a scrolling camera and a 60 FPS game loop.",
+        "dates": "Jul 2025"
       }
     ]
   },
