@@ -1,0 +1,134 @@
+---
+/**
+ * A project card for the home collage and the work index.
+ * The whole card is clickable (stretched link on the title); hovering or focusing it
+ * plays the drawing's animation. If the project has a cover image, it replaces the drawing.
+ */
+import { Picture } from 'astro:assets';
+import Thumb from './Thumb.astro';
+import T from './T.astro';
+import { projectHref, projectMeta, getCover, type Project } from '../lib/content';
+
+interface Props {
+  project: Project;
+  size?: 'large' | 'medium' | 'wide';
+  headingLevel?: 'h2' | 'h3';
+}
+const { project, size = 'medium', headingLevel: H = 'h3' } = Astro.props;
+const d = project.data;
+const cover = getCover(d.cover);
+---
+
+<article class:list={['card', `card-${size}`, 'thumb-play']}>
+  <div class="media">
+    {
+      cover ? (
+        <Picture src={cover} formats={['avif', 'webp']} alt="" widths={[480, 800, 1200]} sizes="(min-width: 60rem) 60vw, 100vw" />
+      ) : (
+        <Thumb name={d.thumbnail} tone={d.tone} />
+      )
+    }
+  </div>
+  <div class="body">
+    <p class="meta-line">{projectMeta(project)}</p>
+    <H class="title">
+      <a href={projectHref(project)}>{d.title}</a>
+    </H>
+    <T as="p" class="summary" text={d.summary} />
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-2);
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform var(--dur-2) var(--ease-out),
+      box-shadow var(--dur-2) ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+  .card:focus-within {
+    outline: 3px solid var(--main);
+    outline-offset: 3px;
+  }
+  .card :focus-visible {
+    outline: none;
+  }
+  .media {
+    border-radius: var(--radius-inner);
+    overflow: hidden;
+    aspect-ratio: 8 / 5;
+  }
+  .media :global(.thumb),
+  .media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .media :global(.thumb svg) {
+    padding: 6% 8%;
+  }
+  .body {
+    padding: var(--space-4) var(--space-3) var(--space-3);
+  }
+  .title {
+    margin-top: var(--space-2);
+    font-size: var(--fs-h3);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .title a {
+    color: var(--dark);
+    text-decoration: none;
+  }
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+  .card:hover .title a {
+    color: var(--main);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  .summary {
+    margin-top: var(--space-2);
+    max-width: 60ch;
+  }
+
+  .card-large .title {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+    line-height: 1.12;
+  }
+  .card-large .media {
+    flex: 1;
+    min-height: 16rem;
+    aspect-ratio: auto;
+  }
+
+  @media (min-width: 48rem) {
+    .card-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-4);
+    }
+    .card-wide .body {
+      padding: var(--space-5);
+    }
+    .card-wide .title {
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+      line-height: 1.12;
+    }
+  }
+</style>

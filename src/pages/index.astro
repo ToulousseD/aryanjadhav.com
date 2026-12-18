@@ -1,7 +1,245 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../lib/content';
+import NudgeFigure from '../components/NudgeFigure.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import T from '../components/T.astro';
+import { site, getProjects } from '../lib/content';
+
+const h = site.home;
+const featured = await getProjects(h.selectedWork.items);
+const sizes = ['large', 'medium', 'medium', 'wide'] as const;
 ---
-<Base title={site.home.title} description={site.home.description} fullTitle>
-  <div class="wrap" style="padding-block:4rem"><h1>Shell check</h1><p>Body text sample for the layout shell.</p></div>
+
+<Base title={h.title} description={h.description} fullTitle>
+  <section class="hero band-main on-main" aria-labelledby="hero-name">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 id="hero-name" class="poster">
+          {h.hero.nameLines.map((line) => <span>{line}</span>)}
+        </h1>
+        <T as="p" class="lead" text={h.hero.lead} />
+        <p class="status">{h.hero.status}</p>
+        <T as="p" class="applying" text={h.hero.applying} />
+        <div class="actions">
+          <a class="btn btn-primary" href={h.hero.primaryButton.href}>
+            {h.hero.primaryButton.label}
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>
+          </a>
+          <a class="btn btn-secondary" href={h.hero.secondaryButton.href}>{h.hero.secondaryButton.label}</a>
+        </div>
+      </div>
+      <div class="hero-figure">
+        <NudgeFigure />
+      </div>
+    </div>
+  </section>
+
+  <section class="interests band-accent" aria-labelledby="interests-heading">
+    <div class="wrap">
+      <h2 id="interests-heading" class="interests-heading">{h.interests.heading}</h2>
+      <ul class="interest-list">
+        {h.interests.items.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="selected-work" class="selected wrap" aria-labelledby="selected-heading">
+    <div class="section-head">
+      <h2 id="selected-heading">{h.selectedWork.heading}</h2>
+      <T as="p" class="section-intro" text={h.selectedWork.intro} />
+    </div>
+    <div class="collage">
+      {featured.map((p, i) => <ProjectCard project={p} size={sizes[i] ?? 'medium'} />)}
+    </div>
+  </section>
+
+  <section class="more wrap" aria-labelledby="more-heading">
+    <h2 id="more-heading">{h.moreProjects.heading}</h2>
+    <ul class="more-list">
+      {
+        h.moreProjects.items.map((item) => (
+          <li>
+            <a href={item.href}>
+              <span class="more-title">{item.title}</span>
+              <span class="meta-line">{item.meta}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </Base>
+
+<style>
+  /* Hero */
+  .hero {
+    padding-block: var(--space-7) var(--space-8);
+  }
+  .hero-grid {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+  .poster {
+    font-size: var(--fs-poster);
+    line-height: 0.92;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .poster span {
+    display: block;
+  }
+  .lead {
+    margin-top: var(--space-5);
+    font-size: var(--fs-lead);
+    font-weight: 700;
+    max-width: 32ch;
+  }
+  .status {
+    margin-top: var(--space-4);
+    color: var(--on-main-2);
+    max-width: 44ch;
+  }
+  .applying {
+    margin-top: var(--space-2);
+    max-width: 44ch;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  @media (min-width: 64rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-6);
+    }
+    .hero {
+      padding-block: var(--space-8) var(--space-9);
+    }
+  }
+
+  /* Research interests band */
+  .interests {
+    padding-block: var(--space-6) var(--space-7);
+  }
+  .interests-heading {
+    font-size: 1.0625rem;
+    font-weight: 800;
+    color: var(--accent-ink);
+  }
+  .interest-list {
+    display: grid;
+    gap: var(--space-4) var(--space-6);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-4);
+  }
+  .interest-list li {
+    padding-top: var(--space-3);
+    border-top: 2px solid oklch(23.3% 0.051 255.5 / 0.22);
+    font-size: clamp(1.3rem, 1.05rem + 1vw, 1.75rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  @media (min-width: 40rem) {
+    .interest-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .interest-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* Selected work collage */
+  .selected {
+    padding-top: var(--space-9);
+    scroll-margin-top: var(--space-4);
+  }
+  .section-head {
+    display: grid;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+  .section-head h2 {
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.05;
+  }
+  .section-intro {
+    max-width: var(--measure);
+    font-size: var(--fs-lead);
+  }
+  .collage {
+    display: grid;
+    gap: var(--space-5);
+  }
+  @media (min-width: 40rem) {
+    .collage {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .collage > :global(.card-large),
+    .collage > :global(.card-wide) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 64rem) {
+    .collage {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .collage > :global(.card-large) {
+      grid-column: 1 / 8;
+      grid-row: 1 / 3;
+    }
+    .collage > :global(.card-medium) {
+      grid-column: 8 / 13;
+    }
+    .collage > :global(.card-wide) {
+      grid-column: 1 / 13;
+    }
+  }
+
+  /* More projects */
+  .more {
+    padding-top: var(--space-8);
+  }
+  .more h2 {
+    font-size: var(--fs-h2);
+    font-weight: 800;
+  }
+  .more-list {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-4);
+    border-top: 1px solid var(--border-strong);
+  }
+  .more-list li {
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .more-list a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-5);
+    padding-block: var(--space-4);
+    min-height: var(--target);
+    text-decoration: none;
+    color: var(--dark);
+  }
+  .more-title {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+  }
+  .more-list a:hover .more-title {
+    color: var(--main);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+</style>

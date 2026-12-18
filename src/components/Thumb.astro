@@ -1,0 +1,362 @@
+---
+/**
+ * Project line drawings. Decorative (aria-hidden): the card title carries the meaning.
+ * Each drawing animates its own idea once when its card is hovered or focused
+ * (the parent adds the .thumb-play state through :hover / :focus-within).
+ * Only transform and opacity animate. Colours come from the tone class on the wrapper.
+ */
+interface Props {
+  name: 'bim' | 'museum' | 'maintenance' | 'nudging' | 'trust';
+  tone?: 'main' | 'accent' | 'tint' | 'dark';
+  class?: string;
+}
+const { name, tone = 'tint', class: cls } = Astro.props;
+const likert = [3, 4, 2, 3];
+const cells = [0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => ({ r, c, on: r === c })));
+---
+
+<div class:list={['thumb', `tone-${tone}`, `thumb-${name}`, cls]} aria-hidden="true">
+  <svg viewBox="0 0 320 200" fill="none" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
+    {
+      name === 'bim' && (
+        <g>
+          {/* India clock, day */}
+          <circle cx="40" cy="34" r="9" class="ink" stroke-width="3" />
+          <path d="M40 16v-5M40 57v-5M22 34h-5M63 34h-5M27 21l-3-3M56 50l-3-3M27 47l-3 3M56 18l-3 3" class="ink" stroke-width="3" />
+          <circle cx="90" cy="112" r="50" class="ink fill" stroke-width="3.5" />
+          <path d="M90 66v8M90 150v8M44 112h8M128 112h8" class="ink" stroke-width="3.5" />
+          <g class="hands hands-a">
+            <path d="M90 112V82" class="ink" stroke-width="4" />
+            <path d="M90 112l20 12" class="ink" stroke-width="4" />
+          </g>
+          <circle cx="90" cy="112" r="4" class="solid" />
+          {/* Client clock, night */}
+          <path d="M291 22a14 14 0 1 0 9 24 16 16 0 0 1-9-24z" class="ink" stroke-width="3" />
+          <circle cx="230" cy="112" r="50" class="ink fill" stroke-width="3.5" />
+          <path d="M230 66v8M230 150v8M184 112h8M268 112h8" class="ink" stroke-width="3.5" />
+          <g class="hands hands-b">
+            <path d="M230 112V84" class="ink" stroke-width="4" />
+            <path d="M230 112l-22 -6" class="ink" stroke-width="4" />
+          </g>
+          <circle cx="230" cy="112" r="4" class="solid" />
+          {/* the wait between them */}
+          <path d="M140 92 Q160 70 180 92" class="ink dash" stroke-width="3" />
+          {/* question travels to the client, reply comes back */}
+          <g class="bubble-q">
+            <rect x="100" y="14" width="40" height="30" rx="10" class="hi-fill" />
+            <path d="M115 24a5 5 0 1 1 6 5v3M121 37v0.5" class="on-hi" stroke-width="3" />
+          </g>
+          <g class="bubble-r">
+            <rect x="180" y="14" width="40" height="30" rx="10" class="hi-fill" />
+            <path d="M191 29l6 6 12-12" class="on-hi" stroke-width="3.5" />
+          </g>
+        </g>
+      )
+    }
+    {
+      name === 'nudging' && (
+        <g>
+          {likert.map((pick, r) => (
+            <g>
+              <rect x="28" y={38 + r * 40} width="46" height="10" rx="5" class="solid-soft" />
+              {[0, 1, 2, 3, 4].map((c) => (
+                <circle cx={110 + c * 42} cy={43 + r * 40} r="12" class="ink" stroke-width="3" />
+              ))}
+              <circle cx={110 + pick * 42} cy={43 + r * 40} r="12" class="hi-fill dot" style={`--row:${r}`} />
+            </g>
+          ))}
+        </g>
+      )
+    }
+    {
+      name === 'trust' && (
+        <g>
+          {/* row glyphs: user-held, designer-fixed, system-moved */}
+          <circle cx="62" cy="46" r="8" class="ink" stroke-width="3" />
+          <path d="M48 68a14 12 0 0 1 28 0" class="ink" stroke-width="3" />
+          <path d="M50 102h24v24H50zM50 126l24-24" class="ink" stroke-width="3" />
+          <path d="M49 160a13 13 0 0 1 24-6M75 168a13 13 0 0 1-24 6" class="ink" stroke-width="3" />
+          <path d="M74 146v8h-8M50 182v-8h8" class="ink" stroke-width="3" />
+          {/* timing axis */}
+          <path d="M108 20h190" class="ink" stroke-width="3" />
+          <path d="M290 13l8 7-8 7" class="ink" stroke-width="3" />
+          {cells.map(({ r, c, on }) => (
+            <g>
+              <rect x={108 + c * 64} y={34 + r * 54} width="54" height="44" rx="9" class="ink fill" stroke-width="3" />
+              <rect
+                x={108 + c * 64}
+                y={34 + r * 54}
+                width="54"
+                height="44"
+                rx="9"
+                class:list={['hi-fill', 'cell', on && 'on']}
+                style={`--i:${r * 3 + c}`}
+              />
+            </g>
+          ))}
+        </g>
+      )
+    }
+    {
+      name === 'museum' && (
+        <g>
+          {/* arches of the building */}
+          <path d="M22 188V120a22 22 0 0 1 44 0v68M78 188v-68a22 22 0 0 1 44 0" class="ink" stroke-width="3" />
+          {/* phone */}
+          <rect x="118" y="10" width="112" height="182" rx="18" class="ink panel" stroke-width="3.5" />
+          <path d="M150 44l24-14 24 14zM156 48v14M168 48v14M180 48v14M192 48v14M150 64h48" class="ink" stroke-width="3" />
+          {[0, 1, 2, 3].map((row) =>
+            [0, 1, 2, 3, 4].map((col) => (
+              <rect x={136 + col * 17} y={80 + row * 18} width="11" height="11" rx="3" class="solid-soft" />
+            )),
+          )}
+          <circle cx="175.5" cy="103.5" r="11" class="hi-fill date" />
+          <rect x="138" y="160" width="72" height="18" rx="9" class="solid" />
+          {/* ticket */}
+          <g class="ticket">
+            <path d="M246 112h56v18a8 8 0 0 0 0 16v18h-56v-18a8 8 0 0 0 0-16z" class="ink fill" stroke-width="3" />
+            <path d="M262 128h24M262 146h16" class="ink" stroke-width="3" />
+          </g>
+        </g>
+      )
+    }
+    {
+      name === 'maintenance' && (
+        <g>
+          <path d="M30 24v148h262" class="ink" stroke-width="3" />
+          <path d="M30 74h262" class="ink dash" stroke-width="3" />
+          <path d="M38 150l34-14 30 8 30-22 30 6 28-26 30-10 26-36" class="ink" stroke-width="4" />
+          <rect x="216" y="28" width="76" height="144" rx="8" class="fill forecast" />
+          <g class="alert">
+            <circle cx="246" cy="74" r="14" class="hi-fill" />
+            <path d="M246 66v9M246 81v0.5" class="on-hi" stroke-width="3.5" />
+          </g>
+          <circle cx="72" cy="136" r="5" class="solid" />
+          <circle cx="132" cy="122" r="5" class="solid" />
+          <circle cx="190" cy="102" r="5" class="solid" />
+        </g>
+      )
+    }
+  </svg>
+</div>
+
+<style>
+  .thumb {
+    display: grid;
+    place-items: center;
+    background: var(--t-bg);
+    overflow: hidden;
+  }
+  .thumb svg {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+  }
+  .tone-main {
+    --t-bg: var(--main);
+    --t-ink: oklch(96% 0.02 256.6);
+    --t-fill: oklch(100% 0 0 / 0.1);
+    --t-hi: var(--accent-band-2);
+    --t-on-hi: var(--dark);
+  }
+  .tone-accent {
+    --t-bg: var(--accent-band);
+    --t-ink: var(--dark);
+    --t-fill: oklch(40% 0.1 124 / 0.12);
+    --t-hi: var(--main);
+    --t-on-hi: #fff;
+  }
+  .tone-tint {
+    --t-bg: var(--tint);
+    --t-ink: var(--main);
+    --t-fill: oklch(100% 0 0 / 0.55);
+    --t-hi: var(--accent);
+    --t-on-hi: #fff;
+  }
+  .tone-dark {
+    --t-bg: var(--dark);
+    --t-ink: oklch(92% 0.03 256.6);
+    --t-fill: oklch(100% 0 0 / 0.08);
+    --t-hi: var(--accent-band-2);
+    --t-on-hi: var(--dark);
+  }
+  .ink {
+    stroke: var(--t-ink);
+  }
+  .fill {
+    fill: var(--t-fill);
+  }
+  .panel {
+    fill: var(--t-bg);
+  }
+  .solid {
+    fill: var(--t-ink);
+  }
+  .solid-soft {
+    fill: var(--t-ink);
+    opacity: 0.35;
+  }
+  .hi-fill {
+    fill: var(--t-hi);
+  }
+  .on-hi {
+    stroke: var(--t-on-hi);
+  }
+  .dash {
+    stroke-dasharray: 2 9;
+  }
+
+  /* Transform origins in SVG user space */
+  .hands,
+  .dot,
+  .date,
+  .alert,
+  .cell {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .hands-a {
+    transform-box: view-box;
+    transform-origin: 90px 112px;
+  }
+  .hands-b {
+    transform-box: view-box;
+    transform-origin: 230px 112px;
+  }
+  .cell {
+    opacity: 0;
+  }
+  .cell.on {
+    opacity: 1;
+  }
+  .forecast {
+    opacity: 0.9;
+  }
+
+  /* Play once on hover or focus of the card (.thumb-play) or the thumb itself */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(:is(.thumb-play:hover, .thumb-play:focus-within)) .hands-a,
+    .thumb:hover .hands-a {
+      animation: spin 1.6s var(--ease-in-out) 1;
+    }
+    :global(:is(.thumb-play:hover, .thumb-play:focus-within)) .hands-b,
+    .thumb:hover .hands-b {
+      animation: spin 1.6s var(--ease-in-out) 0.1s 1;
+    }
+    :global(:is(.thumb-play:hover, .thumb-play:focus-within)) .bubble-q,
+    .thumb:hover .bubble-q {
+      animation: ask 2.4s var(--ease-in-out) 1;
+    }
+    :global(:is(.thumb-play:hover, .thumb-play:focus-within)) .bubble-r,
+    .thumb:hover .bubble-r {
+      animation: reply 2.4s var(--ease-in-out) 1;
+    }
+    :global(:is(.thumb-play:hover, .thumb-play:focus-within)) .dot,
+    .thumb:hover .dot {
+      animation: pop 0.45s var(--ease-out) calc(var(--row) * 0.18s) both;
+    }
+    :global(:is(.thumb-play:hover, .thumb-play:focus-within)) .cell,
+    .thumb:hover .cell {
+      animation: cell 0.35s var(--ease-out) calc(var(--i) * 0.08s) both;
+    }
+    :global(:is(.thumb-play:hover, .thumb-play:focus-within)) .date,
+    .thumb:hover .date {
+      animation: pop 0.5s var(--ease-out) 0.15s both;
+    }
+    :global(:is(.thumb-play:hover, .thumb-play:focus-within)) .ticket,
+    .thumb:hover .ticket {
+      animation: ticket 0.6s var(--ease-out) 0.45s both;
+    }
+    :global(:is(.thumb-play:hover, .thumb-play:focus-within)) .alert,
+    .thumb:hover .alert {
+      animation: pop 0.5s var(--ease-out) 0.1s both;
+    }
+    :global(:is(.thumb-play:hover, .thumb-play:focus-within)) .forecast,
+    .thumb:hover .forecast {
+      animation: fade 0.6s ease both;
+    }
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes ask {
+    0% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    40% {
+      transform: translateX(80px);
+      opacity: 1;
+    }
+    48% {
+      transform: translateX(80px);
+      opacity: 0;
+    }
+    52% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  @keyframes reply {
+    0%,
+    44% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    52% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    88% {
+      transform: translateX(-80px);
+      opacity: 1;
+    }
+    94% {
+      transform: translateX(-80px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.2);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes cell {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes ticket {
+    from {
+      transform: translateY(14px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
