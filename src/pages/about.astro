@@ -63,6 +63,58 @@ const a = site.about;
       </ul>
     </section>
 
+    <section class="lead-block" aria-labelledby="cert-h">
+      <h2 id="cert-h">{a.certificationsHeading}</h2>
+      <ul class="cert-list">
+        {a.certifications.map((c) => (
+          <li class="cert">
+            <h3>{c.title}</h3>
+            <p class="meta-line">
+              {c.org} · {c.dates}
+            </p>
+            {c.note && <p>{c.note}</p>}
+            {c.href && (
+              <a class="verify" href={c.href}>
+                {a.verifyLabel}
+                <span class="sr-only"> {c.title}</span>
+                <span aria-hidden="true"> ↗</span>
+              </a>
+            )}
+            {c.courses && (
+              <details class="courses">
+                <summary>{c.coursesLabel}</summary>
+                <ol>
+                  {c.courses.map((k) => (
+                    <li>
+                      <a href={k.href}>{k.title}</a>
+                      <span class="meta-line"> · {k.dates}</span>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="lead-block" aria-labelledby="proj-h">
+      <h2 id="proj-h">{a.projectsHeading}</h2>
+      <ul class="lead-list">
+        {a.projects.map((pr) => (
+          <li class="lead-item no-photos">
+            <div class="lead-text">
+              <h3>{pr.title}</h3>
+              <p class="meta-line">
+                {pr.org} · {pr.dates}
+              </p>
+              <p>{pr.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     <p class="to-cv">
       <Doodle name="books" class="cv-doodle" />
       <span>
@@ -155,5 +207,56 @@ const a = site.about;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
       gap: var(--space-7);
     }
+  }
+  .cert-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-5) var(--space-7);
+  }
+  @media (min-width: 48rem) {
+    .cert-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .cert {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    padding-top: var(--space-4);
+    border-top: 2px solid var(--main);
+  }
+  .cert h3 {
+    font-size: 1.125rem;
+    font-weight: 800;
+  }
+  .verify {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    font-weight: 700;
+  }
+  .courses summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    font-weight: 700;
+    color: var(--main);
+    cursor: pointer;
+  }
+  .courses summary::before {
+    content: '▸';
+    margin-right: 0.4em;
+    transition: rotate 0.15s ease;
+  }
+  .courses[open] summary::before {
+    rotate: 90deg;
+  }
+  .courses ol {
+    display: grid;
+    gap: var(--space-2);
+    padding-left: 1.4em;
+    margin-top: var(--space-1);
   }
 </style>

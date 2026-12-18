@@ -322,8 +322,118 @@
         "photos": []
       }
     ],
-    "cvLine": "School, certificates and skills are on my CV.",
-    "cvLinkLabel": "See CV"
+    "cvLine": "School and skills are on my CV.",
+    "cvLinkLabel": "See CV",
+    "certificationsHeading": "Certifications",
+    "certifications": [
+      {
+        "title": "Google UX Design Professional Certificate",
+        "org": "Google, Coursera",
+        "dates": "Sep 2026",
+        "note": "Eight courses: UX research, wireframing, low- and high-fidelity prototyping in Figma, usability testing, responsive web UI design",
+        "href": "https://coursera.org/verify/professional-cert/K2O5TZH79NKF",
+        "coursesLabel": "The eight courses",
+        "courses": [
+          {
+            "title": "Foundations of User Experience (UX) Design",
+            "dates": "Aug 2026",
+            "href": "https://coursera.org/verify/SZSVDQS2SIDJ"
+          },
+          {
+            "title": "Start the UX Design Process: Empathize, Define, and Ideate",
+            "dates": "Aug 2026",
+            "href": "https://coursera.org/verify/M0EQA8Y2KH18"
+          },
+          {
+            "title": "Build Wireframes and Low-Fidelity Prototypes",
+            "dates": "Aug 2026",
+            "href": "https://coursera.org/verify/WLFWYK95PXB2"
+          },
+          {
+            "title": "Conduct UX Research and Test Early Concepts",
+            "dates": "Aug 2026",
+            "href": "https://coursera.org/verify/ZNIRK2RKO6QN"
+          },
+          {
+            "title": "Create High-Fidelity Designs and Prototypes in Figma",
+            "dates": "Sep 2026",
+            "href": "https://coursera.org/verify/FCB8Q8GXJ2J6"
+          },
+          {
+            "title": "Build Dynamic User Interfaces (UI) for Websites",
+            "dates": "Sep 2026",
+            "href": "https://coursera.org/verify/OTZDOM1PWFQX"
+          },
+          {
+            "title": "Design a User Experience for Social Good & Prepare for Jobs",
+            "dates": "Sep 2026",
+            "href": "https://coursera.org/verify/9W9A92GB4VWI"
+          },
+          {
+            "title": "Accelerate Your Job Search with AI",
+            "dates": "Sep 2026",
+            "href": "https://coursera.org/verify/MN8E20LYFF8S"
+          }
+        ]
+      },
+      {
+        "title": "Design & Implementation of Human-Computer Interfaces",
+        "org": "IIT Guwahati, NPTEL",
+        "dates": "Jul – Oct 2026",
+        "note": "Elite + Silver, Top 5% nationally (80/100)"
+      },
+      {
+        "title": "Responsible and Safe AI Systems",
+        "org": "IIIT Hyderabad, NPTEL",
+        "dates": "Jul – Oct 2026",
+        "note": "Elite + Silver, Top 5% nationally (79/100)"
+      },
+      {
+        "title": "Human-Centered AI",
+        "org": "Google Cloud, Coursera",
+        "dates": "Nov 2026",
+        "href": "https://coursera.org/verify/SUBDFSZE6DXB"
+      },
+      {
+        "title": "Foundations and Theories of Human-Machine Communication",
+        "org": "Sage Publications, Coursera",
+        "dates": "Nov 2026",
+        "href": "https://coursera.org/verify/3ESDSD94D3LU"
+      },
+      {
+        "title": "Human-Machine Communication: Ethics and Society",
+        "org": "Sage Publications, Coursera",
+        "dates": "Dec 2026",
+        "href": "https://coursera.org/verify/E6T6RKWYHWP3"
+      },
+      {
+        "title": "IELTS Academic",
+        "org": "British Council, IDP and Cambridge English",
+        "dates": "Nov 2026",
+        "note": "Overall band 8.0 (Listening 9.0, Reading 8.0, Writing 7.5, Speaking 7.5)"
+      },
+      {
+        "title": "BlockBase 2025 (Web3 and DeFi workshop)",
+        "org": "Finance & Economics Club, IIT Guwahati",
+        "dates": "Apr 2025"
+      }
+    ],
+    "verifyLabel": "Verify",
+    "projectsHeading": "Other projects",
+    "projects": [
+      {
+        "title": "Fake News Detector",
+        "org": "Course project, team of 4",
+        "dates": "Jan – May 2025",
+        "text": "Built a full-stack web app combining OWL ontology reasoning with ML classification. Designed the ontology in Protégé using OWL and RDFS and contributed to data preprocessing, model training, backend and frontend."
+      },
+      {
+        "title": "Techno-Economic Analysis of India’s National Green Hydrogen Mission",
+        "org": "Under Dr. Somnath Biswas, LNMIIT",
+        "dates": "Jan – May 2026",
+        "text": "Conducted a sensitivity analysis of the Mission’s $1/kg target, modeling the levelized cost of hydrogen (LCOH) across 32 parameter combinations using IEA/IRENA methodology."
+      }
+    ]
   },
   "cv": {
     "title": "CV",
