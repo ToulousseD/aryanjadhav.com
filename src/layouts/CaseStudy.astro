@@ -11,6 +11,7 @@ import Doodle from '../components/Doodle.astro';
 import { render, getEntry } from 'astro:content';
 import { site, stripPH, isPlaceholder, projectHref, type Page } from '../lib/content';
 import { mdxComponents } from '../components/blocks';
+import { toyNames } from '../scripts/toys';
 
 interface Props {
   entry: Page;
@@ -20,6 +21,8 @@ const d = entry.data;
 const { Content, headings } = await render(entry);
 const next = (await getEntry(d.next as any)) as Page;
 const cs = site.caseStudy;
+// Each case study gets one of the header toys, picked from its name so it stays the same on every visit.
+const toy = toyNames[[...entry.id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % toyNames.length];
 const back =
   entry.collection === 'research'
     ? { label: cs.backLabelResearch, href: '/research/' }
@@ -41,6 +44,7 @@ const description = isPlaceholder(d.summary) ? `${d.title}. ${d.kind}, ${d.dates
     disclosure={d.disclosure}
     doodle={d.doodle}
     tone={d.tone}
+    toy={toy}
   />
 
   {'citation' in d && d.citation && (

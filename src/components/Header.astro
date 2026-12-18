@@ -32,37 +32,62 @@ const { nav } = site;
 
     <div class="tools">
       <button
-        class="theme-btn"
+        class="theme-toggle"
         type="button"
+        role="switch"
         aria-label={nav.themeLabel}
         title={nav.themeLabel}
-        aria-pressed="false"
+        aria-checked="false"
         data-theme-toggle
       >
-        <svg
-          class="moon"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"></path>
-        </svg>
-        <svg
-          class="sun"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-        >
-          <circle cx="12" cy="12" r="4.2"></circle>
-          <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path>
-        </svg>
+        <span class="tt-track" aria-hidden="true">
+          <svg
+            class="tt-icon tt-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          >
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path>
+          </svg>
+          <svg
+            class="tt-icon tt-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"></path>
+          </svg>
+          <span class="tt-knob" data-theme-knob>
+            <svg
+              class="k-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="12" r="4.2"></circle>
+              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path>
+            </svg>
+            <svg
+              class="k-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"></path>
+            </svg>
+          </span>
+        </span>
       </button>
       <button class="menu-btn" type="button" popovertarget="site-menu" aria-label={nav.menuOpen}>
         <svg
@@ -156,14 +181,66 @@ const { nav } = site;
   initPill();
 
   // Dark mode. The choice is saved; Base.astro applies it before first paint.
-  // Where the browser supports view transitions, the new theme spreads out of the
-  // button as a growing circle. Reduced motion, or no support: it switches at once.
+  // Where the browser supports view transitions, the new theme spreads out of the switch
+  // like spilled paint: an uneven blob that grows from the knob, with drips running down
+  // ahead of it, until it covers the page. Reduced motion, or no support: it switches at once.
+  function paintFrames(ox: number, oy: number) {
+    const N = 260;
+    const far = Math.hypot(Math.max(ox, innerWidth - ox), Math.max(oy, innerHeight - oy)) + 60;
+    const r = Math.random;
+    const p1 = r() * 6.3;
+    const p2 = r() * 6.3;
+    const p3 = r() * 6.3;
+    // Drips sit on the lower half of the blob and run straight down the screen.
+    const drips = Array.from({ length: 9 }, () => ({
+      at: 0.12 * Math.PI + r() * 0.76 * Math.PI,
+      w: 14 + r() * 34,
+      len: (0.25 + r() * 0.75) * innerHeight,
+      start: r() * 0.25,
+    }));
+    const frames: string[] = [];
+    const steps = 44;
+    for (let f = 0; f <= steps; f++) {
+      const t = f / steps;
+      const R = far * Math.pow(t, 1.7) + 4;
+      const wobble = 0.24 * (1 - t);
+      const pts: string[] = [];
+      for (let i = 0; i < N; i++) {
+        const th = (i / N) * Math.PI * 2;
+        const n =
+          0.5 * Math.sin(3 * th + p1 + 5 * t) +
+          0.3 * Math.sin(5 * th + p2 - 3 * t) +
+          0.2 * Math.sin(11 * th + p3 + 9 * t);
+        const rr = R * (1 + wobble * n);
+        let x = ox + Math.cos(th) * rr;
+        let y = oy + Math.sin(th) * rr;
+        const down = Math.sin(th);
+        if (down > 0 && t < 1) {
+          let dy = 0;
+          for (const d of drips) {
+            const g = (t - d.start) / (1 - d.start);
+            if (g <= 0) continue;
+            const grow = 1 - Math.pow(1 - Math.min(1, g * 1.6), 3);
+            const sigma = Math.min(0.5, d.w / Math.max(R, 30));
+            const dth = Math.atan2(Math.sin(th - d.at), Math.cos(th - d.at));
+            dy = Math.max(dy, d.len * grow * Math.exp(-Math.pow(dth / sigma, 4)) * (1 - t * 0.6));
+          }
+          y += dy * down;
+        }
+        pts.push(`${x.toFixed(1)}px ${y.toFixed(1)}px`);
+      }
+      frames.push(`polygon(${pts.join(',')})`);
+    }
+    return frames;
+  }
+
   function initTheme() {
     const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
     if (!btn) return;
+    const knob = btn.querySelector<HTMLElement>('[data-theme-knob]');
     const root = document.documentElement;
     const isDark = () => root.dataset.theme === 'dark';
-    const sync = () => btn.setAttribute('aria-pressed', String(isDark()));
+    const sync = () => btn.setAttribute('aria-checked', String(isDark()));
     sync();
 
     btn.addEventListener('click', () => {
@@ -181,21 +258,19 @@ const { nav } = site;
         apply();
         return;
       }
-      const r = btn.getBoundingClientRect();
-      const x = r.left + r.width / 2;
+      // Start from where the knob will land, so the paint pours out of it.
+      const r = (knob ?? btn).getBoundingClientRect();
+      const shift = next === 'dark' ? r.width * 0.9 : -r.width * 0.9;
+      const x = r.left + r.width / 2 + (knob ? shift : 0);
       const y = r.top + r.height / 2;
-      const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const frames = paintFrames(x, y);
       root.classList.add('theme-spreading');
       const vt = document.startViewTransition(apply);
       vt.ready
         .then(() => {
           root.animate(
-            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
-            {
-              duration: 700,
-              easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
-              pseudoElement: '::view-transition-new(root)',
-            },
+            { clipPath: frames },
+            { duration: 1300, easing: 'linear', pseudoElement: '::view-transition-new(root)' },
           );
         })
         .catch(() => {});
@@ -305,39 +380,87 @@ const { nav } = site;
     align-items: center;
     gap: var(--space-2);
   }
-  .theme-btn {
+  .theme-toggle {
     display: inline-grid;
     place-items: center;
-    width: var(--target);
-    height: var(--target);
+    min-height: var(--target);
     padding: 0;
-    border-radius: 50%;
-    background: var(--surface);
+    background: none;
+    border: 0;
     color: var(--dark);
-    border: 1.5px solid var(--border-strong);
     cursor: pointer;
-    transition:
-      background-color var(--dur-1) ease,
-      transform var(--dur-2) var(--ease-out);
   }
-  .theme-btn:hover {
+  .tt-track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 4.1rem;
+    height: 2.2rem;
+    padding: 0 0.5rem;
+    border-radius: var(--radius-pill);
     background: var(--tint);
+    border: 1.5px solid var(--border-strong);
+    transition: background-color var(--dur-2) ease;
   }
-  .theme-btn:hover svg {
+  .theme-toggle:hover .tt-track {
+    background: var(--tint-2);
+  }
+  .tt-icon {
+    width: 1rem;
+    height: 1rem;
+    opacity: 0.55;
+  }
+  .tt-knob {
+    position: absolute;
+    top: 50%;
+    left: 0.15rem;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--pop);
+    color: var(--on-pop);
+    border: 1.5px solid var(--dark);
+    transform: translate(0, -50%);
+    transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  .tt-knob svg {
+    grid-area: 1 / 1;
+    width: 1.05rem;
+    height: 1.05rem;
+    transition:
+      opacity var(--dur-2) ease,
+      transform 0.45s var(--ease-out);
+  }
+  .k-moon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+  .theme-toggle[aria-checked='true'] .tt-knob {
+    transform: translate(1.86rem, -50%);
+  }
+  .theme-toggle[aria-checked='true'] .k-sun {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+  }
+  .theme-toggle[aria-checked='true'] .k-moon {
+    opacity: 1;
+    transform: none;
+  }
+  .theme-toggle:hover .tt-knob svg {
     transform: rotate(-14deg);
   }
-  .theme-btn svg {
-    grid-area: 1 / 1;
-    width: 1.3rem;
-    height: 1.3rem;
-    transition: transform var(--dur-2) var(--ease-out);
+  .theme-toggle[aria-checked='true']:hover .k-sun {
+    transform: rotate(90deg) scale(0.5);
   }
-  .theme-btn .sun,
-  :global([data-theme='dark']) .theme-btn .moon {
-    display: none;
+  .theme-toggle:focus-visible {
+    outline: none;
   }
-  :global([data-theme='dark']) .theme-btn .sun {
-    display: block;
+  .theme-toggle:focus-visible .tt-track {
+    outline: 3px solid var(--main);
+    outline-offset: 2px;
   }
 
   .menu-btn {
