@@ -14,6 +14,11 @@
   --dark: #0c1e35; /* body text, 14.3:1 on --light */
   --pop: #ff4f2b; /* the one loud colour. Navy text on it 5.3:1; as large text on white 3.2:1 */
   --pop-deep: #c93412; /* hover, and pop-coloured text at normal sizes on white (4.6:1) */
+  /* Charts: checked for colour-blind separation and 3:1 contrast on white */
+  --chart-1: #2f64b0;
+  --chart-hi: var(--pop);
+  --chart-mute: oklch(80% 0.03 256);
+  --chart-grid: oklch(90% 0.01 256);
   --accent: var(--pop); /* rings, dots and the primary button */
   --olive: #647f1c; /* kept from the brief for small touches */
   --ink2: #425979; /* secondary text and placeholders, 6.1:1 on --light */

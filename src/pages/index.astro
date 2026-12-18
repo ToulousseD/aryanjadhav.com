@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import NudgeFigure from '../components/NudgeFigure.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Doodle from '../components/Doodle.astro';
 import Photo from '../components/Photo.astro';
@@ -102,19 +101,6 @@ const fullSentence = `${hero.headlineStart} ${words.slice(0, -1).join(', ')} and
       {featured.map((p) => (
         <ProjectCard project={p} />
       ))}
-    </div>
-  </section>
-
-  <section class="demo wrap" aria-labelledby="demo-heading">
-    <div class="demo-panel">
-      <div class="section-head demo-head">
-        <Doodle name="cursor" class="h-doodle" />
-        <h2 id="demo-heading">{h.figure.heading}</h2>
-        <p class="section-intro">{h.figure.intro}</p>
-      </div>
-      <div class="demo-figure">
-        <NudgeFigure />
-      </div>
     </div>
   </section>
 
@@ -466,33 +452,6 @@ const fullSentence = `${hero.headlineStart} ${words.slice(0, -1).join(', ')} and
     .cards {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-6) var(--space-5);
-    }
-  }
-
-  /* The nudge demo, lower on the page */
-  .demo {
-    padding-top: var(--space-9);
-  }
-  .demo-panel {
-    display: grid;
-    gap: var(--space-5);
-    padding: clamp(var(--space-4), 4vw, var(--space-7));
-    border-radius: 2rem;
-    background: var(--sky);
-  }
-  .demo-head {
-    grid-template-columns: minmax(0, 1fr);
-    margin-bottom: 0;
-  }
-  .demo-head h2 {
-    font-size: clamp(1.9rem, 1.4rem + 2vw, 2.75rem);
-    max-width: 14ch;
-  }
-  @media (min-width: 64rem) {
-    .demo-panel {
-      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
-      align-items: center;
-      gap: var(--space-7);
     }
   }
 

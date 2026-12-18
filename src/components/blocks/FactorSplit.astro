@@ -1,0 +1,127 @@
+---
+/**
+ * What I planned against what the data showed: each planned part on the left,
+ * the part(s) it became on the right, with a short note on what changed.
+ */
+interface Props {
+  plannedLabel: string;
+  foundLabel: string;
+  rows: { planned: string; found: { name: string; items: string; hi?: boolean }[]; note: string }[];
+}
+const { plannedLabel, foundLabel, rows } = Astro.props;
+---
+
+<div class="split">
+  <p class="col-head" aria-hidden="true">
+    {plannedLabel}
+  </p>
+  <p class="col-head" aria-hidden="true">
+    {foundLabel}
+  </p>
+  {rows.map((r) => (
+    <div class="row">
+      <div class="planned">
+        <span class="sr-only">{plannedLabel}: </span>
+        {r.planned}
+      </div>
+      <svg class="arrow" viewBox="0 0 40 20" aria-hidden="true" focusable="false">
+        <path d="M2 11c10-5 20 3 34-1" />
+        <path d="M29 4l7 6-8 5" />
+      </svg>
+      <div class="found">
+        <span class="sr-only">{foundLabel}: </span>
+        {r.found.map((f) => (
+          <div class:list={['part', { hi: f.hi }]}>
+            <strong>{f.name}</strong>
+            <span>{f.items}</span>
+          </div>
+        ))}
+        <p class="note">{r.note}</p>
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: var(--space-3) var(--space-5);
+  }
+  .col-head {
+    font-size: var(--fs-small);
+    font-weight: 800;
+    color: var(--ink2);
+  }
+  .row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: center;
+    position: relative;
+    padding-top: var(--space-3);
+    border-top: 1.5px solid var(--border-strong);
+  }
+  .planned {
+    font-weight: 800;
+    font-size: 1.0625rem;
+  }
+  .arrow {
+    position: absolute;
+    left: calc((100% - var(--space-5)) / 2.6 - 0.6rem);
+    top: 50%;
+    width: 1.8rem;
+    translate: -50% -20%;
+    fill: none;
+    stroke: var(--pop);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: url(#doodle-rough);
+  }
+  .found {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+  }
+  .part {
+    display: grid;
+    padding: 0.45rem 0.8rem;
+    border-radius: 12px;
+    background: #fff;
+    border: 2px solid var(--dark);
+    line-height: 1.3;
+  }
+  .part.hi {
+    background: var(--lime);
+  }
+  .part span {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ink2);
+  }
+  .note {
+    flex-basis: 100%;
+    font-size: var(--fs-small);
+    font-weight: 700;
+    color: var(--pop-deep);
+  }
+  @media (max-width: 40rem) {
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .col-head {
+      display: none;
+    }
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2);
+    }
+    .arrow {
+      position: static;
+      translate: 0 0;
+      rotate: 90deg;
+    }
+  }
+</style>

@@ -8,6 +8,11 @@ import H2 from './H2.astro';
 import Findings from './Findings.astro';
 import MediationDiagram from './MediationDiagram.astro';
 import FrameworkGrid from './FrameworkGrid.astro';
+import BarChart from './BarChart.astro';
+import ScreePlot from './ScreePlot.astro';
+import Steps from './Steps.astro';
+import FactorSplit from './FactorSplit.astro';
+import SurveyCard from './SurveyCard.astro';
 
 export const mdxComponents = {
   PH,
@@ -17,6 +22,11 @@ export const mdxComponents = {
   Findings,
   MediationDiagram,
   FrameworkGrid,
+  BarChart,
+  ScreePlot,
+  Steps,
+  FactorSplit,
+  SurveyCard,
   table: Table,
   h2: H2,
 };

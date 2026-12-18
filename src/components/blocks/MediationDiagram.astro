@@ -14,6 +14,8 @@ interface Props {
   pathA?: string;
   pathB?: string;
   moderates?: string;
+  /** Draw path b dashed (it did not hold up) */
+  bDashed?: boolean;
   description?: string[];
 }
 const {
@@ -25,6 +27,7 @@ const {
   pathA = 'a',
   pathB = 'b',
   moderates = 'Moderates path a',
+  bDashed = false,
   description = [
     'Predictor: perceived need support.',
     'Mediator: cognitive effort.',
@@ -33,6 +36,7 @@ const {
     'Perceived need support predicted decision confidence directly (β = .30, p < .001).',
   ],
 } = Astro.props;
+const uid = `med-arrow-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 <div class="med">
@@ -40,7 +44,7 @@ const {
     <svg viewBox="0 0 100 50" preserveAspectRatio="xMidYMid meet">
       <defs>
         <marker
-          id="med-arrow"
+          id={uid}
           viewBox="0 0 10 10"
           refX="9"
           refY="5"
@@ -51,9 +55,9 @@ const {
           <path d="M0 0L10 5L0 10z" fill="currentColor"></path>
         </marker>
       </defs>
-      <g stroke="currentColor" stroke-width="0.6" fill="none" marker-end="url(#med-arrow)">
+      <g stroke="currentColor" stroke-width="0.6" fill="none" marker-end={`url(#${uid})`}>
         <path d="M22 35L41 15"></path>
-        <path d="M59 15L78 35"></path>
+        <path d="M59 15L78 35" class:list={[{ dashed: bDashed }]}></path>
         <path d="M30 41.5H70" class="direct"></path>
         <path d="M23 13L30.5 24" class="mod"></path>
       </g>
@@ -153,12 +157,12 @@ const {
     white-space: nowrap;
   }
   .la {
-    left: 27%;
-    top: 48%;
+    left: 39%;
+    top: 60%;
   }
   .lb {
-    left: 73%;
-    top: 48%;
+    left: 80%;
+    top: 40%;
   }
   .lmod {
     left: 14%;
@@ -169,6 +173,9 @@ const {
   .ldir {
     left: 50%;
     top: 92%;
+  }
+  .dashed {
+    stroke-dasharray: 2 1.5;
   }
   .mod {
     stroke-dasharray: 1.4 1.2;

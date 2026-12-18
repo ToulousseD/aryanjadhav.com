@@ -16,12 +16,12 @@
     "menuClose": "Close menu",
     "items": [
       {
-        "label": "Work",
-        "href": "/work/"
-      },
-      {
         "label": "Research",
         "href": "/research/"
+      },
+      {
+        "label": "Work",
+        "href": "/work/"
       },
       {
         "label": "About",
@@ -107,49 +107,6 @@
           "tone": "lilac"
         }
       ]
-    },
-    "figure": {
-      "heading": "How a nudge works",
-      "intro": "Point at a note to see its part.",
-      "label": "Annotated example of a nudged checkout screen",
-      "caption": "A pretend checkout screen.",
-      "screenTitle": "Choose delivery",
-      "standard": {
-        "name": "Standard",
-        "detail": "Free, arrives in 3 to 5 days"
-      },
-      "socialNorm": "Most people choose Standard",
-      "express": {
-        "name": "Express",
-        "detail": "₹99, arrives tomorrow"
-      },
-      "suggestion": {
-        "text": "Suggested for you: Standard",
-        "why": "Why this?"
-      },
-      "confidence": {
-        "label": "How sure are you?",
-        "value": 72
-      },
-      "continue": "Continue",
-      "annotations": {
-        "default": {
-          "title": "Picked for you",
-          "text": "Doing nothing is still a choice."
-        },
-        "norm": {
-          "title": "What others did",
-          "text": "We copy the crowd."
-        },
-        "ai": {
-          "title": "AI advice with a reason",
-          "text": "A reason makes us trust it, right or wrong."
-        },
-        "confidence": {
-          "title": "How sure you feel",
-          "text": "What my study measures."
-        }
-      }
     },
     "selectedWork": {
       "heading": "My work",

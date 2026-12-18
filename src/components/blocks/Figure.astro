@@ -33,10 +33,7 @@ const arrow = 'M50 14C40 4 26 24 7 14';
 const head = 'M14 8 6 14l8 5';
 ---
 
-<figure
-  class:list={['fig', { wide, phone, diagram: !img, annotated: notes.length > 0 }]}
-  data-reveal={notes.length > 0 ? '' : undefined}
->
+<figure class:list={['fig', { wide, phone, diagram: !img, annotated: notes.length > 0 }]} data-reveal>
   {img ? (
     notes.length > 0 ? (
       <div class="anno">

@@ -13,7 +13,8 @@ meta:
       label: Methods,
       value: 'Building a survey scale, factor analysis (EFA and CFA), mediation and moderated mediation (PROCESS Models 4 and 7)',
     }
-  - { label: Tools, value: 'R (psych, lavaan)' }
+  - { label: Tools, value: 'R (psych, lavaan), Google Forms' }
+  - { label: People, value: '318 answered, 286 kept, mostly aged 18 to 25' }
 # TODO: confirm permission to publish these results before going live.
 figures:
   - { value: '286', label: Responses after attention checks (318 collected) }
@@ -32,27 +33,283 @@ next: trust-calibration
 
 ## Summary
 
-Apps nudge us all the time. YouTube plays the next video after a countdown. A shop marks a product "Best Seller". I wanted to know how people feel about these nudges, and whether that changes how hard they think and how sure they feel about a choice.
+Apps nudge us all the time. YouTube plays the next video after a countdown. A shop marks a product "Best Seller". A streaming app picks the yearly plan for you.
 
-I built a survey to measure this, the Perceived Digital Nudging Scale. 318 people aged 18 to 25 answered. People who felt nudges supported their needs felt surer of their choices. Feeling able to choose well mattered most.
+Over a year and a half, I built a survey that measures how people **feel** about these nudges: the Perceived Digital Nudging Scale (PDNS). 318 young people answered it. I then tested whether feeling supported by nudges changes how hard people think and how sure they feel about their choices.
+
+- **The survey works.** It has 18 questions in 4 parts, and it fits the data well.
+- **People who felt supported by nudges felt surer of their choices.** Feeling able to choose well mattered most.
+- **Many people felt pushed** by autoplay countdowns, pre-selected plans and highlighted buttons.
+
+## Why it matters
+
+Nudges are now a legal and money question, not just a design one. In 2023, India banned tricks like fake urgency and subscription traps. In 2025, Amazon agreed to pay $2.5 billion to settle US claims that it tricked people into joining Prime.
+
+But most research sorts nudges from the designer's side. No tested tool measured how **users** feel about a nudge: in control and capable, or pushed and rushed. That gap matters most for 18 to 25 year olds, who are among the heaviest users of these apps.
 
 ## The question
 
-Do nudges that support people's needs change how hard they think, and how sure they feel about a choice? Does being impulsive change that?
+Self-Determination Theory says people do best when three needs are met: **feeling free to choose, feeling able, and feeling connected** to others. I asked:
 
-## How I did it
-
-1. **I found the apps young people use most.** I looked at about 80 screen-time screenshots and talked to 15 people. The answer: social media, shopping and streaming apps.
-2. **I turned common nudges into 9 short scenes**, like autoplay, a pre-selected plan or a cookie banner. Each scene had questions about three needs from Self-Determination Theory: feeling free to choose, feeling able, and feeling connected.
-3. **318 people answered.** 286 passed the attention checks.
-4. **I checked the survey's shape** with factor analysis, then tested how the parts connect (PROCESS Models 4 and 7, 5,000 bootstraps), all in R.
+1. Can I measure how much people feel nudges support these needs?
+2. Does feeling supported change how hard people think, and how sure they feel about a choice?
+3. Does being impulsive change that?
 
 {/* TODO: confirm permission to publish these results before going live. */}
 
+<Figure caption="The model I tested. Being impulsive might change the first link." wide>
+  <MediationDiagram
+    x="Feeling supported by nudges"
+    m="How hard you think"
+    y="How sure you feel"
+    w="How impulsive you are"
+    pathA="?"
+    pathB="?"
+    moderates="Changes this link?"
+    direct="Direct link?"
+    description={[
+      'Start: feeling supported by nudges.',
+      'In between: how hard you think.',
+      'Being impulsive might change the link from feeling supported to how hard you think.',
+      'End: how sure you feel about your choice.',
+      'Feeling supported might also link to feeling sure directly.',
+    ]}
+  />
+</Figure>
+
+## How it grew
+
+The study changed a lot between the first idea and the final survey.
+
+<Figure caption="Three versions over a year and a half, from August 2025 to November 2026." wide>
+  <Steps
+    variant="phases"
+    label="How the study grew"
+    items={[
+      {
+        title: 'First try',
+        text: 'A class mini project with a classmate',
+        points: ['7 app scenes and 20 questions', 'Planned to measure trust in the app too'],
+      },
+      {
+        title: 'Bigger plan',
+        text: 'Final-year project, part 1',
+        points: ['Added pushy nudges too, like "Only 1 left"', 'About 45 questions across 14 scenes'],
+      },
+      {
+        title: 'Final study',
+        text: 'Final-year project, part 2',
+        points: [
+          'Dropped the pushy nudges to focus on the three needs',
+          '9 scenes and 20 questions',
+          '318 people answered',
+        ],
+      },
+    ]}
+  />
+</Figure>
+
+Why drop the pushy nudges? Tricks like "Only 1 left" or "others bought this" work by pressure, not by meeting a need. Keeping them would have mixed two different things in one survey.
+
+## How I built the survey
+
+No survey like this existed, so I built it in steps.
+
+<Figure caption="From people's phones to survey questions." wide>
+  <Steps
+    label="How the survey was built"
+    items={[
+      { big: '80', title: 'screen-time screenshots', text: 'to find the apps young people use most' },
+      { big: '15', title: 'short interviews', text: 'which showed shopping and streaming matter too' },
+      { big: '3', title: 'kinds of app', text: 'social media, shopping and streaming' },
+      { big: '9', title: 'everyday scenes', text: 'common nudges, written as short text' },
+      { big: '20', title: 'questions', text: 'each about one of the three needs' },
+    ]}
+  />
+</Figure>
+
+I wrote each nudge as text, so everyone saw the same thing whatever phone or app they used. The 9 scenes: a festival delivery message, subscribing to a creator, a break reminder, choosing who sees your posts, autoplay, a pre-selected plan, "Best Seller" labels, a cookie banner and product ratings.
+
+<Figure caption="One scene from the survey. Two questions are flipped: a high answer means feeling less in control, so I reversed them when scoring.">
+  <SurveyCard
+    label="Scene 5"
+    scene="Autoplay"
+    low="Very unlikely"
+    high="Very likely"
+    flippedLabel="Flipped"
+    questions={[
+      {
+        text: 'How likely are you to feel you can control whether the next video plays?',
+        need: 'Free to choose',
+      },
+      {
+        text: 'How likely are you to feel that the autoplay setting supports your viewing choices?',
+        need: 'Free to choose',
+      },
+      {
+        text: 'How likely is autoplay to make you feel the platform decides what you watch next?',
+        need: 'Free to choose',
+        flipped: true,
+      },
+      {
+        text: 'How likely is the countdown timer to make you feel rushed into continuing?',
+        need: 'Free to choose',
+        flipped: true,
+      },
+    ]}
+  />
+</Figure>
+
+The survey also asked three more things, using tested question sets:
+
+- **How hard you think** in situations like these (5 questions)
+- **How sure you feel** about your choices (4 questions)
+- **How impulsive you are** (the 15-question BIS-15)
+
+## Who answered
+
+I shared the survey online, and people passed it on to friends. 318 people answered. I removed 32: 2 didn't agree to take part, 26 missed a question that told them exactly what to pick, 2 failed a screen check and 2 gave the same answer to everything. **That left 286.**
+
+<Figure caption="Who the 286 people were." wide>
+  <Steps
+    label="Who answered"
+    items={[
+      { big: '98.6%', title: 'aged 18 to 25' },
+      { big: '87.8%', title: 'studying for a first degree' },
+      { big: '56%', title: 'men', text: '42% women, 2% chose not to say' },
+      { big: '63%', title: 'on screens 4+ hours a day' },
+    ]}
+  />
+</Figure>
+
+I ran everything in R: reliability checks, factor analysis, regression, and mediation tests (PROCESS Models 4 and 7, with 5,000 bootstraps).
+
+## What I found
+
+### 1. The survey has 4 parts, not 3
+
+I planned 3 parts, one for each need. The data found 4. "Feeling free to choose" split in two: feeling in control when **I** choose, and not feeling pushed when **the app** acts first. Two questions about connections people pick themselves didn't fit, so I dropped them.
+
+<Figure caption="What I planned, and what the answers showed." wide>
+  <FactorSplit
+    plannedLabel="What I planned"
+    foundLabel="What the data showed"
+    rows={[
+      {
+        planned: 'Feeling free to choose (9 questions)',
+        found: [
+          { name: 'In control when I choose', items: '5 questions', hi: true },
+          { name: 'Not pushed by the app', items: '4 flipped questions', hi: true },
+        ],
+        note: 'Split in two',
+      },
+      {
+        planned: 'Feeling able (5 questions)',
+        found: [{ name: 'Feeling able', items: '5 questions' }],
+        note: 'Exactly as planned',
+      },
+      {
+        planned: 'Feeling connected (6 questions)',
+        found: [{ name: 'Feeling connected', items: '4 questions' }],
+        note: '2 questions dropped',
+      },
+    ]}
+  />
+</Figure>
+
+How did I know it was 4? A test called parallel analysis compares each possible part with what random answers would give. Only 4 parts were stronger than chance (the data was well suited to this test: KMO = .78).
+
 <Figure
-  caption="What I tested, with the results. Solid lines held up. Thinking harder did not explain the link, and being impulsive did not change it."
+  caption="Each dot is one possible part. Parts above the random line are real. The old rule of thumb (above 1) would have wrongly kept 5."
   wide
 >
+  <ScreePlot
+    observed={[3.53, 2.51, 1.58, 1.45, 1.11]}
+    chance={[1.59, 1.47, 1.39, 1.33, 1.27]}
+    keep={4}
+    keepLabel="4 parts beat chance"
+    observedLabel="Real answers"
+    chanceLabel="Random answers"
+    kaiserLabel="Old rule (1)"
+    xLabel="Possible part"
+    yLabel="Strength"
+    tableCaption="Strength of each possible part in the real answers and in random answers"
+  />
+</Figure>
+
+Then I checked how well each version fits the answers. The 18-question, 4-part version fit best (CFI = .98, RMSEA = .019). To make sure that wasn't luck, I re-checked it on 100 random halves of the data: it still fit (middle CFI = .955).
+
+<Figure caption="How well each version fits. Closer to 1 is better." wide>
+  <BarChart
+    max={1}
+    refs={[
+      { value: 0.9, label: 'OK' },
+      { value: 0.95, label: 'Good' },
+    ]}
+    tableCaption="Model fit (CFI) for each version of the survey"
+    labelHeader="Version"
+    valueHeader="Fit (CFI)"
+    scale="Fit (CFI), from 0 to 1"
+    rows={[
+      { label: 'One part, all 20 questions', value: 0.53, display: '.53', note: 'Poor. RMSEA = .090' },
+      { label: '3 parts, as planned', value: 0.82, display: '.82', note: 'Poor. RMSEA = .056' },
+      { label: '4 parts', value: 0.93, display: '.93', note: 'OK. RMSEA = .036' },
+      {
+        label: '4 parts, 2 questions dropped (PDNS-18)',
+        value: 0.98,
+        display: '.98',
+        note: 'Good. RMSEA = .019',
+        hi: true,
+      },
+    ]}
+  />
+</Figure>
+
+### 2. Many people felt pushed by apps
+
+On average, people felt in control when they chose a setting themselves. But "not feeling pushed by the app" scored lowest. Many felt pushed by autoplay countdowns, pre-selected plans and highlighted buttons.
+
+<Figure
+  caption="Average answer for each part, from 1 to 5. Higher means the nudge felt more supportive."
+  wide
+>
+  <BarChart
+    min={1}
+    max={5}
+    tableCaption="Average score for each part of the survey, from 1 to 5"
+    labelHeader="Part"
+    valueHeader="Average (1 to 5)"
+    scale="Average answer, from 1 to 5"
+    rows={[
+      {
+        label: 'In control when I choose',
+        value: 3.67,
+        display: '3.67',
+        note: 'Break reminders, choosing who sees your posts, autoplay settings',
+      },
+      {
+        label: 'Not pushed by the app',
+        value: 2.79,
+        display: '2.79',
+        note: 'Lowest: autoplay countdowns, pre-selected plans, highlighted buttons',
+        hi: true,
+      },
+      { label: 'Feeling able', value: 3.45, display: '3.45' },
+      {
+        label: 'Feeling connected',
+        value: 3.2,
+        display: '3.20',
+        note: 'Festival messages, "Best Seller" labels, ratings',
+      },
+    ]}
+  />
+</Figure>
+
+### 3. Feeling supported goes with feeling sure
+
+People who felt nudges supported their needs felt surer of their choices (β = .30, p < .001). They also said they thought harder (β = .21). But thinking harder did **not** explain why they felt sure. Almost all of the link was direct: only 7.6% of it went through thinking harder (indirect effect = 0.044, 95% CI [−0.003, 0.111]).
+
+<Figure caption="The model, with results. Solid lines held up. Dashed lines did not." wide>
   <MediationDiagram
     x="Feeling supported by nudges"
     m="How hard you think"
@@ -60,11 +317,12 @@ Do nudges that support people's needs change how hard they think, and how sure t
     w="How impulsive you are"
     pathA="β = .21"
     pathB="β = .11, n.s."
+    bDashed
     moderates="No effect (p = .34)"
     direct="Direct link: β = .28, p < .001"
     description={[
       'Start: feeling supported by nudges.',
-      'In between: how hard you think. Feeling supported went with thinking harder (β = .21), but thinking harder did not add to feeling sure once support was counted (β = .11, not significant).',
+      'Feeling supported went with thinking harder (β = .21). Thinking harder did not add to feeling sure once support was counted (β = .11, not significant).',
       'Being impulsive did not change the first link (p = .34).',
       'End: how sure you feel about your choice.',
       'Feeling supported made people surer of their choice directly (β = .28, p < .001).',
@@ -72,24 +330,67 @@ Do nudges that support people's needs change how hard they think, and how sure t
   />
 </Figure>
 
-## What I found
+Which need mattered most? When I put all of them side by side, only **feeling able** stood out for feeling sure.
 
-<Findings
-  items={[
-    'The survey has 4 parts, not the 3 I planned: feeling in control, not feeling pushed by the app, feeling able, and feeling connected.',
-    'With 2 questions removed, the 18-question version fits well (CFI = .98, RMSEA = .02) and held up across 100 random half-samples.',
-    'People who felt nudges supported their needs felt surer of their choices (β = .30, p < .001). Feeling able mattered most (β = .26).',
-    'Thinking harder did not explain that link (indirect effect = 0.044, 95% CI [−0.003, 0.111]).',
-    'Being impulsive did not change the link, but more impulsive people thought less hard (b = −0.36, p = .002).',
-    'Many people felt pushed by autoplay countdowns, pre-selected plans and highlighted buttons. That part scored lowest (2.79 out of 5).',
-  ]}
-/>
+<Figure
+  caption="How much each thing goes with feeling sure, with the others held equal. Only feeling able counted on its own."
+  wide
+>
+  <BarChart
+    min={-0.1}
+    max={0.3}
+    tableCaption="Standardised regression weights predicting how sure people feel"
+    labelHeader="Predictor"
+    valueHeader="Weight (β)"
+    scale="Weight (β). Bars to the left of the line go with feeling less sure."
+    rows={[
+      {
+        label: 'Feeling able',
+        value: 0.26,
+        display: '.26',
+        note: 'p < .001. The only one that counted on its own',
+        hi: true,
+      },
+      { label: 'Thinking harder', value: 0.11, display: '.11', note: 'p = .093, not significant' },
+      { label: 'In control when I choose', value: 0.08, display: '.08', note: 'p = .212, not significant' },
+      { label: 'Not pushed by the app', value: 0.08, display: '.08', note: 'p = .256, not significant' },
+      { label: 'Feeling connected', value: -0.01, display: '−.01', note: 'p = .822, not significant' },
+      { label: 'Being impulsive', value: -0.02, display: '−.02', note: 'p = .714, not significant' },
+    ]}
+  />
+</Figure>
+
+### 4. Being impulsive didn't change the link
+
+More impulsive people thought less hard, whatever they felt about the nudges (b = −0.36, p = .002). But being impulsive did not change the link between feeling supported and thinking harder (index = 0.028, 95% CI [−0.030, 0.119]).
+
+<Callout title="What this means for designers">
+  Nudges that help people feel able to judge their options go with the most confident choices. Nudges that
+  rush or decide for people are common, and people notice them.
+</Callout>
+
+## My five guesses
+
+| Guess                                          | What happened                                                                                       |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| 1. Feeling supported goes with thinking harder | **Yes** (β = .21, p < .001)                                                                         |
+| 2. Thinking harder goes with feeling sure      | **Partly.** Yes on its own (r = .17), but not once feeling supported is counted (β = .11, p = .077) |
+| 3. Feeling supported goes with feeling sure    | **Yes** (β = .30, p < .001)                                                                         |
+| 4. Thinking harder explains guess 3            | **No** (indirect effect = 0.044, 95% CI [−0.003, 0.111])                                            |
+| 5. Being impulsive changes guess 1             | **No** (index = 0.028, 95% CI [−0.030, 0.119])                                                      |
+
+## Limits
+
+- **Text, not real apps.** People read about nudges and said how they would react. Real behaviour may differ.
+- **Mostly students.** People shared the survey with friends, and 87.8% were students.
+- **Same data twice.** I found the 4 parts and tested them on the same answers, so they need checking on new people.
+- **Only the three needs.** Pushy nudges like "Only 1 left" were not measured.
 
 ## What's next
 
-Other researchers can use the survey to see nudges from the user's side. Next, I'd like to:
+Other researchers can now measure nudges from the user's side. Next, I'd like to:
 
 - **Test it on real app screens**, and record what people do, not just what they say.
 - **Ask a wider group**, including working people from different places.
 - **Confirm the 4 parts** with a new group of people.
-- **Add other kinds of nudges**, like "only 1 left" or "others bought this".
+- **Add the pushy nudges back**, and compare them with need-based ones.

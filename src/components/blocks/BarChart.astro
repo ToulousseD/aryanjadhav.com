@@ -1,0 +1,253 @@
+---
+/**
+ * Horizontal bar chart in plain HTML. One series: every bar is the same muted colour,
+ * and the bar that tells the story (hi) is pop. Each bar shows its value at its end.
+ * Point at a bar (or tab to it) for its note. Negative values grow left from a zero line.
+ * Optional reference lines (refs) mark a threshold, e.g. "good fit".
+ * Screen readers get the same numbers as a table.
+ */
+interface Row {
+  label: string;
+  value: number;
+  display?: string; // how the value is written, e.g. ".98" or "β = .26"
+  note?: string; // shown on hover and focus
+  hi?: boolean;
+}
+interface Props {
+  rows: Row[];
+  min?: number;
+  max: number;
+  refs?: { value: number; label: string }[];
+  tableCaption: string;
+  labelHeader?: string;
+  valueHeader?: string;
+  scale?: string; // small note under the chart, e.g. "Score out of 5"
+}
+const {
+  rows,
+  min = 0,
+  max,
+  refs = [],
+  tableCaption,
+  labelHeader = 'Item',
+  valueHeader = 'Value',
+  scale,
+} = Astro.props;
+const pct = (v: number) => ((v - min) / (max - min)) * 100;
+const zero = pct(Math.max(min, 0));
+---
+
+<div class="bar-chart">
+  <div class="bc-rows" aria-hidden="true">
+    {rows.map((r) => {
+      const start = r.value >= 0 ? zero : pct(r.value);
+      const width = Math.abs(pct(r.value) - zero);
+      return (
+        <div class:list={['bc-row', { hi: r.hi, neg: r.value < 0 }]} tabindex={r.note ? 0 : undefined}>
+          <span class="bc-label">{r.label}</span>
+          <span class="bc-track">
+            {refs.map((f) => (
+              <span class="bc-ref" style={`left:${pct(f.value)}%`} />
+            ))}
+            {min < 0 && <span class="bc-zero" style={`left:${zero}%`} />}
+            <span class="bc-bar" style={`left:${start}%;width:${width}%`} />
+            <span
+              class="bc-value"
+              style={
+                r.value >= 0
+                  ? `left:calc(${start + width}% + 0.4rem)`
+                  : `right:calc(${100 - start}% + 0.4rem)`
+              }
+            >
+              {r.display ?? r.value}
+            </span>
+            {r.note && <span class="bc-tip">{r.note}</span>}
+          </span>
+        </div>
+      );
+    })}
+    {refs.length > 0 && (
+      <div class="bc-row bc-ref-row">
+        <span class="bc-label" />
+        <span class="bc-track">
+          {refs.map((f) => (
+            <span class="bc-ref-label" style={`left:${pct(f.value)}%`}>
+              {f.label}
+            </span>
+          ))}
+        </span>
+      </div>
+    )}
+  </div>
+  {scale && (
+    <p class="bc-scale" aria-hidden="true">
+      {scale}
+    </p>
+  )}
+  <div class="sr-only">
+    <table>
+      <caption>{tableCaption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{labelHeader}</th>
+          <th scope="col">{valueHeader}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">{r.label}</th>
+            <td>
+              {r.display ?? r.value}
+              {r.note && `. ${r.note}`}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .bar-chart {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .bc-rows {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .bc-row {
+    display: grid;
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: center;
+    min-height: 2.25rem;
+    border-radius: 8px;
+    outline-offset: 2px;
+  }
+  .bc-label {
+    font-size: var(--fs-small);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .bc-track {
+    position: relative;
+    height: 2rem;
+    margin-right: 4.5rem;
+  }
+  .bc-bar {
+    position: absolute;
+    top: 50%;
+    height: 0.9rem;
+    translate: 0 -50%;
+    border-radius: 0 4px 4px 0;
+    background: var(--chart-mute);
+    transition: filter var(--dur-1) ease;
+  }
+  .neg .bc-bar {
+    border-radius: 4px 0 0 4px;
+  }
+  .hi .bc-bar {
+    background: var(--chart-hi);
+  }
+  .bc-value {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    font-size: var(--fs-small);
+    font-weight: 800;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .bc-zero,
+  .bc-ref {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--ink2);
+  }
+  .bc-ref {
+    background: var(--chart-grid);
+    width: 2px;
+  }
+  .bc-ref-row {
+    min-height: 1.2rem;
+  }
+  .bc-ref-row .bc-track {
+    height: 1.2rem;
+  }
+  .bc-ref-label {
+    position: absolute;
+    top: 0;
+    translate: -50% 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink2);
+    white-space: nowrap;
+  }
+  .bc-scale {
+    font-size: 0.8125rem;
+    color: var(--ink2);
+    font-weight: 700;
+  }
+
+  /* Note on hover and focus */
+  .bc-tip {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    bottom: calc(100% + 0.25rem);
+    max-width: min(22rem, 80vw);
+    padding: 0.4rem 0.65rem;
+    border-radius: 8px;
+    background: var(--dark);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.35;
+    opacity: 0;
+    translate: 0 4px;
+    pointer-events: none;
+    transition:
+      opacity var(--dur-1) ease,
+      translate var(--dur-1) ease;
+  }
+  .bc-row:is(:hover, :focus-visible) .bc-tip {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .bc-row:is(:hover, :focus-visible) .bc-bar {
+    filter: brightness(0.9);
+  }
+  .bc-row[tabindex] {
+    cursor: default;
+  }
+
+  @media (max-width: 40rem) {
+    .bc-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.1rem;
+    }
+    .bc-ref-row .bc-label {
+      display: none;
+    }
+  }
+
+  /* Bars grow in when the figure scrolls into view */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .bar-chart .bc-bar {
+      transform-origin: left center;
+      transition:
+        transform 0.8s var(--ease-out),
+        filter var(--dur-1) ease;
+    }
+    :global(html.js) .bar-chart .neg .bc-bar {
+      transform-origin: right center;
+    }
+    :global(html.js) :global(.fig:not(.in)) .bar-chart .bc-bar {
+      transform: scaleX(0);
+    }
+  }
+</style>
