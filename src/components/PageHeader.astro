@@ -1,16 +1,12 @@
 ---
 /**
  * Header for inner pages: back link, tags, title with a doodle spot, one line,
- * an optional disclosure (kept near the top), the hero image, an info list and key figures.
- * Key figures are big numbers on the page, not boxes.
- * A phone-shaped hero sits beside the title; a wide one runs under it and opens full size.
- * The only load motion is the doodle drawing itself in.
+ * an optional disclosure (kept near the top) and an info list.
+ * The doodle draws itself in on load.
  */
-import { Picture } from 'astro:assets';
 import T from './T.astro';
 import Doodle from './Doodle.astro';
 import type { DoodleName } from '../lib/doodles';
-import { getFigure, site } from '../lib/content';
 
 interface Props {
   title: string;
@@ -19,10 +15,7 @@ interface Props {
   intro?: string;
   back?: { label: string; href: string };
   meta?: { label: string; value: string }[];
-  figures?: { value: string; label: string }[];
   disclosure?: string;
-  hero?: string;
-  heroAlt?: string;
   compact?: boolean;
   doodle?: DoodleName;
   tone?: 'sky' | 'lime' | 'peach' | 'lilac' | 'butter';
@@ -34,17 +27,11 @@ const {
   intro,
   back,
   meta = [],
-  figures = [],
   disclosure,
-  hero,
-  heroAlt = '',
   compact = false,
   doodle,
   tone = 'sky',
 } = Astro.props;
-const heroImg = getFigure(hero);
-const phoneHero = !!heroImg && heroImg.height > heroImg.width * 1.25;
-const heroWidths = [480, 800, 1200, 1600, 2400].filter((w) => !heroImg || w <= heroImg.width);
 ---
 
 <header class:list={['page-header', `tone-${tone}`, { compact }]}>
@@ -65,7 +52,7 @@ const heroWidths = [480, 800, 1200, 1600, 2400].filter((w) => !heroImg || w <= h
         {back.label}
       </a>
     )}
-    <div class:list={['head', { 'has-side': doodle || phoneHero }]}>
+    <div class:list={['head', { 'has-side': doodle }]}>
       <div class="head-text">
         {tags.length > 0 ? (
           <p class="tags">{tags.join('  ·  ')}</p>
@@ -91,41 +78,13 @@ const heroWidths = [480, 800, 1200, 1600, 2400].filter((w) => !heroImg || w <= h
           </p>
         )}
       </div>
-      {phoneHero && heroImg ? (
-        <div class="phone-hero">
-          <Picture
-            src={heroImg}
-            alt={heroAlt}
-            formats={['avif', 'webp']}
-            widths={heroWidths}
-            sizes="320px"
-            loading="eager"
-          />
-          {doodle && <Doodle name={doodle} class="phone-doodle" />}
+      {doodle && (
+        <div class="spot" aria-hidden="true">
+          <Doodle name={doodle} class="spot-doodle" />
+          <Doodle name="sparkle" class="spot-sparkle" delay={500} />
         </div>
-      ) : (
-        doodle && (
-          <div class="spot" aria-hidden="true">
-            <Doodle name={doodle} class="spot-doodle" />
-            <Doodle name="sparkle" class="spot-sparkle" delay={500} />
-          </div>
-        )
       )}
     </div>
-
-    {heroImg && !phoneHero && (
-      <a class="hero" href={heroImg.src} target="_blank" rel="noopener">
-        <Picture
-          src={heroImg}
-          alt={heroAlt}
-          formats={['avif', 'webp']}
-          widths={heroWidths}
-          sizes="(min-width: 80rem) 1240px, 100vw"
-          loading="eager"
-        />
-        <span class="open-label">{site.caseStudy.openFull}</span>
-      </a>
-    )}
 
     {meta.length > 0 && (
       <dl class="meta">
@@ -138,17 +97,6 @@ const heroWidths = [480, 800, 1200, 1600, 2400].filter((w) => !heroImg || w <= h
           </div>
         ))}
       </dl>
-    )}
-
-    {figures.length > 0 && (
-      <ul class="figures" style={`--n:${figures.length}`}>
-        {figures.map((f) => (
-          <li>
-            <span class:list={['value figure-num', { long: f.value.length > 6 }]}>{f.value}</span>
-            <span class="label">{f.label}</span>
-          </li>
-        ))}
-      </ul>
     )}
     <slot />
   </div>
@@ -238,28 +186,6 @@ const heroWidths = [480, 800, 1200, 1600, 2400].filter((w) => !heroImg || w <= h
     --doodle-sw: 3;
     color: var(--pop);
   }
-
-  .phone-hero {
-    position: relative;
-    justify-self: center;
-    width: min(100%, 18rem);
-    padding: var(--space-4);
-    border-radius: 2rem;
-    background: var(--tone);
-    rotate: 2deg;
-  }
-  .phone-hero :global(img) {
-    width: 100%;
-    border-radius: 1.25rem;
-    border: 2px solid var(--dark);
-  }
-  .phone-hero :global(.phone-doodle) {
-    position: absolute;
-    left: -2.5rem;
-    bottom: 1.5rem;
-    width: 4rem;
-    rotate: -10deg;
-  }
   @media (min-width: 48rem) {
     .head.has-side {
       grid-template-columns: minmax(0, 1fr) auto;
@@ -267,9 +193,6 @@ const heroWidths = [480, 800, 1200, 1600, 2400].filter((w) => !heroImg || w <= h
     .spot {
       order: 0;
       justify-self: end;
-      margin-right: var(--space-5);
-    }
-    .phone-hero {
       margin-right: var(--space-5);
     }
   }
@@ -290,34 +213,6 @@ const heroWidths = [480, 800, 1200, 1600, 2400].filter((w) => !heroImg || w <= h
     height: 1.4rem;
     margin-top: 0.15rem;
     color: var(--pop-deep);
-  }
-
-  .hero {
-    position: relative;
-    display: block;
-    margin-top: var(--space-6);
-    text-decoration: none;
-  }
-  .hero :global(img) {
-    width: 100%;
-    border-radius: 1.25rem;
-    border: 2px solid var(--dark);
-    background: #fff;
-  }
-  .open-label {
-    position: absolute;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    padding: 0.3rem 0.8rem;
-    border-radius: var(--radius-pill);
-    background: var(--dark);
-    color: #fff;
-    font-size: var(--fs-small);
-    font-weight: 700;
-  }
-  .hero:hover .open-label {
-    background: var(--pop);
-    color: var(--dark);
   }
 
   .meta {
@@ -343,48 +238,6 @@ const heroWidths = [480, 800, 1200, 1600, 2400].filter((w) => !heroImg || w <= h
   @media (min-width: 48rem) {
     .meta {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  /* Key figures: big numbers on the page, divided by thin rules */
-  .figures {
-    display: grid;
-    list-style: none;
-    padding: 0;
-    margin-top: var(--space-7);
-  }
-  .figures li {
-    display: grid;
-    align-content: start;
-    gap: var(--space-2);
-    padding-block: var(--space-4);
-    border-top: 1.5px solid var(--dark);
-  }
-  .value {
-    font-size: clamp(2.75rem, 2rem + 3vw, 4.5rem);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    color: var(--pop);
-  }
-  .value.long {
-    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
-  }
-  .label {
-    max-width: 26ch;
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.4;
-  }
-  @media (min-width: 40rem) {
-    .figures {
-      grid-template-columns: repeat(min(var(--n), 2), minmax(0, 1fr));
-      column-gap: var(--space-6);
-    }
-  }
-  @media (min-width: 64rem) {
-    .figures {
-      grid-template-columns: repeat(min(var(--n), 4), minmax(0, 1fr));
     }
   }
 </style>

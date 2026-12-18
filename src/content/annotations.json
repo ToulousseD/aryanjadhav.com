@@ -1,0 +1,73 @@
+{
+  "_about": "Doodle-arrow notes on case study screens, keyed by the figure's src. x and y are % across and down the image, where the arrow points. Optional a is the arrow's angle in degrees (where the number sits). Keep each note to one short line.",
+
+  "bim-handoff/bim-new-question.png": [
+    { "x": 82, "y": 22, "text": "Asked before? It shows the past answer first." },
+    { "x": 19, "y": 66, "text": "Two options, one suggested. The client just picks." },
+    { "x": 17, "y": 83, "text": "No reply in time? The team goes ahead with the suggestion." }
+  ],
+  "bim-handoff/bim-my-questions.png": [
+    { "x": 77, "y": 31, "text": "Every step shows, like a parcel tracker." },
+    { "x": 60, "y": 43, "text": "No approved fallback? It says so plainly." }
+  ],
+  "bim-handoff/bim-end-of-day-handoff.png": [
+    { "x": 24, "y": 28, "text": "Built from the open questions. No typing." },
+    { "x": 74, "y": 36, "text": "Warns about missing references before it's sent." }
+  ],
+  "bim-handoff/bim-mobile-client.png": [
+    { "x": 8, "y": 21, "text": "Opens from the email. No login." },
+    { "x": 40, "y": 49, "text": "A choice, not a paragraph." },
+    { "x": 47, "y": 82, "text": "Approve in one tap." }
+  ],
+  "bim-handoff/bim-projects-waiting-cost.png": [
+    { "x": 15, "y": 85, "text": "Hours lost to waiting, per client." },
+    { "x": 91, "y": 93, "text": "Easy to share with the client.", "a": 200 }
+  ],
+  "bim-handoff/bim-decisions.png": [
+    { "x": 30, "y": 18, "text": "Every answer, easy to search." },
+    { "x": 70, "y": 8, "text": "Synced with the client's issue tracker." },
+    { "x": 80, "y": 36, "text": "A one-page card for new people." }
+  ],
+
+  "museum-app/museum-whats-on.png": [
+    { "x": 7, "y": 11, "text": "Filter by now, this weekend or free." },
+    { "x": 15, "y": 31, "text": "Time, touch or look, and end date on every card." }
+  ],
+  "museum-app/museum-who-is-coming.png": [
+    { "x": 17, "y": 49, "text": "Kids' ages change the age advice.", "a": -30 },
+    { "x": 20, "y": 55, "text": "Access needs filter everything.", "a": 30 }
+  ],
+  "museum-app/museum-exhibit-summary.png": [
+    { "x": 75, "y": 39, "text": "Your total, for your group." },
+    { "x": 72, "y": 46, "text": "How long it takes, and if kids can touch." },
+    { "x": 30, "y": 52, "text": "Everything else is one tap away." }
+  ],
+  "museum-app/museum-verified-access.png": [
+    { "x": 50, "y": 9, "text": "Live alerts sit on top." },
+    { "x": 83, "y": 23, "text": "Each item shows when staff last checked it." },
+    { "x": 30, "y": 54, "text": "Old checks fade." },
+    { "x": 30, "y": 76, "text": "A route for today." }
+  ],
+  "museum-app/museum-confirm.png": [
+    { "x": 45, "y": 56, "text": "The pass goes straight to your phone's wallet." },
+    { "x": 50, "y": 63, "text": "No account. Pick, pay, done." }
+  ],
+  "museum-app/museum-dead-end-states.png": [
+    { "x": 55, "y": 30, "text": "Sold out? Here's the next time with space." },
+    { "x": 60, "y": 63, "text": "Lift broken? Book a staff escort." },
+    { "x": 60, "y": 81, "text": "Not checked? No tick and no date." }
+  ],
+
+  "predictive-maintenance/pm-dashboard-air-temperature.png": [
+    { "x": 37, "y": 33, "text": "One reading at a time, big." },
+    { "x": 43, "y": 70, "text": "The other four, one click away." }
+  ],
+  "predictive-maintenance/pm-alerts.png": [
+    { "x": 23, "y": 21, "text": "Alerts grouped by kind of failure." },
+    { "x": 73, "y": 28, "text": "Two buttons: resolve or report." }
+  ],
+  "predictive-maintenance/pm-history-date-range.png": [
+    { "x": 39, "y": 13, "text": "Search by date..." },
+    { "x": 83, "y": 14, "text": "...or by type of problem." }
+  ]
+}

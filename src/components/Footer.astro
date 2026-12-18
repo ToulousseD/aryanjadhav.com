@@ -128,6 +128,17 @@ const f = site.footer;
     color: var(--pop);
     rotate: -6deg;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .site-footer :global(.plane) {
+      transition:
+        translate 1.1s var(--ease-out),
+        rotate 1.1s var(--ease-out);
+    }
+    :global(html.js) .site-footer :global(.plane:not(.in)) {
+      translate: -14rem 4rem;
+      rotate: 12deg;
+    }
+  }
   .heading {
     padding-right: clamp(4.5rem, 3rem + 6vw, 9rem);
     font-size: var(--fs-h1);

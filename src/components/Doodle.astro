@@ -11,8 +11,10 @@ interface Props {
   class?: string;
   delay?: number;
   style?: string;
+  /** Drift on scroll, e.g. 0.08. Off for reduced motion. */
+  parallax?: number;
 }
-const { name, class: cls, delay = 0, style = '' } = Astro.props;
+const { name, class: cls, delay = 0, style = '', parallax } = Astro.props;
 // Every stroke gets pathLength=1 (so one dash covers it) and its order, for the stagger.
 let k = 0;
 const inner = doodles[name].replace(
@@ -30,6 +32,8 @@ const inner = doodles[name].replace(
   stroke="currentColor"
   stroke-linecap="round"
   stroke-linejoin="round"
+  data-reveal
+  data-parallax={parallax}
   style={`--delay:${delay}ms;${style}`}
   set:html={inner}
 />
@@ -41,14 +45,15 @@ const inner = doodles[name].replace(
     filter: url(#doodle-rough);
     overflow: visible;
   }
+  /* Draws in once when it scrolls into view. Only hidden first when the motion script runs. */
   @media (prefers-reduced-motion: no-preference) {
-    .doodle :global(path),
-    .doodle :global(circle),
-    .doodle :global(ellipse) {
+    :global(html.js) .doodle :global(:is(path, circle, ellipse)) {
       stroke-dasharray: 1 1;
       stroke-dashoffset: 1;
+    }
+    :global(html.js) .doodle:global(.in) :global(:is(path, circle, ellipse)) {
       animation: doodle-draw 0.9s var(--ease-in-out) forwards;
-      animation-delay: calc(var(--delay) + 250ms + var(--s) * 140ms);
+      animation-delay: calc(var(--delay) + 150ms + var(--s) * 140ms);
     }
   }
   @keyframes doodle-draw {

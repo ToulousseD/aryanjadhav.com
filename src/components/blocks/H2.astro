@@ -1,0 +1,43 @@
+---
+/** Section headings in case studies: a hand-drawn underline draws in when the heading scrolls into view. */
+interface Props {
+  id?: string;
+}
+const { id } = Astro.props;
+---
+
+<h2 id={id} class="sq-h2" data-reveal>
+  <slot />
+  <svg class="sq" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M2 8C22 2 34 11 56 6s38-4 62 1" pathLength="1"></path>
+  </svg>
+</h2>
+
+<style>
+  .sq {
+    display: block;
+    width: 3.2em;
+    height: 0.4em;
+    margin-top: 0.2em;
+    fill: none;
+    stroke: var(--pop);
+    stroke-width: 3;
+    stroke-linecap: round;
+    overflow: visible;
+    filter: url(#doodle-rough);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .sq-h2 .sq path {
+      stroke-dasharray: 1 1;
+      stroke-dashoffset: 1;
+    }
+    :global(html.js) .sq-h2:global(.in) .sq path {
+      animation: sq-draw 0.7s var(--ease-in-out) 0.15s forwards;
+    }
+  }
+  @keyframes sq-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

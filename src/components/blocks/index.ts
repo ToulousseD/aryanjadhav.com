@@ -4,6 +4,7 @@ import Figure from './Figure.astro';
 import Quote from './Quote.astro';
 import Callout from './Callout.astro';
 import Table from './Table.astro';
+import H2 from './H2.astro';
 import Findings from './Findings.astro';
 import MediationDiagram from './MediationDiagram.astro';
 import FrameworkGrid from './FrameworkGrid.astro';
@@ -17,4 +18,5 @@ export const mdxComponents = {
   MediationDiagram,
   FrameworkGrid,
   table: Table,
+  h2: H2,
 };

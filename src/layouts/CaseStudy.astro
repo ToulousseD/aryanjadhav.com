@@ -28,6 +28,7 @@ const description = isPlaceholder(d.summary) ? `${d.title}. ${d.kind}, ${d.dates
 ---
 
 <Base title={d.title} description={description}>
+  <div class="progress" data-progress aria-hidden="true"></div>
   <PageHeader
     title={d.title}
     tags={d.tags}
@@ -35,10 +36,7 @@ const description = isPlaceholder(d.summary) ? `${d.title}. ${d.kind}, ${d.dates
     intro={d.outcome}
     back={back}
     meta={d.meta}
-    figures={d.figures}
     disclosure={d.disclosure}
-    hero={d.hero}
-    heroAlt={d.heroAlt}
     doodle={d.doodle}
     tone={d.tone}
   />
@@ -105,6 +103,15 @@ const description = isPlaceholder(d.summary) ? `${d.title}. ${d.kind}, ${d.dates
 </Base>
 
 <style>
+  .progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: 5px;
+    background: var(--pop);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
   .citation {
     padding-top: var(--space-6);
   }

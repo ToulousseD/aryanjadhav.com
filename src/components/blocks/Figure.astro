@@ -3,11 +3,15 @@
  * Numbered figure ("Fig. 1. ..."). Numbers come from a CSS counter, so reordering never breaks them.
  * With src ("project/file.png" in src/assets/figures): shows that image.
  *   Tall images (phone screens) stay at phone size. Wide figures link to the full-size file.
+ *   If src/content/annotations.json has notes for this src, hand-drawn arrows point at each
+ *   design decision and numbered notes explain them. Pointing at a note lights up its arrow,
+ *   and the reverse. The arrows draw themselves in when the figure scrolls into view.
  * Without src: shows the slot (a drawn diagram). draft marks a drawing as a draft illustration.
  */
 import { Picture } from 'astro:assets';
 import T from '../T.astro';
 import { getFigure, site } from '../../lib/content';
+import annotations from '../../content/annotations.json';
 
 interface Props {
   src?: string;
@@ -16,15 +20,70 @@ interface Props {
   wide?: boolean;
   draft?: boolean;
 }
+type Note = { x: number; y: number; text: string; a?: number };
+
 const { src, alt = '', caption, wide = false, draft = false } = Astro.props;
 const img = getFigure(src);
 const phone = !!img && img.height > img.width * 1.25;
 const widths = [480, 800, 1200, 1600, 2400].filter((w) => !img || w <= img.width);
+const notes: Note[] = (src && (annotations as unknown as Record<string, Note[]>)[src]) || [];
+// Default arrow angle: the number sits towards the middle of the image, away from the edges.
+const angle = (n: Note) => n.a ?? (n.x > 50 ? (n.y < 50 ? 145 : 215) : n.y < 50 ? 35 : -35);
+const arrow = 'M50 14C40 4 26 24 7 14';
+const head = 'M14 8 6 14l8 5';
 ---
 
-<figure class:list={['fig', { wide, phone, diagram: !img }]}>
+<figure
+  class:list={['fig', { wide, phone, diagram: !img, annotated: notes.length > 0 }]}
+  data-reveal={notes.length > 0 ? '' : undefined}
+>
   {img ? (
-    wide ? (
+    notes.length > 0 ? (
+      <div class="anno">
+        <div class="anno-media">
+          <Picture
+            src={img}
+            alt={alt}
+            formats={['avif', 'webp']}
+            widths={widths}
+            sizes={phone ? '320px' : '(min-width: 64rem) 760px, 100vw'}
+            loading="lazy"
+          />
+          {notes.map((n, i) => (
+            <span
+              class="pin"
+              data-n={i + 1}
+              style={`--x:${n.x}%;--y:${n.y}%;--a:${angle(n)}deg;--i:${i}`}
+              aria-hidden="true"
+            >
+              <span class="arm">
+                <svg
+                  viewBox="0 0 64 28"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d={arrow} pathLength="1" />
+                  <path d={head} pathLength="1" />
+                </svg>
+                <span class="badge">{i + 1}</span>
+              </span>
+            </span>
+          ))}
+        </div>
+        <ol class="notes">
+          {notes.map((n, i) => (
+            <li data-n={i + 1} tabindex="0" style={`--i:${i}`}>
+              <span class="num" aria-hidden="true">
+                {i + 1}
+              </span>
+              <span>{n.text}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ) : wide ? (
       <a class="open" href={img.src} target="_blank" rel="noopener">
         <Picture
           src={img}
@@ -66,7 +125,7 @@ const widths = [480, 800, 1200, 1600, 2400].filter((w) => !img || w <= img.width
     border: 1.5px solid var(--border-strong);
     background: #fff;
   }
-  .phone {
+  .phone:not(.annotated) {
     max-width: 20rem;
   }
   .phone :global(img) {
@@ -93,6 +152,187 @@ const widths = [480, 800, 1200, 1600, 2400].filter((w) => !img || w <= img.width
     background: var(--pop);
     color: var(--dark);
   }
+
+  /* Annotated screens */
+  .anno {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .anno-media {
+    position: relative;
+  }
+  .phone .anno-media {
+    max-width: 20rem;
+  }
+  @media (min-width: 48rem) {
+    .phone .anno {
+      grid-template-columns: 20rem minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-7);
+    }
+  }
+
+  .pin {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 0;
+    height: 0;
+    color: var(--dark);
+    scale: var(--pin-scale, 1);
+    transition: color var(--dur-1) ease;
+  }
+  @media (max-width: 40rem) {
+    .pin {
+      --pin-scale: 0.75;
+    }
+  }
+  .arm {
+    position: absolute;
+    left: 0;
+    top: -14px;
+    width: 64px;
+    height: 28px;
+    transform-origin: 0 14px;
+    rotate: var(--a);
+  }
+  .arm svg {
+    width: 64px;
+    height: 28px;
+    overflow: visible;
+    stroke-width: 3;
+    filter: url(#doodle-rough) drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff);
+  }
+  .badge {
+    position: absolute;
+    left: 62px;
+    top: 14px;
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    background: var(--pop);
+    border: 2px solid var(--dark);
+    color: var(--dark);
+    font-size: 0.875rem;
+    font-weight: 800;
+    line-height: 1;
+    translate: -50% -50%;
+    rotate: calc(var(--a) * -1);
+    transition: scale var(--dur-2) var(--ease-out);
+  }
+
+  .notes {
+    display: grid;
+    gap: var(--space-3);
+    list-style: none;
+    padding: 0;
+    counter-reset: none;
+  }
+  .wide .notes,
+  .fig:not(.phone) .notes {
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: var(--space-3) var(--space-5);
+  }
+  .notes li {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    padding: 0.35rem 0.5rem 0.35rem 0.35rem;
+    margin-left: -0.35rem;
+    border-radius: 10px;
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: default;
+    transition: background-color var(--dur-1) ease;
+  }
+  .notes li:focus-visible {
+    outline-offset: 1px;
+  }
+  .num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: var(--pop);
+    border: 2px solid var(--dark);
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+
+  /* Linked highlight: a note and its arrow light up together */
+  .anno:has(.notes [data-n='1']:is(:hover, :focus-visible)) .pin[data-n='1'],
+  .anno:has(.notes [data-n='2']:is(:hover, :focus-visible)) .pin[data-n='2'],
+  .anno:has(.notes [data-n='3']:is(:hover, :focus-visible)) .pin[data-n='3'],
+  .anno:has(.notes [data-n='4']:is(:hover, :focus-visible)) .pin[data-n='4'] {
+    color: var(--pop-deep);
+    --pin-scale: 1.15;
+  }
+  .anno:has(.notes [data-n]:is(:hover, :focus-visible)) .pin {
+    opacity: 0.35;
+  }
+  .anno:has(.notes [data-n='1']:is(:hover, :focus-visible)) .pin[data-n='1'],
+  .anno:has(.notes [data-n='2']:is(:hover, :focus-visible)) .pin[data-n='2'],
+  .anno:has(.notes [data-n='3']:is(:hover, :focus-visible)) .pin[data-n='3'],
+  .anno:has(.notes [data-n='4']:is(:hover, :focus-visible)) .pin[data-n='4'] {
+    opacity: 1;
+  }
+  .notes li:is(:hover, :focus-visible) {
+    background: var(--lime);
+  }
+  .pin {
+    transition:
+      color var(--dur-1) ease,
+      opacity var(--dur-1) ease,
+      scale var(--dur-2) var(--ease-out);
+  }
+
+  /* Draw-in when the figure scrolls into view (only once the motion script runs) */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .annotated:not(:global(.in)) .arm path {
+      stroke-dasharray: 1 1;
+      stroke-dashoffset: 1;
+    }
+    :global(html.js) .annotated:not(:global(.in)) .badge {
+      scale: 0;
+    }
+    :global(html.js) .annotated:global(.in) .arm path {
+      stroke-dasharray: 1 1;
+      animation: arrow-draw 0.55s var(--ease-in-out) both;
+      animation-delay: calc(200ms + var(--i) * 260ms);
+    }
+    :global(html.js) .annotated:global(.in) .arm path + path {
+      animation-delay: calc(650ms + var(--i) * 260ms);
+      animation-duration: 0.25s;
+    }
+    :global(html.js) .annotated:global(.in) .badge {
+      animation: badge-pop 0.4s var(--ease-out) both;
+      animation-delay: calc(700ms + var(--i) * 260ms);
+    }
+  }
+  @keyframes arrow-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes badge-pop {
+    from {
+      scale: 0;
+    }
+    70% {
+      scale: 1.2;
+    }
+    to {
+      scale: 1;
+    }
+  }
+
   .fig-body {
     position: relative;
     padding: var(--space-5);

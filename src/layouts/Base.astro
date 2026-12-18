@@ -21,6 +21,9 @@ const ogUrl = new URL(ogImage, Astro.site);
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -66,6 +69,9 @@ const ogUrl = new URL(ogImage, Astro.site);
       <slot />
     </main>
     <Footer />
+    <script>
+      import '../scripts/motion.ts';
+    </script>
   </body>
 </html>
 

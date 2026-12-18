@@ -19,7 +19,7 @@ const d = project.data;
 const statusKey = (d.status ?? '').toLowerCase().replace(/[^a-z]+/g, '-');
 ---
 
-<article class:list={['card', `card-${size}`, `tone-${d.tone}`, 'thumb-play']}>
+<article class:list={['card', `card-${size}`, `tone-${d.tone}`, 'thumb-play']} data-reveal>
   <div class="media">
     <Thumb name={d.drawing} tone={d.tone} />
     {d.status && (
@@ -89,6 +89,25 @@ const statusKey = (d.status ?? '').toLowerCase().replace(/[^a-z]+/g, '-');
   .card:hover {
     transform: translate(-3px, -3px) rotate(-0.4deg);
     box-shadow: 8px 8px 0 var(--pop);
+  }
+  /* Pops up into place the first time it scrolls into view */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .card {
+      transition:
+        opacity 0.5s ease var(--d, 0s),
+        translate 0.7s var(--ease-out) var(--d, 0s),
+        rotate 0.7s var(--ease-out) var(--d, 0s),
+        transform var(--dur-2) var(--ease-out),
+        box-shadow var(--dur-2) ease;
+    }
+    :global(html.js) .card:not(:global(.in)) {
+      opacity: 0;
+      translate: 0 32px;
+      rotate: -1.5deg;
+    }
+    .card:nth-child(even) {
+      --d: 0.12s;
+    }
   }
   .card:focus-within {
     outline: 3px solid var(--main);
