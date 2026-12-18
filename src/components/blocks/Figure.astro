@@ -1,0 +1,72 @@
+---
+/**
+ * Numbered figure ("Fig. 1. ..."). Numbers come from a CSS counter, so reordering never breaks them.
+ * With src: shows an image from src/assets/work. Without src: shows the slot (a drawn diagram).
+ * draft: marks the figure as a draft illustration until the real image arrives.
+ */
+import { Picture } from 'astro:assets';
+import T from '../T.astro';
+import { getCover, site } from '../../lib/content';
+
+interface Props {
+  src?: string;
+  alt?: string;
+  caption: string;
+  wide?: boolean;
+  draft?: boolean;
+}
+const { src, alt = '', caption, wide = false, draft = false } = Astro.props;
+const img = getCover(src);
+---
+
+<figure class:list={['fig', { wide }]}>
+  <div class="fig-body">
+    {draft && <span class="draft-tag">{site.caseStudy.draftIllustration}</span>}
+    {img ? <Picture src={img} alt={alt} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]} sizes="(min-width: 64rem) 900px, 100vw" /> : <slot />}
+  </div>
+  <figcaption><T text={caption} /></figcaption>
+</figure>
+
+<style>
+  .fig {
+    margin-block: var(--space-6);
+  }
+  .fig-body {
+    position: relative;
+    padding: var(--space-5);
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .fig-body > :global(picture img) {
+    border-radius: calc(var(--radius) - var(--space-5));
+  }
+  .draft-tag {
+    display: inline-block;
+    margin-bottom: var(--space-3);
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--tint);
+    color: var(--ink2);
+    font-size: var(--fs-small);
+    font-weight: 700;
+  }
+  figcaption {
+    margin-top: var(--space-3);
+    color: var(--ink2);
+    font-size: var(--fs-small);
+    max-width: var(--measure);
+  }
+  figcaption::before {
+    counter-increment: fig;
+    content: 'Fig. ' counter(fig) '. ';
+    font-weight: 800;
+    color: var(--dark);
+  }
+  @media (max-width: 30rem) {
+    .fig-body {
+      padding: var(--space-3);
+    }
+  }
+</style>

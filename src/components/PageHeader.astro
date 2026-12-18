@@ -1,0 +1,222 @@
+---
+/**
+ * Deep blue header band for inner pages: back link, title, outcome sentence,
+ * meta rows, key figures and an optional disclosure note.
+ * Title and key figures rise 12px and fade in once on load.
+ */
+import T from './T.astro';
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  intro?: string;
+  back?: { label: string; href: string };
+  meta?: { label: string; value: string }[];
+  figures?: { value: string; label: string }[];
+  disclosure?: string;
+  compact?: boolean;
+}
+const { title, eyebrow, intro, back, meta = [], figures = [], disclosure, compact = false } = Astro.props;
+---
+
+<header class:list={['page-header band-main on-main', { compact }]}>
+  <div class="wrap">
+    {
+      back && (
+        <a class="back" href={back.href}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M11 18l-6-6 6-6" />
+          </svg>
+          {back.label}
+        </a>
+      )
+    }
+    {eyebrow && <p class="eyebrow-line">{eyebrow}</p>}
+    <h1 class="enter">{title}</h1>
+    {intro && <T as="p" class="intro enter" text={intro} />}
+
+    {
+      meta.length > 0 && (
+        <dl class="meta">
+          {meta.map((m) => (
+            <div>
+              <dt>{m.label}</dt>
+              <dd>
+                <T text={m.value} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+
+    {
+      figures.length > 0 && (
+        <ul class="figures" style={`--n:${figures.length}`}>
+          {figures.map((f, i) => (
+            <li class="enter" style={`--i:${i + 1}`}>
+              <span class:list={['value figure-num', { long: f.value.length > 6 }]}>{f.value}</span>
+              <span class="label">{f.label}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      disclosure && (
+        <p class="disclosure">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v6M12 7.5v.5" />
+          </svg>
+          <T text={disclosure} />
+        </p>
+      )
+    }
+    <slot />
+  </div>
+</header>
+
+<style>
+  .page-header {
+    padding-block: var(--space-6) var(--space-8);
+  }
+  .page-header.compact {
+    padding-block: var(--space-7) var(--space-7);
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--target);
+    margin-bottom: var(--space-4);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .back:hover {
+    text-decoration: underline;
+  }
+  .back svg {
+    width: 1.1em;
+    height: 1.1em;
+  }
+  .eyebrow-line {
+    font-weight: 700;
+    color: var(--on-main-2);
+    margin-bottom: var(--space-3);
+  }
+  h1 {
+    max-width: 22ch;
+  }
+  .intro {
+    margin-top: var(--space-4);
+    max-width: 52ch;
+    font-size: var(--fs-lead);
+    font-weight: 700;
+  }
+
+  .meta {
+    display: grid;
+    gap: var(--space-3) var(--space-6);
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border-on-main);
+    max-width: 62rem;
+  }
+  .meta > div {
+    display: grid;
+    align-content: start;
+    gap: 0.1rem;
+  }
+  dt {
+    font-size: var(--fs-small);
+    font-weight: 700;
+    color: var(--on-main-2);
+  }
+  dd {
+    margin: 0;
+    font-weight: 700;
+  }
+  @media (min-width: 48rem) {
+    .meta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .figures {
+    display: grid;
+    gap: var(--space-4);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-6);
+  }
+  .figures li {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-4) var(--space-5);
+    border-radius: var(--radius);
+    background: oklch(100% 0 0 / 0.08);
+    border: 1px solid var(--border-on-main);
+  }
+  .value {
+    font-size: var(--fs-figure);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--accent-band);
+  }
+  .value.long {
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+    line-height: 1.05;
+  }
+  .label {
+    color: var(--on-main-2);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  @media (min-width: 40rem) {
+    .figures {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .figures {
+      grid-template-columns: repeat(min(var(--n), 4), minmax(0, 1fr));
+    }
+  }
+
+  .disclosure {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    margin-top: var(--space-5);
+    max-width: 62rem;
+    padding: var(--space-4);
+    border-radius: var(--radius);
+    background: var(--accent-band);
+    color: var(--dark);
+    font-weight: 700;
+  }
+  .disclosure svg {
+    flex: none;
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-top: 0.15rem;
+    color: var(--accent-ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .enter {
+      animation: enter 0.6s var(--ease-out) both;
+      animation-delay: calc(var(--i, 0) * 70ms);
+    }
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+</style>

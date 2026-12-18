@@ -1,0 +1,160 @@
+---
+/**
+ * Wireframe-to-final compare slider, built on <input type="range"> so arrow keys work.
+ * Pass before/after image file names from src/assets/work. With none, it shows
+ * the built-in draft drawings (placeholders until the prototype screens can be shown).
+ */
+import { Picture } from 'astro:assets';
+import { getCover } from '../../lib/content';
+import Screen from './DraftScreen.astro';
+
+interface Props {
+  before?: string;
+  after?: string;
+  beforeAlt?: string;
+  afterAlt?: string;
+  beforeLabel?: string;
+  afterLabel?: string;
+  label?: string;
+}
+const {
+  before,
+  after,
+  beforeAlt = '',
+  afterAlt = '',
+  beforeLabel = 'Wireframe',
+  afterLabel = 'Final design',
+  label = 'Compare wireframe and final design',
+} = Astro.props;
+const b = getCover(before);
+const a = getCover(after);
+const id = `cmp-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div class="compare" data-compare style="--pos: 50%">
+  <div class="stage">
+    <div class="layer before">
+      {b ? <Picture src={b} alt={beforeAlt} formats={['avif', 'webp']} widths={[600, 1000, 1400]} sizes="(min-width: 64rem) 900px, 100vw" /> : <Screen kind="wire" />}
+    </div>
+    <div class="layer after">
+      {a ? <Picture src={a} alt={afterAlt} formats={['avif', 'webp']} widths={[600, 1000, 1400]} sizes="(min-width: 64rem) 900px, 100vw" /> : <Screen kind="final" />}
+    </div>
+    <span class="tag tag-before" aria-hidden="true">{beforeLabel}</span>
+    <span class="tag tag-after" aria-hidden="true">{afterLabel}</span>
+    <input id={id} type="range" min="0" max="100" value="50" step="1" aria-label={label} aria-valuetext={`50% ${afterLabel}`} data-after-label={afterLabel} />
+    <span class="divider" aria-hidden="true">
+      <span class="handle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"></path></svg>
+      </span>
+    </span>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-compare]').forEach((root) => {
+    const input = root.querySelector('input')!;
+    const set = () => {
+      root.style.setProperty('--pos', `${input.value}%`);
+      input.setAttribute('aria-valuetext', `${100 - Number(input.value)}% ${input.dataset.afterLabel}`);
+    };
+    input.addEventListener('input', set);
+    set();
+  });
+</script>
+
+<style>
+  .compare {
+    --pos: 50%;
+  }
+  .stage {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-inner);
+    overflow: hidden;
+    background: #fff;
+    touch-action: pan-y;
+  }
+  .layer {
+    position: absolute;
+    inset: 0;
+  }
+  .layer :global(img),
+  .layer :global(svg) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .after {
+    clip-path: inset(0 0 0 var(--pos));
+  }
+  .tag {
+    position: absolute;
+    bottom: var(--space-3);
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .tag-before {
+    left: var(--space-3);
+    background: var(--dark);
+    color: #fff;
+  }
+  .tag-after {
+    right: var(--space-3);
+    background: var(--main);
+    color: #fff;
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 2;
+  }
+  .divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    transform: translateX(var(--pos));
+    z-index: 1;
+  }
+  .divider::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -1.5px;
+    width: 3px;
+    background: var(--main);
+  }
+  .handle {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: var(--target);
+    height: var(--target);
+    border-radius: 50%;
+    background: var(--main);
+    color: #fff;
+    box-shadow: var(--shadow-md);
+    transform: translate(-50%, -50%);
+  }
+  .handle svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+  input:focus-visible ~ .divider .handle {
+    outline: 3px solid var(--dark);
+    outline-offset: 3px;
+  }
+</style>

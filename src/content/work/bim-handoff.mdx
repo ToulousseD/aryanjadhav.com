@@ -24,4 +24,69 @@ next: museum-app
 
 ## Summary
 
-<PH>Body to come.</PH>
+<PH>Three or four sentences that stand on their own. Who the team is, why client clarifications were slow, what you studied, what you designed and what changed. A reviewer who reads only this should understand the project.</PH>
+
+## Context
+
+<PH>Two or three sentences on Enteledge's BIM work for overseas clients, and why the clarification handoff had never been studied or designed.</PH>
+
+<Figure caption="The working day of the India team against an example overseas client. Drag the slider or use the arrow keys to move through the day. With little or no overlap, a question asked during the India team's day is answered while they are offline, so the reply reaches them the next working day." wide draft>
+  <TimezoneDiagram />
+</Figure>
+
+## Method
+
+I ran a self-directed, user-centred study in three steps:
+
+- Walkthrough interviews with 5 team members, each talking me through their daily workflow.
+- Friction mapping of the clarification handoff between modellers and clients.
+- A review of the prototype with the same 5 participants, to check it addressed the friction points they had raised.
+
+<PH>Two sentences on why you chose walkthrough interviews, and how you recorded and analysed them.</PH>
+
+## Findings
+
+<Figure caption="The clarification handoff as it worked before the project, with the two main friction points marked." wide draft>
+  <FrictionMap
+    steps={[
+      { title: 'Modeller finds a gap', text: 'A missing drawing, an ambiguous scope item or a design conflict.' },
+      { title: 'Question goes to the client', text: 'PH: How questions were written and sent.' },
+      { title: 'Wait for a reply', friction: 'Often a full working day' },
+      { title: 'Client replies', text: 'PH: What a typical reply looked like.' },
+      { title: 'Answer is unclear', friction: 'Adds another cycle' },
+    ]}
+    loop="An unclear answer sends the modeller back to step 2, slowing delivery and causing rework."
+  />
+</Figure>
+
+<Findings items={[
+  'Questions about missing drawings, ambiguous scope items or design conflicts often waited a full working day for a client reply.',
+  'Unclear answers added further cycles, which slowed delivery and caused rework.',
+  'PH: A third finding from the interviews.',
+]} />
+
+<PullQuote text="PH: A short quote from a team member, used with their permission." source="PH: Role of the person quoted, not their name." />
+
+## Design
+
+The goal of the new handoff was a clear, complete answer from the client in a single cycle.
+
+<Figure caption="From wireframe to final prototype. Drag the handle or use the arrow keys to compare. The real screens will replace these drawings once Enteledge agrees to their publication." wide draft>
+  <CompareSlider />
+</Figure>
+
+<FeatureList items={[
+  { title: 'PH: First feature of the new handoff', text: 'PH: Two sentences on what it does and which friction point it answers.' },
+  { title: 'PH: Second feature', text: 'PH: Two sentences on what it does and which friction point it answers.' },
+  { title: 'PH: Third feature', text: 'PH: Two sentences on what it does and which friction point it answers.' },
+]} />
+
+## Evaluation
+
+I reviewed the prototype with the same 5 team members, to check it addressed the friction points they had raised. At the end of the internship, I handed the final prototype over to the company.
+
+<PH>What the review showed, and what you changed as a result.</PH>
+
+## Limitations and next steps
+
+<PH>The limits of a 5-person study inside one company, what you could not measure in the time, and how you would test whether the new handoff gets answers in one cycle.</PH>

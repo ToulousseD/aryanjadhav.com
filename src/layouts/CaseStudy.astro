@@ -1,0 +1,204 @@
+---
+/**
+ * Template for case studies and research pages: blue header band, sticky contents list
+ * (desktop), a reading column of at most 68 characters, wider figures, and a next link.
+ */
+import Base from './Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Toc from '../components/Toc.astro';
+import T from '../components/T.astro';
+import { render, getEntry } from 'astro:content';
+import { site, stripPH, isPlaceholder, projectHref, type Project } from '../lib/content';
+import { mdxComponents } from '../components/blocks';
+
+interface Props {
+  entry: Project;
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const next = (await getEntry(d.next as any)) as Project;
+const cs = site.caseStudy;
+const isResearch = entry.collection === 'research';
+const back = isResearch ? { label: cs.backLabelResearch, href: '/research/' } : { label: cs.backLabel, href: '/work/' };
+const description = isPlaceholder(d.summary) ? `${d.title}. ${d.kind}, ${d.dates}.` : stripPH(d.summary);
+---
+
+<Base title={d.title} description={description}>
+  <PageHeader
+    title={d.title}
+    eyebrow={`${d.kind} · ${d.dates}`}
+    intro={d.outcome}
+    back={back}
+    meta={d.meta}
+    figures={d.figures}
+    disclosure={d.disclosure}
+  />
+
+  {
+    'citation' in d && d.citation && (
+      <section class="citation band-accent" aria-label={cs.citationLabel}>
+        <div class="wrap cite-inner">
+          <p class="cite-label">{cs.citationLabel}</p>
+          <p class="cite-text">{d.citation}</p>
+          {d.paperUrl ? (
+            <a class="btn btn-primary" href={d.paperUrl} rel="noopener">
+              {cs.paperLinkLabel}
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7M9 7h8v8" />
+              </svg>
+            </a>
+          ) : (
+            <T as="p" text={cs.paperLinkMissing} />
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  <div class="wrap layout">
+    <aside class="side">
+      <Toc label={cs.tocLabel} headings={headings} />
+    </aside>
+    <article class="prose">
+      <Content components={mdxComponents} />
+    </article>
+  </div>
+
+  <nav class="wrap next" aria-label={cs.nextLabel}>
+    <a class="next-link thumb-play" href={projectHref(next)}>
+      <span class="next-label">{cs.nextLabel}</span>
+      <span class="next-title">
+        {next.data.title}
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </span>
+      <span class="meta-line">{next.data.kind} · {next.data.dates}</span>
+    </a>
+  </nav>
+</Base>
+
+<style>
+  .citation {
+    padding-block: var(--space-5);
+  }
+  .cite-inner {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+  .cite-label {
+    font-weight: 800;
+    font-size: var(--fs-small);
+    color: var(--accent-ink);
+  }
+  .cite-text {
+    max-width: 70ch;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .layout {
+    display: grid;
+    gap: var(--space-6);
+    padding-top: var(--space-8);
+  }
+  .side {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .layout {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      gap: var(--space-7);
+    }
+    .side {
+      display: block;
+    }
+  }
+
+  /* Reading column: 68ch for text, figures may go wider */
+  .prose {
+    counter-reset: fig;
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
+  }
+  .prose > :global(*) {
+    grid-column: 1;
+  }
+  .prose > :global(.fig.wide),
+  .prose > :global(.wide) {
+    grid-column: 1 / -1;
+  }
+  .prose :global(h2) {
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-4);
+    font-weight: 800;
+    scroll-margin-top: var(--space-5);
+  }
+  .prose > :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .prose :global(h3) {
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-2);
+  }
+  .prose > :global(p),
+  .prose > :global(ul:not([class])),
+  .prose > :global(ol) {
+    margin-bottom: var(--space-4);
+  }
+  .prose > :global(ul:not([class])),
+  .prose > :global(ol:not([class])) {
+    padding-left: 1.25em;
+  }
+  .prose > :global(ul li + li),
+  .prose > :global(ol li + li) {
+    margin-top: var(--space-2);
+  }
+
+  .next {
+    padding-top: var(--space-9);
+  }
+  .next-link {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    border-radius: var(--radius);
+    background: var(--main);
+    color: #fff;
+    text-decoration: none;
+    box-shadow: var(--shadow-md);
+  }
+  .next-link:hover {
+    color: #fff;
+    background: var(--main-deep);
+  }
+  .next-link:focus-visible {
+    outline-color: var(--main);
+  }
+  .next-label {
+    font-weight: 700;
+    color: var(--on-main-2);
+  }
+  .next-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--fs-h2);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .next-title svg {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .next-link:hover svg {
+    transform: translateX(6px);
+  }
+  .next-link .meta-line {
+    color: var(--on-main-2);
+  }
+</style>

@@ -1,0 +1,134 @@
+---
+/**
+ * Abstract app screen used as a draft illustration until real prototype screens can be shown.
+ * kind="wire": wireframe outlines. kind="final": the same layout in colour.
+ * It shows layout only, not the content of the real design.
+ */
+interface Props {
+  kind: 'wire' | 'final';
+}
+const { kind } = Astro.props;
+const list = [0, 1, 2, 3, 4];
+---
+
+<svg class:list={['screen', kind]} viewBox="0 0 800 500" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="500" class="bg" />
+  <rect x="0" y="0" width="800" height="56" class="top" />
+  <rect x="28" y="20" width="120" height="16" rx="8" class="top-text" />
+  <rect x="640" y="16" width="132" height="24" rx="12" class="top-chip" />
+  {/* sidebar list */}
+  <rect x="24" y="80" width="220" height="396" rx="12" class="panel" />
+  {
+    list.map((i) => (
+      <g>
+        <rect x="40" y={100 + i * 72} width="188" height="56" rx="8" class:list={['row', i === 1 && 'row-on']} />
+        <rect x="56" y={114 + i * 72} width={120 - (i % 3) * 18} height="10" rx="5" class="line-strong" />
+        <rect x="56" y={134 + i * 72} width="140" height="8" rx="4" class="line" />
+      </g>
+    ))
+  }
+  {/* main panel */}
+  <rect x="268" y="80" width="508" height="396" rx="12" class="panel" />
+  <rect x="292" y="104" width="260" height="18" rx="9" class="line-strong" />
+  <rect x="292" y="134" width="180" height="10" rx="5" class="line" />
+  <rect x="292" y="164" width="200" height="140" rx="8" class="media" />
+  <path d="M300 296l50-60 40 40 30-26 64 46" class="media-line" />
+  <rect x="512" y="164" width="240" height="10" rx="5" class="line" />
+  <rect x="512" y="186" width="220" height="10" rx="5" class="line" />
+  <rect x="512" y="208" width="232" height="10" rx="5" class="line" />
+  <rect x="512" y="230" width="150" height="10" rx="5" class="line" />
+  <rect x="512" y="262" width="110" height="36" rx="18" class="chip" />
+  <rect x="632" y="262" width="110" height="36" rx="18" class="chip chip-b" />
+  <rect x="292" y="328" width="460" height="64" rx="8" class="field" />
+  <rect x="308" y="346" width="240" height="10" rx="5" class="line" />
+  <rect x="308" y="366" width="180" height="10" rx="5" class="line" />
+  <rect x="600" y="412" width="152" height="40" rx="20" class="btn" />
+  <rect x="292" y="424" width="140" height="10" rx="5" class="line" />
+</svg>
+
+<style>
+  .screen {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  /* Wireframe: outlines only */
+  .wire .bg {
+    fill: #fff;
+  }
+  .wire .top {
+    fill: #fff;
+    stroke: var(--ink2);
+    stroke-width: 2;
+  }
+  .wire :is(.panel, .row, .media, .field, .chip, .btn, .top-chip) {
+    fill: none;
+    stroke: var(--ink2);
+    stroke-width: 2;
+    stroke-dasharray: 6 5;
+  }
+  .wire :is(.line, .line-strong, .top-text) {
+    fill: oklch(45.9% 0.06 256.7 / 0.35);
+  }
+  .wire .media-line {
+    fill: none;
+    stroke: var(--ink2);
+    stroke-width: 2;
+  }
+  /* Final: same layout in colour */
+  .final .bg {
+    fill: var(--light);
+  }
+  .final .top {
+    fill: var(--main);
+  }
+  .final .top-text {
+    fill: #fff;
+  }
+  .final .top-chip {
+    fill: oklch(100% 0 0 / 0.2);
+  }
+  .final .panel {
+    fill: var(--surface);
+    stroke: oklch(23.3% 0.051 255.5 / 0.14);
+    stroke-width: 1.5;
+  }
+  .final .row {
+    fill: #fff;
+    stroke: oklch(23.3% 0.051 255.5 / 0.14);
+  }
+  .final .row-on {
+    fill: var(--tint);
+    stroke: var(--main);
+    stroke-width: 2;
+  }
+  .final .line {
+    fill: oklch(45.9% 0.06 256.7 / 0.45);
+  }
+  .final .line-strong {
+    fill: var(--dark);
+  }
+  .final .media {
+    fill: var(--tint);
+  }
+  .final .media-line {
+    fill: none;
+    stroke: var(--main);
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+  .final .chip {
+    fill: var(--accent-band);
+  }
+  .final .chip-b {
+    fill: var(--tint);
+  }
+  .final .field {
+    fill: #fff;
+    stroke: var(--main);
+    stroke-width: 2;
+  }
+  .final .btn {
+    fill: var(--accent);
+  }
+</style>

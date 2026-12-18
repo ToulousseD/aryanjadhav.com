@@ -1,0 +1,86 @@
+---
+/**
+ * The control-by-timing framework as a table: kinds of control (rows) crossed with timing (columns).
+ */
+import T from '../T.astro';
+interface Props {
+  caption?: string;
+  corner?: string;
+  rows: { title: string; text?: string }[];
+  cols: string[];
+  cells?: string[][];
+}
+const { caption, corner = 'Kind of control', rows, cols, cells = [] } = Astro.props;
+---
+
+<div class="fw-scroll" tabindex="0" role="region" aria-label={caption ?? corner}>
+  <table class="fw">
+    {caption && <caption class="sr-only">{caption}</caption>}
+    <thead>
+      <tr>
+        <th scope="col">{corner}</th>
+        {cols.map((c) => <th scope="col"><T text={c} /></th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((r, i) => (
+          <tr>
+            <th scope="row">
+              <T text={r.title} />
+              {r.text && <T as="span" class="row-text" text={r.text} />}
+            </th>
+            {cols.map((_, j) => (
+              <td>
+                <T text={cells[i]?.[j] ?? 'PH: Cell'} />
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .fw-scroll {
+    overflow-x: auto;
+    border-radius: var(--radius-inner);
+  }
+  .fw {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: separate;
+    border-spacing: 6px;
+    font-size: var(--fs-small);
+  }
+  th,
+  td {
+    padding: 0.7rem 0.8rem;
+    border-radius: var(--radius-inner);
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.4;
+  }
+  thead th {
+    background: var(--main);
+    color: #fff;
+    font-weight: 800;
+  }
+  thead th :global([data-placeholder]) {
+    color: var(--on-main-ph);
+  }
+  tbody th {
+    background: var(--accent-band);
+    font-weight: 800;
+    width: 26%;
+  }
+  .row-text {
+    display: block;
+    margin-top: 0.2rem;
+    font-weight: 400;
+  }
+  td {
+    background: var(--tint);
+  }
+</style>

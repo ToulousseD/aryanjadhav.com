@@ -1,0 +1,49 @@
+---
+/** Bulleted findings, set larger than body text. Items starting with "PH: " render as placeholders. */
+import T from '../T.astro';
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="findings">
+  {
+    items.map((item) => (
+      <li>
+        <T text={item} />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .findings {
+    list-style: none;
+    padding: 0;
+    margin-block: var(--space-5);
+    display: grid;
+    gap: var(--space-3);
+  }
+  li {
+    position: relative;
+    padding: var(--space-4) var(--space-5) var(--space-4) 3.25rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  li::before {
+    content: '';
+    position: absolute;
+    left: 1.25rem;
+    top: 1.45rem;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-band);
+  }
+</style>

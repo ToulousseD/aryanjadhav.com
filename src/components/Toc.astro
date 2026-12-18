@@ -1,0 +1,136 @@
+---
+/**
+ * Sticky "On this page" list (desktop only). A highlight glides to the section being read.
+ */
+interface Props {
+  label: string;
+  headings: { depth: number; slug: string; text: string }[];
+}
+const { label, headings } = Astro.props;
+const items = headings.filter((h) => h.depth === 2);
+---
+
+<nav class="toc" aria-label={label}>
+  <p class="toc-label">{label}</p>
+  <div class="toc-track">
+    <span class="toc-marker" aria-hidden="true"></span>
+    <ol>
+      {
+        items.map((h) => (
+          <li>
+            <a href={`#${h.slug}`} data-toc-link={h.slug}>
+              {h.text}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</nav>
+
+<script>
+  function initToc() {
+    const toc = document.querySelector<HTMLElement>('.toc');
+    if (!toc) return;
+    const marker = toc.querySelector<HTMLElement>('.toc-marker')!;
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+    const sections = links
+      .map((a) => document.getElementById(a.dataset.tocLink!))
+      .filter((el): el is HTMLElement => !!el);
+    if (!sections.length) return;
+
+    let active = -1;
+    const setActive = (i: number) => {
+      if (i === active) return;
+      active = i;
+      links.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+      const a = links[i];
+      marker.style.transform = `translateY(${a.offsetTop}px) scaleY(${a.offsetHeight / 100})`;
+      marker.style.opacity = '1';
+    };
+
+    const update = () => {
+      const line = window.innerHeight * 0.3;
+      let i = 0;
+      sections.forEach((s, j) => {
+        if (s.getBoundingClientRect().top <= line) i = j;
+      });
+      setActive(i);
+    };
+    let ticking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          update();
+          ticking = false;
+        });
+      },
+      { passive: true },
+    );
+    window.addEventListener('resize', () => {
+      active = -1;
+      update();
+    });
+    update();
+  }
+  initToc();
+</script>
+
+<style>
+  .toc {
+    position: sticky;
+    top: var(--space-6);
+    align-self: start;
+  }
+  .toc-label {
+    font-size: var(--fs-small);
+    font-weight: 800;
+    color: var(--ink2);
+    margin-bottom: var(--space-2);
+  }
+  .toc-track {
+    position: relative;
+  }
+  .toc-marker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100px;
+    border-radius: var(--radius-inner);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    transform-origin: top left;
+    opacity: 0;
+    transition:
+      transform var(--dur-2) var(--ease-out),
+      opacity var(--dur-1) ease;
+  }
+  ol {
+    position: relative;
+    list-style: none;
+    padding: 0;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: var(--target);
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-inner);
+    color: var(--ink2);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--main);
+    text-decoration: underline;
+  }
+  a[aria-current] {
+    color: var(--main);
+  }
+</style>

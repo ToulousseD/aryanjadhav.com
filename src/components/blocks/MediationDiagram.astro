@@ -1,0 +1,132 @@
+---
+/**
+ * Moderated mediation path diagram (PROCESS Model 7: the moderator acts on path a).
+ * Wide screens: boxes and arrows. Narrow screens: the same model as a list.
+ * The list is always available to screen readers.
+ */
+import T from '../T.astro';
+interface Props {
+  x?: string;
+  m?: string;
+  y?: string;
+  w?: string;
+  direct?: string;
+  pathA?: string;
+  pathB?: string;
+  moderates?: string;
+  description?: string[];
+}
+const {
+  x = 'Perceived need support',
+  m = 'Cognitive effort',
+  y = 'Decision confidence',
+  w = 'Impulsivity',
+  direct = 'Direct path: β = .30, p < .001',
+  pathA = 'a',
+  pathB = 'b',
+  moderates = 'Moderates path a',
+  description = [
+    'Predictor: perceived need support.',
+    'Mediator: cognitive effort.',
+    'Moderator: impulsivity, acting on the path from perceived need support to cognitive effort.',
+    'Outcome: decision confidence.',
+    'Perceived need support predicted decision confidence directly (β = .30, p < .001).',
+  ],
+} = Astro.props;
+---
+
+<div class="med">
+  <div class="diagram" aria-hidden="true">
+    <svg viewBox="0 0 100 50" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <marker id="med-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="currentColor"></path>
+        </marker>
+      </defs>
+      <g stroke="currentColor" stroke-width="0.6" fill="none" marker-end="url(#med-arrow)">
+        <path d="M22 35L41 15"></path>
+        <path d="M59 15L78 35"></path>
+        <path d="M30 41.5H70" class="direct"></path>
+        <path d="M23 13L30.5 24" class="mod"></path>
+      </g>
+    </svg>
+    <span class="box bx">{x}</span>
+    <span class="box bm">{m}</span>
+    <span class="box by">{y}</span>
+    <span class="box bw">{w}</span>
+    <span class="lbl la">{pathA}</span>
+    <span class="lbl lb">{pathB}</span>
+    <span class="lbl lmod">{moderates}</span>
+    <span class="lbl ldir figure-num">{direct}</span>
+  </div>
+  <ul class="desc">
+    {description.map((d) => <li><T text={d} /></li>)}
+  </ul>
+</div>
+
+<style>
+  .diagram {
+    display: none;
+  }
+  .desc {
+    padding-left: 1.2em;
+    display: grid;
+    gap: var(--space-1);
+  }
+  @media (min-width: 40rem) {
+    .diagram {
+      display: block;
+      position: relative;
+      aspect-ratio: 2 / 1;
+      color: var(--main);
+      font-size: clamp(0.875rem, 0.7rem + 0.4vw, 1rem);
+    }
+    .diagram svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .desc {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+  }
+  .box {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 26%;
+    min-height: 18%;
+    padding: 0.4rem 0.6rem;
+    border-radius: var(--radius-inner);
+    background: #fff;
+    border: 2px solid var(--main);
+    color: var(--dark);
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.2;
+    transform: translate(-50%, -50%);
+  }
+  .bx { left: 14%; top: 83%; }
+  .bm { left: 50%; top: 18%; background: var(--tint); }
+  .by { left: 86%; top: 83%; background: var(--main); color: #fff; }
+  .bw { left: 14%; top: 18%; border-style: dashed; background: var(--accent-band); border-color: var(--accent-ink); }
+  .lbl {
+    position: absolute;
+    font-weight: 800;
+    color: var(--main);
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+  }
+  .la { left: 27%; top: 48%; }
+  .lb { left: 73%; top: 48%; }
+  .lmod { left: 14%; top: 37%; font-size: 0.875rem; color: var(--accent-ink); }
+  .ldir { left: 50%; top: 92%; }
+  .mod {
+    stroke-dasharray: 1.4 1.2;
+  }
+</style>
