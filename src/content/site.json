@@ -328,25 +328,38 @@
   "cv": {
     "title": "CV",
     "description": "Aryan Jadhav's CV.",
-    "heading": "CV",
-    "intro": "B.Tech in Computer Science, LNMIIT Jaipur. Graduating May 2027.",
+    "heading": "Aryan Manoj Jadhav",
+    "intro": "",
     "downloadLabel": "Download CV (PDF)",
     "pdfMissing": "PH: PDF download, once the version without phone and address is ready.",
     "sections": [
       {
-        "heading": "Research interests",
-        "text": "Human-computer interaction, digital nudging and choice architecture, behavioural research methods, human-centred and explainable AI."
+        "heading": "Research Interests",
+        "text": "Human-Computer Interaction, Digital Nudging & Choice Architecture, Behavioral Research Methods, Human-Centered & Explainable AI"
       },
       {
         "heading": "Education",
         "entries": [
           {
-            "title": "B.Tech in Computer Science and Engineering",
-            "org": "The LNM Institute of Information Technology (LNMIIT), Jaipur, India",
-            "dates": "Aug 2023 – May 2027 (expected)",
-            "bullets": [
-              "Relevant coursework: Design and Implementation of Human-Computer Interfaces (NPTEL); Psychology, Technology and Society; Probability and Statistics; Data Science; Software Engineering; Artificial Intelligence; Responsible and Safe AI Systems (NPTEL)."
+            "title": "The LNM Institute of Information Technology (LNMIIT), Jaipur, India",
+            "dates": "Aug 2023 – May 2027 (Expected)",
+            "org": "B.Tech in Computer Science and Engineering",
+            "orgRight": "CGPA: 6.88/10 (through Semester 6)",
+            "lines": [
+              "Relevant Coursework: Design and Implementation of Human-Computer Interfaces (NPTEL); Psychology, Technology and Society; Probability and Statistics; Data Science; Software Engineering; Artificial Intelligence; Responsible and Safe AI Systems (NPTEL)"
             ]
+          },
+          {
+            "title": "Springdale Jr. College, Aurangabad, India, Class XI and XII (State Board, PCM), Class XII: 77.83%",
+            "dates": "2021 – May 2023"
+          },
+          {
+            "title": "Adarsh Jr. College, Ahmednagar, India, Class XI (State Board, PCB)",
+            "dates": "2020 – 2021"
+          },
+          {
+            "title": "Nath Valley School, Aurangabad, India, Class X (CBSE): 92.4%",
+            "dates": "Jun 2010 – May 2020"
           }
         ]
       },
@@ -354,53 +367,53 @@
         "heading": "Experience",
         "entries": [
           {
-            "title": "Intern, UX research and workflow engineering",
+            "title": "Intern, UX Research & Workflow Engineering",
+            "dates": "May 2026 – Jul 2026",
             "org": "Enteledge Private Limited, Aurangabad, India",
-            "dates": "May – Jul 2026",
+            "lines": ["Project: Improving Asynchronous Client Communication in Distributed BIM Projects"],
             "link": {
               "label": "Case study",
               "href": "/work/bim-handoff/"
             },
             "bullets": [
-              "Project: Relay: one question, two time zones.",
-              "Ran a self-directed, user-centred study of how India-based Building Information Modelling (BIM) teams communicate with overseas clients who have little or no overlap in working hours, a handoff process that had never been formally studied or designed.",
-              "Interviewed 5 team members as they walked through their daily workflow, and mapped friction points in the clarification handoff between modellers and clients, where questions about missing drawings, ambiguous scope items or design conflicts often waited a full working day for a reply, and unclear answers added further cycles.",
-              "Designed a Figma prototype of a new clarification handoff, aimed at getting clear, complete answers from clients in a single cycle, reviewed it with the same 5 participants, and handed the final prototype over to the company."
+              "Conducted a self-directed, user-centered study of how India-based Building Information Modeling (BIM) teams communicate with overseas clients who have little or no overlap in working hours, a handoff process that had never been formally studied or designed",
+              "Interviewed 5 team members as they walked through their daily workflow, and mapped friction points in the clarification handoff between modelers and clients, where questions about missing drawings, ambiguous scope items or design conflicts often waited a full working day for a reply, and unclear answers added further cycles, slowing delivery and causing rework",
+              "Designed a Figma prototype of a new clarification handoff, aimed at getting clear, complete answers from clients in a single cycle, and reviewed it with the same 5 participants to check it addressed the friction points they had raised, then handed the final prototype over to the company at the end of the internship"
             ]
           }
         ]
       },
       {
-        "heading": "Research experience",
+        "heading": "Research Experience",
         "entries": [
           {
-            "title": "Digital nudging and user behaviour",
+            "title": "Digital Nudging & User Behavior",
+            "dates": "Aug 2025 – Present",
             "org": "Under Dr. Rajbala Singh, LNMIIT",
-            "dates": "Aug 2025 – present",
             "link": {
               "label": "Study page",
               "href": "/research/nudging-scale/"
             },
             "bullets": [
-              "Investigating how digital nudges grounded in Self-Determination Theory affect users' cognitive effort and decision confidence.",
-              "Developed the Perceived Digital Nudging Scale (PDNS), a scenario-based instrument classifying nudges by SDT needs and compliance principles. CFA supported a 4-factor, 18-item structure (CFI = .98, RMSEA = .02), cross-validated on split halves.",
-              "Collected 318 responses (N = 286 after attention checks). Outcome scales showed good reliability (α = .79 to .85).",
-              "Tested a moderated mediation model (PROCESS Model 7, 5,000 bootstraps) with cognitive effort as mediator and impulsivity as moderator. Perceived need support predicted decision confidence directly (β = .30, p < .001)."
+              "Investigating how digital nudges grounded in Self-Determination Theory affect users’ cognitive effort and decision confidence",
+              "Developed the Perceived Digital Nudging Scale (PDNS), a scenario-based instrument classifying nudges by SDT needs and compliance principles. CFA supported a 4-factor, 18-item structure (CFI = .98, RMSEA = .02), cross-validated on split halves",
+              "Collected 318 responses via Google Forms (N = 286 after attention checks), and outcome scales showed good reliability (α = .79 to .85)",
+              "Tested a moderated mediation model (PROCESS Model 7, 5,000 bootstraps) with cognitive effort as mediator and impulsivity as moderator. Perceived need support predicted decision confidence directly (β = .30, p < .001)"
             ]
           },
           {
-            "title": "Explainable AI-based threat modelling for cyber-physical systems",
+            "title": "Explainable AI-Based Threat Modeling for Cyber-Physical Systems",
+            "dates": "Jan 2026 – May 2026",
             "org": "Under Dr. Ashish Kumar Dwivedi, LNMIIT",
-            "dates": "Jan – May 2026",
             "link": {
               "label": "Project summary",
               "href": "/research/#xai-threat-modeling"
             },
             "bullets": [
-              "Applied STRIDE threat modelling to the SWaT industrial control dataset (1.4M+ samples, 36 attack scenarios).",
-              "Built an LSTM autoencoder with attention for unsupervised anomaly detection, reaching 96% accuracy, 86% recall and an AUC of 0.997.",
-              "Produced STRIDE-linked threat explanations that analysts can interpret, using feature-level reconstruction error and sensor-type rule matching.",
-              "Tested robustness against PGD adversarial attacks and hardened the model with weighted adversarial training (0.8/0.2 loss)."
+              "Applied STRIDE threat modeling to the SWaT industrial control dataset (1.4M+ samples, 36 attack scenarios)",
+              "Built an LSTM Autoencoder with Attention for unsupervised anomaly detection, reaching 96% accuracy, 86% recall and an AUC of 0.997",
+              "Produced STRIDE-linked threat explanations that analysts can interpret, using feature-level reconstruction error and sensor-type rule matching",
+              "Tested robustness against PGD adversarial attacks and hardened the model with weighted adversarial training (0.8/0.2 loss)"
             ]
           }
         ]
@@ -409,17 +422,17 @@
         "heading": "Publications",
         "entries": [
           {
-            "title": "A. M. Jadhav, \"Trust Calibration and User Control in AI-Assisted Interfaces: Literature Review and Framework,\" IJFMR, vol. 8, no. 6, 2026.",
-            "org": "",
-            "dates": "Oct – Nov 2026",
+            "title": "A. M. Jadhav, “Trust Calibration and User Control in AI-Assisted Interfaces: Literature Review and Framework,” IJFMR, vol. 8, no. 6.",
+            "dates": "Oct 2026 – Nov 2026",
             "link": {
               "label": "Paper page",
               "href": "/research/trust-calibration/"
             },
             "bullets": [
-              "Integrative literature review of 50 sources on trust in automation, interface cues, user control, LLMs and AI oversight regulation, coding each empirical result by whether it affects over-reliance, under-reliance or both.",
-              "Found that cues making an output easier to verify reduce over-reliance, while authority cues such as fluent explanations raise reliance whether or not the output is correct.",
-              "Proposed a framework of three kinds of control (user-held, designer-fixed, system-moved) crossed with timing, a governance frame (EU AI Act Article 14) and seven evidence-graded propositions, plus a six-study research agenda."
+              "Conducted an integrative literature review of 50 sources on trust in automation, interface cues, user control, LLMs and AI oversight regulation, coding each empirical result by whether it affects over-reliance, under-reliance or both",
+              "Found that cues making an output easier to verify reduce over-reliance, while authority cues such as fluent explanations raise reliance whether or not the output is correct",
+              "Identified a research gap: no user-held control design has been tested against both error types, including with LLMs",
+              "Proposed a framework of seven components, three kinds of control (user-held, designer-fixed, system-moved) crossed with timing, a governance frame (EU AI Act Article 14) and seven evidence-graded propositions, plus a six-study research agenda"
             ]
           }
         ]
@@ -428,55 +441,52 @@
         "heading": "Projects",
         "entries": [
           {
-            "title": "A museum app that answers before you ask (Google UX Design Certificate capstone)",
-            "org": "",
-            "dates": "Aug – Sep 2026",
+            "title": "Public Museum App, Google UX Design Certificate Capstone",
+            "dates": "Aug 2026 – Sep 2026",
             "link": {
               "label": "Case study",
               "href": "/work/museum-app/"
             },
             "bullets": [
-              "Designed an exhibition-booking mobile app for a fictional public museum end to end, from concept to an interactive high-fidelity prototype in Figma.",
-              "Built personas, empathy maps and journey maps from simulated interviews with AI-generated personas, and ran simulated usability tests with the same personas.",
-              "Designed a booking flow that needs no account, shows access details with the date staff last verified them, and offers an alternative at dead ends such as a sold-out slot or an out-of-service lift."
+              "Designed an exhibition-booking mobile app for a fictional public museum end to end, from concept to an interactive high-fidelity prototype in Figma",
+              "Built personas, empathy maps and user journey maps from simulated interviews with AI-generated personas to define pain points for families and visitors with access needs",
+              "Created wireframes and low-fidelity prototypes, ran simulated usability tests with the AI personas and iterated to high-fidelity mockups",
+              "Designed a booking flow that needs no account, shows access details with the date staff last verified them, and offers an alternative at dead ends such as a sold-out slot or an out-of-service lift"
             ]
           },
           {
-            "title": "Maintell: a warning before machines break (course project, team of 4)",
-            "org": "",
-            "dates": "Aug – Dec 2025",
+            "title": "Predictive Maintenance System (course project, team of 4)",
+            "dates": "Aug 2025 – Dec 2025",
             "link": {
               "label": "Case study",
               "href": "/work/predictive-maintenance/"
             },
             "bullets": [
-              "As a team, built a full-stack ML platform (Next.js, TypeScript, Express, Flask) that uses XGBoost on AI4I 2020 data to forecast five failure modes with feature-level attributions, plus role-based dashboards, automated alerts and CSV exports.",
-              "Individually designed the UI and UX in Figma, built the real-time dashboard frontend and led system architecture."
+              "As a team, built a full-stack ML platform (Next.js, TypeScript, Express, Flask) that uses XGBoost on AI4I 2020 data to forecast five failure modes with feature-level attributions, plus role-based dashboards, automated alerts and CSV exports",
+              "Individually designed the UI/UX in Figma, built the real-time dashboard frontend and led system architecture"
             ]
           },
           {
-            "title": "IndiVision-Festival: cultural vision dataset and ViT ablation (course project, team of 5)",
-            "org": "",
-            "dates": "Jan – May 2026",
+            "title": "IndiVision-Festival: Cultural Vision Dataset & ViT Ablation (course project, team of 5)",
+            "dates": "Jan 2026 – May 2026",
             "bullets": [
-              "Co-built a 2,500-image Indian festival dataset to address Western-centric bias in vision benchmarks.",
-              "With one teammate, ran an ablation across all 144 attention heads of a fine-tuned ViT-Base (87.8% accuracy), finding that only 7.6% were high-importance, all in the early layers."
+              "Co-built a 2,500-image Indian festival dataset to address Western-centric bias in vision benchmarks",
+              "With one teammate, ran an ablation across all 144 attention heads of a fine-tuned ViT-Base (87.8% accuracy), finding that only 7.6% were high-importance, all in the early layers"
             ]
           },
           {
-            "title": "Fake news detector (course project, team of 4)",
-            "org": "",
-            "dates": "Jan – May 2025",
+            "title": "Fake News Detector (course project, team of 4)",
+            "dates": "Jan 2025 – May 2025",
             "bullets": [
-              "Built a full-stack web app combining OWL ontology reasoning with ML classification. Designed the ontology in Protégé using OWL and RDFS, and contributed to data preprocessing, model training, backend and frontend."
+              "Built a full-stack web app combining OWL ontology reasoning with ML classification. Designed the ontology in Protégé using OWL and RDFS and contributed to data preprocessing, model training, backend and frontend"
             ]
           },
           {
-            "title": "Techno-economic analysis of India's National Green Hydrogen Mission",
+            "title": "Techno-Economic Analysis of India’s National Green Hydrogen Mission",
+            "dates": "Jan 2026 – May 2026",
             "org": "Under Dr. Somnath Biswas, LNMIIT",
-            "dates": "Jan – May 2026",
             "bullets": [
-              "Ran a sensitivity analysis of the Mission's $1/kg target, modelling the levelised cost of hydrogen (LCOH) across 32 parameter combinations using IEA/IRENA methodology."
+              "Conducted a sensitivity analysis of the Mission’s $1/kg target, modeling the levelized cost of hydrogen (LCOH) across 32 parameter combinations using IEA/IRENA methodology"
             ]
           }
         ]
@@ -485,57 +495,90 @@
         "heading": "Certifications",
         "entries": [
           {
-            "title": "Design and Implementation of Human-Computer Interfaces",
-            "org": "IIT Guwahati, NPTEL. Elite + Silver, top 5% nationally (80/100)",
-            "dates": "Jul – Oct 2026"
-          },
-          {
-            "title": "Responsible and Safe AI Systems",
-            "org": "IIIT Hyderabad, NPTEL. Elite + Silver, top 5% nationally (79/100)",
-            "dates": "Jul – Oct 2026"
-          },
-          {
-            "title": "Google UX Design Professional Certificate",
-            "org": "Coursera. Eight courses: UX research, wireframing, low- and high-fidelity prototyping in Figma, usability testing, responsive web UI design",
-            "dates": "Sep 2026"
-          },
-          {
             "title": "Foundations and Theories of Human-Machine Communication",
+            "dates": "Nov 2026",
             "org": "Sage Publications, Coursera",
-            "dates": "Nov 2026"
+            "lines": ["Credential ID: 3ESDSD94D3LU"]
           },
           {
             "title": "Human-Centered AI",
+            "dates": "Nov 2026",
             "org": "Google Cloud, Coursera",
-            "dates": "Nov 2026"
+            "lines": ["Credential ID: SUBDFSZE6DXB"]
           },
           {
-            "title": "BlockBase 2025, Web3 and DeFi workshop",
-            "org": "Finance and Economics Club, IIT Guwahati",
-            "dates": "Apr 2025"
+            "title": "Design & Implementation of Human-Computer Interfaces",
+            "dates": "Jul 2026 – Oct 2026",
+            "org": "IIT Guwahati, NPTEL",
+            "lines": ["Elite + Silver, Top 5% nationally (80/100)"]
+          },
+          {
+            "title": "Responsible and Safe AI Systems",
+            "dates": "Jul 2026 – Oct 2026",
+            "org": "IIIT Hyderabad, NPTEL",
+            "lines": ["Elite + Silver, Top 5% nationally (79/100)"]
+          },
+          {
+            "title": "Google UX Design Professional Certificate",
+            "dates": "Sep 2026",
+            "org": "Coursera",
+            "lines": [
+              "Eight courses: UX research, wireframing, low- and high-fidelity prototyping in Figma, usability testing, responsive web UI design",
+              {
+                "text": "Credential ID: K2O5TZH79NKF",
+                "href": "https://coursera.org/verify/professional-cert/K2O5TZH79NKF"
+              }
+            ]
+          },
+          {
+            "title": "BlockBase 2025 (Web3 and DeFi workshop)",
+            "dates": "Apr 2025",
+            "org": "Finance & Economics Club, IIT Guwahati"
           }
         ]
       },
       {
         "heading": "Skills",
         "list": [
-          "HCI and UX design: Figma, user research, usability testing, wireframing, low- and high-fidelity prototyping, UI design",
-          "Research methods: psychometric scale development, behavioural study design, SPSS, R",
+          "HCI & UX Design: Figma, User Research, Usability Testing, Wireframing, Low- & High-Fidelity Prototyping, UI Design",
+          "Research Methods: Psychometric Scale Development, Behavioral Study Design, SPSS, R",
           "Programming: Python, Java, C, JavaScript",
-          "ML and deep learning: PyTorch, Keras, scikit-learn, Hugging Face, Transformers, ViT, LSTM autoencoders, XGBoost",
-          "Computer vision: semantic segmentation, OpenCV, attention mechanisms",
-          "Web and databases: React, Flask, HTML, CSS, REST APIs, MySQL, MongoDB",
-          "Tools: Git, OWL ontology, Stable Diffusion, LoRA",
+          "ML & Deep Learning: PyTorch, Keras, Scikit-learn, Hugging Face, Transformers, ViT, LSTM Autoencoders, XGBoost",
+          "Computer Vision: Semantic Segmentation, OpenCV, Attention Mechanisms",
+          "Web & Databases: React, Flask, HTML, CSS, REST APIs, MySQL, MongoDB",
+          "Tools: Git, OWL Ontology, Stable Diffusion, LoRA",
           "Languages: English, Hindi, Marathi"
         ]
       },
       {
-        "heading": "Leadership",
+        "heading": "Achievements & Leadership",
         "list": [
-          "Content creator, TEDxLNMIIT (2024, 2025): wrote event content and emails, and worked with speakers to refine their scripts, as one of 6 content writers in 2024 and 5 in 2025, in a core team of about 40.",
-          "Head organiser, Ganesh Chaturthi, LNMIIT (2025): led a 50-member team to run a 3-day festival with about 1,000 attendees across all events.",
-          "Member, Media Cell and Literary Committee, LNMIIT (2023 – 2025)."
+          "Secured 96.87 percentile in JEE Main 2023 (AIR 36,025)",
+          "Content Creator, TEDxLNMIIT (2024, 2025): wrote event content and emails, and worked with speakers to refine their scripts, as one of 6 content writers in 2024 and 5 in 2025, in a core team of about 40",
+          "Head Organizer, Ganesh Chaturthi, LNMIIT (2025): managed a 50-member team to run a 3-day festival, from the idol installation and dhol-tasha processions to games, prayers and the gulal celebration, funded by the college and student contributions, with about 1,000 attendees across all events",
+          "Member, Media Cell & Literary Committee, LNMIIT (2023 – 2025)"
         ]
+      }
+    ],
+    "contact": [
+      {
+        "text": "Aurangabad, Maharashtra, India"
+      },
+      {
+        "text": "+91 9271119999",
+        "href": "tel:+919271119999"
+      },
+      {
+        "text": "aryanjadhav090304@gmail.com",
+        "href": "mailto:aryanjadhav090304@gmail.com"
+      },
+      {
+        "text": "github.com/ToulousseD",
+        "href": "https://github.com/ToulousseD"
+      },
+      {
+        "text": "linkedin.com/in/aryanmjadhav",
+        "href": "https://linkedin.com/in/aryanmjadhav"
       }
     ]
   },

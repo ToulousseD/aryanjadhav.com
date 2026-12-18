@@ -6,22 +6,39 @@ import { site } from '../lib/content';
 
 const cv = site.cv;
 const pdf = site.settings.cvPdf;
+type Line = string | { text: string; href?: string };
 type Entry = {
   title: string;
   org?: string;
+  orgRight?: string;
   dates?: string;
+  lines?: Line[];
   bullets?: string[];
   link?: { label: string; href: string };
 };
 type Section = { heading: string; text?: string; entries?: Entry[]; list?: string[] };
 const sections = cv.sections as Section[];
+const contact = (cv as { contact?: { text: string; href?: string }[] }).contact ?? [];
+const asLine = (l: Line) => (typeof l === 'string' ? { text: l, href: undefined } : l);
+// "Label: rest" -> bold label, as in the PDF
+const split = (t: string) => {
+  const i = t.indexOf(': ');
+  return i > 0 && i < 60 ? [t.slice(0, i + 1), t.slice(i + 1)] : ['', t];
+};
 ---
 
 <Base title={cv.title} description={cv.description}>
   <PageHeader title={cv.heading} intro={cv.intro} compact doodle="books" tone="lilac">
+    {contact.length > 0 && (
+      <ul class="contact">
+        {contact.map((c) => (
+          <li>{c.href ? <a href={c.href}>{c.text}</a> : c.text}</li>
+        ))}
+      </ul>
+    )}
     <div class="download">
       {pdf ? (
-        <a class="btn btn-primary" href={pdf} download>
+        <a class="btn btn-primary" href={pdf} download="Aryan_Jadhav_CV.pdf">
           <svg
             viewBox="0 0 24 24"
             aria-hidden="true"
@@ -55,7 +72,15 @@ const sections = cv.sections as Section[];
                     <h3>{e.title}</h3>
                     {e.dates && <p class="dates">{e.dates}</p>}
                   </div>
-                  {e.org && <p class="org">{e.org}</p>}
+                  {(e.org || e.orgRight) && (
+                    <div class="entry-sub">
+                      {e.org && <p class="org">{e.org}</p>}
+                      {e.orgRight && <p class="org-right">{e.orgRight}</p>}
+                    </div>
+                  )}
+                  {e.lines?.map(asLine).map((l) => (
+                    <p class="line">{l.href ? <a href={l.href}>{l.text}</a> : l.text}</p>
+                  ))}
                   {e.bullets && (
                     <ul class="bullets">
                       {e.bullets.map((b) => (
@@ -74,9 +99,15 @@ const sections = cv.sections as Section[];
           )}
           {s.list && (
             <ul class="bullets">
-              {s.list.map((b) => (
-                <li>{b}</li>
-              ))}
+              {s.list.map((b) => {
+                const [label, rest] = split(b);
+                return (
+                  <li>
+                    {label && <strong>{label}</strong>}
+                    {rest}
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>
@@ -86,8 +117,36 @@ const sections = cv.sections as Section[];
 </Base>
 
 <style>
+  .contact {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) 0;
+    color: var(--ink2);
+    font-weight: 600;
+  }
+  .contact li:not(:last-child)::after {
+    content: '|';
+    margin-inline: 0.6em;
+    color: var(--ink2);
+  }
   .download {
     margin-top: var(--space-5);
+  }
+  .entry-sub {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-5);
+  }
+  .org-right {
+    color: var(--ink2);
+    font-weight: 700;
+  }
+  .line {
+    margin-top: var(--space-1);
   }
   .cv {
     padding-top: var(--space-7);
@@ -118,10 +177,15 @@ const sections = cv.sections as Section[];
     gap: var(--space-6);
   }
   .entry-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    display: grid;
     gap: var(--space-1) var(--space-5);
+  }
+  @media (min-width: 40rem) {
+    /* Title wraps; dates keep their own column on the right */
+    .entry-head {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+    }
   }
   h3 {
     font-size: 1.125rem;
