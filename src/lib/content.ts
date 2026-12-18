@@ -47,12 +47,16 @@ export function getPhoto(file: string | undefined) {
   return hit.default;
 }
 
-const covers = import.meta.glob<{ default: ImageMetadata }>('/src/assets/work/*.{jpg,jpeg,png,webp,avif}', {
-  eager: true,
-});
-export function getCover(file: string | undefined) {
+/** Case study images in src/assets/figures, looked up by "project/file.png" from content. */
+const figures = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/figures/**/*.{jpg,jpeg,png,webp,avif}',
+  {
+    eager: true,
+  },
+);
+export function getFigure(file: string | undefined) {
   if (!file) return undefined;
-  const hit = covers[`/src/assets/work/${file}`];
-  if (!hit) throw new Error(`Cover "${file}" not found in src/assets/work`);
+  const hit = figures[`/src/assets/figures/${file}`];
+  if (!hit) throw new Error(`Figure "${file}" not found in src/assets/figures`);
   return hit.default;
 }

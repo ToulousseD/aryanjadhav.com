@@ -1,15 +1,13 @@
 ---
 /**
- * A project card: big pastel image on top with a status badge, then tag chips, title,
- * one line and up to two results. The whole card is clickable (stretched link on the title);
+ * A project card: big pastel drawing on top with a status badge, then tags, title,
+ * one line and one result. The whole card is clickable (stretched link on the title);
  * hovering or focusing it lifts the card and plays the drawing's animation.
- * If the project has a cover image, it replaces the drawing.
- * size="wide" puts the image beside the text from tablet width up.
+ * size="wide" puts the drawing beside the text from tablet width up.
  */
-import { Picture } from 'astro:assets';
 import Thumb from './Thumb.astro';
 import T from './T.astro';
-import { projectHref, projectMeta, getCover, type Project } from '../lib/content';
+import { projectHref, projectMeta, type Project } from '../lib/content';
 
 interface Props {
   project: Project;
@@ -18,23 +16,12 @@ interface Props {
 }
 const { project, size = 'medium', headingLevel: H = 'h3' } = Astro.props;
 const d = project.data;
-const cover = getCover(d.cover);
 const statusKey = (d.status ?? '').toLowerCase().replace(/[^a-z]+/g, '-');
 ---
 
 <article class:list={['card', `card-${size}`, `tone-${d.tone}`, 'thumb-play']}>
   <div class="media">
-    {cover ? (
-      <Picture
-        src={cover}
-        formats={['avif', 'webp']}
-        alt=""
-        widths={[480, 800, 1200]}
-        sizes="(min-width: 60rem) 50vw, 100vw"
-      />
-    ) : (
-      <Thumb name={d.thumbnail} tone={d.tone} />
-    )}
+    <Thumb name={d.drawing} tone={d.tone} />
     {d.status && (
       <p class="status" data-status={statusKey}>
         <span class="dot" aria-hidden="true" />
@@ -43,36 +30,26 @@ const statusKey = (d.status ?? '').toLowerCase().replace(/[^a-z]+/g, '-');
     )}
   </div>
   <div class="body">
-    {d.tags.length > 0 && (
-      <ul class="tags" aria-label="Tags">
-        {d.tags.map((t) => (
-          <li>{t}</li>
-        ))}
-      </ul>
-    )}
+    {d.tags.length > 0 && <p class="tags">{d.tags.join('  ·  ')}</p>}
     <H class="title">
       <a href={projectHref(project)}>{d.title}</a>
     </H>
     <T as="p" class="summary" text={d.summary} />
     {d.results.length > 0 && (
-      <ul class="results">
-        {d.results.map((r) => (
-          <li>
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M4 13l5 5L20 6" />
-            </svg>
-            <span>{r}</span>
-          </li>
-        ))}
-      </ul>
+      <p class="result">
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 13l5 5L20 6" />
+        </svg>
+        <span>{d.results[0]}</span>
+      </p>
     )}
     <p class="meta-line">{projectMeta(project)}</p>
   </div>
@@ -87,8 +64,8 @@ const statusKey = (d.status ?? '').toLowerCase().replace(/[^a-z]+/g, '-');
     padding: 0.625rem;
     border-radius: 1.5rem;
     background: var(--surface);
-    border: 1.5px solid var(--border);
-    box-shadow: var(--shadow-sm);
+    border: 2px solid var(--dark);
+    box-shadow: 4px 4px 0 var(--dark);
     transition:
       transform var(--dur-2) var(--ease-out),
       box-shadow var(--dur-2) ease,
@@ -110,9 +87,8 @@ const statusKey = (d.status ?? '').toLowerCase().replace(/[^a-z]+/g, '-');
     --card-bg: var(--butter);
   }
   .card:hover {
-    transform: translateY(-4px) rotate(-0.4deg);
-    box-shadow: var(--shadow-md);
-    border-color: var(--border-strong);
+    transform: translate(-3px, -3px) rotate(-0.4deg);
+    box-shadow: 8px 8px 0 var(--pop);
   }
   .card:focus-within {
     outline: 3px solid var(--main);
@@ -180,19 +156,10 @@ const statusKey = (d.status ?? '').toLowerCase().replace(/[^a-z]+/g, '-');
     padding: var(--space-4) var(--space-3) var(--space-3);
   }
   .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    list-style: none;
-    padding: 0;
-  }
-  .tags li {
-    padding: 0.15rem 0.65rem;
-    border-radius: var(--radius-pill);
-    border: 1.5px solid var(--border-strong);
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--ink2);
+    font-size: var(--fs-small);
+    font-weight: 800;
+    color: var(--pop-deep);
+    white-space: pre-wrap;
   }
   .title {
     font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem);
@@ -219,29 +186,23 @@ const statusKey = (d.status ?? '').toLowerCase().replace(/[^a-z]+/g, '-');
   .summary {
     max-width: 60ch;
   }
-  .results {
-    display: grid;
-    gap: 0.35rem;
-    list-style: none;
-    padding: 0;
+  .result {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
     font-weight: 700;
     font-size: 1rem;
     line-height: 1.4;
   }
-  .results li {
-    display: flex;
-    gap: 0.5rem;
-    align-items: flex-start;
-  }
-  .results svg {
+  .result svg {
     flex: none;
-    width: 1.15rem;
-    height: 1.15rem;
-    margin-top: 0.1rem;
-    padding: 0.12rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.05rem;
+    padding: 0.15rem;
     border-radius: 50%;
-    background: var(--card-bg);
-    color: var(--main);
+    background: var(--pop);
+    color: var(--dark);
   }
   .body .meta-line {
     margin-top: auto;

@@ -1,60 +1,72 @@
 ---
-title: 'Maintell: predictive maintenance dashboard'
-shortTitle: Maintell
-kind: Engineering project
-dates: Aug – Dec 2025
+title: "Maintell: a warning before machines break"
+slug: predictive-maintenance
+kind: "Engineering project"
+oneLiner: "A dashboard that warns a factory team before a machine fails, and helps them act on it."
+tags: ["Dashboard UX", "ML product", "Team project"]
+role: "UI and UX design in Figma, live dashboard frontend, system architecture lead"
+organisation: "Software Development Lab course project, LNMIIT"
+timeline: "Aug – Dec 2025"
+team: "4 students"   # TODO(Aryan): confirm teammates are happy to be named, then list them here
+methods: ["Dashboard design", "Wireframes", "Frontend build"]
+tools: ["Figma", "Next.js", "TypeScript", "Express", "Flask", "XGBoost"]
+keyFigures:
+  - value: "5"
+    label: "machine readings watched live"
+  - value: "5"
+    label: "kinds of failure predicted"
+  - value: "4"
+    label: "people on the team"
+hero: "predictive-maintenance/pm-dashboard-air-temperature.png"
+heroAlt: "Dashboard showing the air temperature reading with a large chart and tiles for the other readings"
+next: bim-handoff
+# Site fields: card drawing, colour, doodle, badge and card result
 order: 3
 featured: false
-outcome: 'PH: One sentence on what the dashboard lets an operator or engineer do.'
-summary: 'PH: Two sentences on the platform and your part in it: the UI, the dashboard frontend and the system architecture.'
-meta:
-  - { label: Context, value: 'Course project, team of 4' }
-  - { label: My role, value: 'UI and UX design in Figma, real-time dashboard frontend, system architecture lead' }
-  - { label: Dates, value: Aug – Dec 2025 }
-  - { label: Stack, value: 'Next.js, TypeScript, Express, Flask, XGBoost' }
-  - { label: Data, value: AI4I 2020 }
-figures:
-  - { value: '5', label: Failure modes forecast with feature-level attributions }
-  - { value: '4', label: People on the team }
-thumbnail: maintenance
+drawing: maintenance
 tone: butter
 doodle: wrench
 status: Course project
-tags: [UI and UX, Dashboard, Team of 4]
 results:
-  - Forecasts 5 failure modes with feature-level attributions
-  - Designed the UI and built the real-time dashboard
-next: bim-handoff
+  - Predicts 5 kinds of failure
 ---
 
-## Summary
+## The short version
 
-<PH>Three or four sentences. The problem, who uses the dashboard, what the system forecasts and what you designed and built.</PH>
+- **The problem:** Machines break without warning, and a stopped factory line costs time and money.
+- **What we built:** A web platform that reads machine sensor data, predicts five kinds of failure and alerts the team.
+- **My part:** I designed the interface in Figma, built the live dashboard, and led how the whole system fits together.
 
-## Context
+## How it works
 
-<PH>Two sentences on the course and the AI4I 2020 dataset.</PH>
+1. **Readings come in:** air temperature, process temperature, rotation speed, torque and tool wear. In our build they came from the AI4I 2020 dataset.
+2. **A model predicts trouble.** We trained XGBoost on that data. For each prediction, it also shows which readings pushed the risk up.
+3. **The dashboard raises an alert.**
+4. **Someone acts.** They resolve it or report it, and it's saved to the history.
 
-## Method
+We chose a model that can explain itself on purpose. Research on maintenance tools ([Uçar et al., 2024](https://www.mdpi.com/2076-3417/14/2/898)) shows people trust a warning more when they can see why it was raised.
 
-<PH>How the team split the work, how you designed the UI in Figma, and how you planned the architecture.</PH>
+## The design
 
-## Findings
+### 1. One reading at a time
+The dashboard shows one reading in a big chart. The other four sit underneath as tiles, so you can switch with one click.
 
-<PH>What you learnt about the people who would use the dashboard, and what they need to see first.</PH>
+<Figure src="predictive-maintenance/pm-dashboard-air-temperature.png" alt="Dashboard with the air temperature chart and tiles for process temperature, rotation speed, torque and tool wear" caption="The dashboard, showing air temperature." />
 
-## Design
+### 2. Alerts grouped by type
+Alerts are grouped by the kind of failure, like tool wear, heat dissipation and overstrain. Each one has two buttons: resolve or report.
 
-<FeatureList items={[
-  { title: 'Forecasts with feature-level attributions', text: 'PH: Two sentences on showing why the model predicts a failure, not only that it does.' },
-  { title: 'Role-based dashboards', text: 'PH: Two sentences on what each role sees and why.' },
-  { title: 'Alerts and CSV exports', text: 'PH: Two sentences on when alerts fire and what people do with the exports.' },
-]} />
+<Figure src="predictive-maintenance/pm-alerts.png" alt="All alerts screen with collapsible groups for each failure type and resolve and report buttons" caption="All alerts, with tool wear open." />
 
-## Evaluation
+### 3. History you can search
+Every past alert is saved. Search by date or by type of problem.
 
-<PH>How you checked the dashboard worked for its users, and what you changed.</PH>
+<Figure src="predictive-maintenance/pm-history-date-range.png" alt="History screen with a date picker open" caption="Searching past alerts by date." />
 
-## Limitations and next steps
+## Looking back
 
-<PH>What you would change with more time.</PH>
+If I designed it again, I would:
+
+- **Say the reason in plain words.** The model already knows which reading caused an alert. Each alert should say it, for example "Torque is unusually high."
+- **Make urgent alerts stand out.** Right now every alert looks the same.
+- **Ask for less.** The profile asks for things like blood group and marital status. A maintenance tool doesn't need them.

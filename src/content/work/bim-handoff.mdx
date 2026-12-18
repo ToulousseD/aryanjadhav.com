@@ -1,98 +1,139 @@
 ---
-title: 'Relay: async client handoff for distributed BIM teams'
-shortTitle: Relay
-kind: Case study
-dates: May – Jul 2026
+title: "Relay: one question, two time zones"
+slug: bim-handoff
+kind: "Case study"
+oneLiner: "Helping an Indian BIM team and its US clients stop losing a day to every question."
+tags: ["UX research", "Workflow design", "B2B tool"]
+role: "UX research and workflow engineering intern"
+organisation: "Enteledge Private Limited, Aurangabad"
+timeline: "May – Jul 2026"
+team: "Just me, with 5 people I interviewed"
+methods: ["Walkthrough interviews", "Journey map", "Personas", "Lo-fi wireframes", "Prototype review"]
+tools: ["Figma"]
+keyFigures:
+  - value: "1 day"
+    label: "the shortest wait for any client answer"
+  - value: "45 min"
+    label: "spent every evening, per project, writing the update email"
+  - value: "12 hrs"
+    label: "of modelling lost to one wrong guess, in the journey I mapped"
+hero: "bim-handoff/bim-journey-map.png"
+heroAlt: "Journey map following one question across seven stages and two time zones"
+needsApproval: false   # Enteledge has approved
+next: museum-app
+# Site fields: card drawing, colour, doodle, badge and card result
 order: 1
 featured: true
-outcome: 'PH: One sentence on what changed for the team because of this work.'
-summary: 'PH: Two sentences on why client clarifications were slow and what the new handoff does about it.'
-meta:
-  - { label: Role, value: UX research and workflow engineering intern }
-  - { label: Organisation, value: 'Enteledge Private Limited, Aurangabad' }
-  - { label: Dates, value: May – Jul 2026 }
-  - { label: Methods, value: 'Walkthrough interviews with 5 team members, friction mapping, prototype review with the same 5' }
-  - { label: Tools, value: Figma }
-figures:
-  - { value: '5', label: Team members interviewed as they walked through their daily work }
-  - { value: 1 working day, label: How long a clarification often waited for a client reply }
-  - { value: 1 cycle, label: 'The target: a clear, complete client answer in one round' }
-thumbnail: bim
+drawing: bim
 tone: sky
 doodle: two-clocks
 status: Handed to company
-tags: [UX research, Interviews, Figma prototype]
 results:
-  - Final prototype handed over to the company
-  - Reviewed with the same 5 team members
-next: museum-app
+  - Prototype now with Enteledge
 ---
+## The short version
 
-## Summary
+- **The problem:** The team in India and its clients in the US are almost never awake at the same time. Every question waits at least a day. While it waits, people guess, and wrong guesses mean redoing work.
+- **What I did:** I sat with five people while they worked, followed one question from start to finish, and designed a tool called Relay.
+- **The big idea:** Every question comes with a suggested answer and a reply-by time. If the client doesn't reply in time, the team goes ahead with the suggestion. Silence keeps work moving.
 
-<PH>Three or four sentences that stand on their own. Who the team is, why client clarifications were slow, what you studied, what you designed and what changed. A reviewer who reads only this should understand the project.</PH>
+## The context
 
-## Context
+Enteledge builds detailed 3D models of buildings (called BIM) for clients in the US. When the team's day in India ends, the client's day is just starting.
 
-<PH>Two or three sentences on Enteledge's BIM work for overseas clients, and why the clarification handoff had never been studied or designed.</PH>
+When a modeller spots a problem in the drawings, her question travels through a coordinator, an evening email, the client's inbox, sometimes an engineer, and back. Nobody had ever designed this handoff. It just grew.
 
-<Figure caption="The working day of the India team against an example overseas client. Drag the slider or use the arrow keys to move through the day. With little or no overlap, a question asked during the India team's day is answered while they are offline, so the reply reaches them the next working day." wide draft>
-  <TimezoneDiagram />
-</Figure>
+## One question, two time zones
 
-## Method
+<Figure src="bim-handoff/bim-journey-map.png" alt="Journey map of one question passing through seven stages: spot, ask, relay, triage, wait, answer, rework" caption="One question passed through 3 people, 5 tools and 2 time zones. It took about 42 hours to answer." wide />
 
-I ran a self-directed, user-centred study in three steps:
+1. **Tuesday, 3 pm in India:** Sneha, a modeller, sees the drawings put an electrical panel in a room that is now a storeroom.
+2. **She asks** her coordinator on WhatsApp, with screenshots.
+3. **At 7:30 pm** it goes into one long evening email to the client.
+4. **The client** can't answer from his phone, so it waits for his desk, then goes to an engineer.
+5. **Next morning, no answer.** Sneha guesses and models six hours of wiring.
+6. **Thursday, the answer arrives.** Her guess was wrong. She redoes the six hours.
 
-- Walkthrough interviews with 5 team members, each talking me through their daily workflow.
-- Friction mapping of the clarification handoff between modellers and clients.
-- A review of the prototype with the same 5 participants, to check it addressed the friction points they had raised.
+<Callout title="What I learned">
+Waiting wasn't what hurt most. What hurt was what people did while they waited. With no update and no approved fallback, they guessed, and wrong guesses became rework.
+</Callout>
 
-<PH>Two sentences on why you chose walkthrough interviews, and how you recorded and analysed them.</PH>
+## What got in the way
 
-## Findings
+- **Questions disappear.** Once sent, the modeller can't tell if anyone has seen it.
+- **Answers come back without the question.** "Go with the arch" doesn't say which drawing, so the cycle starts again.
+- **Everything lives in different places:** WhatsApp, email and a private Excel sheet.
+- **Evenings go to reporting.** The coordinator spends 40 to 45 minutes per project writing the update, often until 9 pm.
+- **Easy questions get answered first.** The ones that block work wait longest.
 
-<Figure caption="The clarification handoff as it worked before the project, with the two main friction points marked." wide draft>
-  <FrictionMap
-    steps={[
-      { title: 'Modeller finds a gap', text: 'A missing drawing, an ambiguous scope item or a design conflict.' },
-      { title: 'Question goes to the client', text: 'PH: How questions were written and sent.' },
-      { title: 'Wait for a reply', friction: 'Often a full working day' },
-      { title: 'Client replies', text: 'PH: What a typical reply looked like.' },
-      { title: 'Answer is unclear', friction: 'Adds another cycle' },
-    ]}
-    loop="An unclear answer sends the modeller back to step 2, slowing delivery and causing rework."
-  />
-</Figure>
+<Quote who="Sneha, modeller">It's like a black hole, a little bit.</Quote>
 
-<Findings items={[
-  'Questions about missing drawings, ambiguous scope items or design conflicts often waited a full working day for a client reply.',
-  'Unclear answers added further cycles, which slowed delivery and caused rework.',
-  'PH: A third finding from the interviews.',
-]} />
+<Quote who="Rohan, coordinator">Email is where questions go to get lost.</Quote>
 
-<PullQuote text="PH: A short quote from a team member, used with their permission." source="PH: Role of the person quoted, not their name." />
+## The people
 
-## Design
+I interviewed 5 people at Enteledge. From what they told me, I made 5 personas: 3 on the team and 2 on the client side. The names are made up.
 
-The goal of the new handoff was a clear, complete answer from the client in a single cycle.
+| Persona | Role | What they need |
+|---|---|---|
+| Sneha | Modeller, Aurangabad | To know where her question is, and whether she can go ahead |
+| Rohan | Coordinator, Pune | One shared list that writes the evening update for him |
+| Vikram | Client project manager, Dallas | Questions he can answer from his phone, in one tap |
+| Anjali | Delivery manager, Pune | To see what waiting costs, in hours |
+| Arjun | Client VDC manager, Newark | Questions tied to a spot in the model, and a memory of past answers |
 
-<Figure caption="From wireframe to final prototype. Drag the handle or use the arrow keys to compare. The real screens will replace these drawings." wide draft>
-  <CompareSlider />
-</Figure>
+## The question
 
-<FeatureList items={[
-  { title: 'PH: First feature of the new handoff', text: 'PH: Two sentences on what it does and which friction point it answers.' },
-  { title: 'PH: Second feature', text: 'PH: Two sentences on what it does and which friction point it answers.' },
-  { title: 'PH: Third feature', text: 'PH: Two sentences on what it does and which friction point it answers.' },
-]} />
+**How might we turn an overnight wait into a decision, instead of a lost day?**
 
-## Evaluation
+I kept ideas that made questions clearer, faster, easier to see and less work. I dropped the rest, like live chat and video calls, because the two sides are never awake at the same time.
 
-I reviewed the prototype with the same 5 team members, to check it addressed the friction points they had raised. At the end of the internship, I handed the final prototype over to the company.
+## The big idea: go ahead by default
 
-<PH>What the review showed, and what you changed as a result.</PH>
+Every question carries a suggested answer and a reply-by time. No reply by the end of the client's day? The team goes ahead with the suggestion.
 
-## Limitations and next steps
+The idea came from the interviews. A coordinator had already tried it on one project. It worked because the client only had to reply when he disagreed.
 
-<PH>The limits of a 5-person study inside one company, what you could not measure in the time, and how you would test whether the new handoff gets answers in one cycle.</PH>
+## The design
+
+### 1. Ask once, with everything attached
+The drawing, the spot in the model, screenshots, and two options with one suggested. Relay also checks whether the question was already answered.
+
+<Figure src="bim-handoff/bim-new-question.png" alt="New Question screen with fields for the problem, drawing reference, location, screenshots and two options" caption="Asking a question, with a similar past decision on the right." />
+
+### 2. Track it like a parcel
+Raised, sent, seen, with the engineer, answered. With no approved fallback, it says so plainly: "Don't model this area."
+
+<Figure src="bim-handoff/bim-my-questions.png" alt="My Questions screen with a status tracker from raised to answered" caption="The modeller's view of her questions." />
+
+### 3. The evening email writes itself
+Relay builds the evening update from the open questions, and warns about missing references or answers that add work.
+
+<Figure src="bim-handoff/bim-end-of-day-handoff.png" alt="End-of-day handoff screen listing questions that need a decision, questions waiting on an engineer, and checks before sending" caption="The evening update, built for the coordinator." />
+
+### 4. Answer from your phone, no login
+The client opens a link from the email, sees a choice instead of a paragraph, and approves in one tap.
+
+<Figure src="bim-handoff/bim-mobile-client.png" alt="Three phone screens: a list of questions, one question with two options, and an approval confirmation" caption="Most answers take one tap." />
+
+### 5. See what waiting costs
+Hours lost to waiting, per client, in numbers the manager can share.
+
+<Figure src="bim-handoff/bim-projects-waiting-cost.png" alt="Projects screen with a bar chart of hours lost to waiting per client" caption="Waiting time per client. Sample data." />
+
+### 6. Answers saved for next time
+Every answer is searchable and synced with the client's issue tracker. New people get a one-page project card instead of a 60-page manual.
+
+<Figure src="bim-handoff/bim-decisions.png" alt="Decisions screen with a search bar, saved decisions and a project card" caption="Decided once, easy to find later." />
+
+## How I checked it
+
+I walked the same five people through the prototype and checked it against the problems they had raised. Then I handed it over to Enteledge.
+
+Relay wasn't built during my internship, so nothing is measured yet. The two numbers to watch: how long a question takes to answer, and how many are solved in one reply.
+
+## What I learned
+
+- **Fix what happens during the wait, not just the wait.**
+- **Listen for fixes people already use.** The best idea came from the team.
+- **Fewer tools beat more tools.** Nobody wanted another login, so Relay works from email too.

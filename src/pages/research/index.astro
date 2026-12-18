@@ -110,7 +110,6 @@ const scale = studies.filter((s) => !s.data.citation);
   }
   .interest-rows {
     display: grid;
-    gap: var(--space-3);
     list-style: none;
     padding: 0;
     margin-top: var(--space-5);
@@ -118,24 +117,31 @@ const scale = studies.filter((s) => !s.data.citation);
   .interest-rows > li {
     display: grid;
     gap: var(--space-2) var(--space-6);
-    padding: var(--space-5);
-    border-radius: 1.25rem;
+    padding-block: var(--space-5);
+    border-top: 2px solid var(--dark);
   }
-  .tone-sky {
+  .interest-rows h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .tone-sky :global(.it-doodle) {
     background: var(--sky);
   }
-  .tone-lime {
+  .tone-lime :global(.it-doodle) {
     background: var(--lime);
   }
-  .tone-peach {
+  .tone-peach :global(.it-doodle) {
     background: var(--peach);
   }
-  .tone-lilac {
+  .tone-lilac :global(.it-doodle) {
     background: var(--lilac);
   }
   .interest-rows h3 :global(.it-doodle) {
-    width: 2.75rem;
-    margin-bottom: var(--space-2);
+    flex: none;
+    width: 3rem;
+    padding: 0.35rem;
+    border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%;
   }
   .interest-rows h3 {
     font-size: clamp(1.3rem, 1.05rem + 1vw, 1.75rem);
@@ -190,11 +196,8 @@ const scale = studies.filter((s) => !s.data.citation);
     display: grid;
     gap: var(--space-3);
     justify-items: start;
-    padding: var(--space-6);
-    border-radius: var(--radius);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
+    padding-left: var(--space-5);
+    border-left: 4px solid var(--pop);
   }
   .cite {
     max-width: 70ch;
@@ -253,21 +256,25 @@ const scale = studies.filter((s) => !s.data.citation);
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
+  /* Results as plain words with dots between, not pills */
   .chips {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
+    gap: 0.25rem 0;
     list-style: none;
     padding: 0;
-    margin-top: var(--space-5);
+    margin-top: var(--space-4);
+    font-weight: 800;
+    font-size: 1.0625rem;
   }
-  .chips li {
-    padding: 0.4rem 0.9rem;
-    border-radius: var(--radius-pill);
-    background: var(--main);
-    color: #fff;
-    font-weight: 700;
-    font-size: 1rem;
+  .chips li:not(:last-child)::after {
+    content: '';
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin: 0 0.75rem 0.15rem;
+    border-radius: 50%;
+    background: var(--pop);
   }
   .rp-text {
     margin-top: var(--space-5);

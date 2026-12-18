@@ -30,12 +30,15 @@ const description = isPlaceholder(d.summary) ? `${d.title}. ${d.kind}, ${d.dates
 <Base title={d.title} description={description}>
   <PageHeader
     title={d.title}
+    tags={d.tags}
     eyebrow={`${d.kind} · ${d.dates}`}
     intro={d.outcome}
     back={back}
     meta={d.meta}
     figures={d.figures}
     disclosure={d.disclosure}
+    hero={d.hero}
+    heroAlt={d.heroAlt}
     doodle={d.doodle}
     tone={d.tone}
   />
@@ -109,14 +112,13 @@ const description = isPlaceholder(d.summary) ? `${d.title}. ${d.kind}, ${d.dates
     display: grid;
     gap: var(--space-3);
     justify-items: start;
-    padding: var(--space-5);
-    border-radius: 1.25rem;
-    background: var(--lime);
+    padding-left: var(--space-5);
+    border-left: 4px solid var(--pop);
   }
   .cite-label {
     font-weight: 800;
     font-size: var(--fs-small);
-    color: var(--accent-ink);
+    color: var(--pop-deep);
   }
   .cite-text {
     max-width: 70ch;
@@ -194,6 +196,8 @@ const description = isPlaceholder(d.summary) ? `${d.title}. ${d.kind}, ${d.dates
     padding-right: clamp(var(--space-6), 18vw, 14rem);
     border-radius: 1.5rem;
     background: var(--tone);
+    border: 2px solid var(--dark);
+    box-shadow: 4px 4px 0 var(--dark);
     color: var(--dark);
     text-decoration: none;
     overflow: hidden;
@@ -213,7 +217,8 @@ const description = isPlaceholder(d.summary) ? `${d.title}. ${d.kind}, ${d.dates
   }
   .next-link:hover {
     color: var(--dark);
-    transform: translateY(-3px);
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 var(--pop);
   }
   .next-link :global(.next-doodle) {
     position: absolute;

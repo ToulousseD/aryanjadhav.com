@@ -1,0 +1,38 @@
+---
+/** Markdown tables in case studies. Scrolls sideways on its own on narrow screens. */
+---
+
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0">
+  <table>
+    <slot />
+  </table>
+</div>
+
+<style>
+  .table-scroll {
+    margin-block: var(--space-5) var(--space-6);
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  table :global(th) {
+    text-align: left;
+    font-size: var(--fs-small);
+    color: var(--ink2);
+    padding: 0 var(--space-3) var(--space-2) 0;
+    border-bottom: 2px solid var(--dark);
+  }
+  table :global(td) {
+    padding: var(--space-3) var(--space-3) var(--space-3) 0;
+    border-bottom: 1.5px solid var(--border);
+    vertical-align: top;
+  }
+  table :global(td:first-child) {
+    font-weight: 800;
+  }
+</style>

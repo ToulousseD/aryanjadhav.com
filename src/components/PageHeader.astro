@@ -1,21 +1,28 @@
 ---
 /**
- * Light header for inner pages: back link, title with a doodle spot beside it,
- * outcome sentence, meta rows, key figures on the page's pastel and an optional disclosure.
+ * Header for inner pages: back link, tags, title with a doodle spot, one line,
+ * an optional disclosure (kept near the top), the hero image, an info list and key figures.
+ * Key figures are big numbers on the page, not boxes.
+ * A phone-shaped hero sits beside the title; a wide one runs under it and opens full size.
  * The only load motion is the doodle drawing itself in.
  */
+import { Picture } from 'astro:assets';
 import T from './T.astro';
 import Doodle from './Doodle.astro';
 import type { DoodleName } from '../lib/doodles';
+import { getFigure, site } from '../lib/content';
 
 interface Props {
   title: string;
   eyebrow?: string;
+  tags?: string[];
   intro?: string;
   back?: { label: string; href: string };
   meta?: { label: string; value: string }[];
   figures?: { value: string; label: string }[];
   disclosure?: string;
+  hero?: string;
+  heroAlt?: string;
   compact?: boolean;
   doodle?: DoodleName;
   tone?: 'sky' | 'lime' | 'peach' | 'lilac' | 'butter';
@@ -23,15 +30,21 @@ interface Props {
 const {
   title,
   eyebrow,
+  tags = [],
   intro,
   back,
   meta = [],
   figures = [],
   disclosure,
+  hero,
+  heroAlt = '',
   compact = false,
   doodle,
   tone = 'sky',
 } = Astro.props;
+const heroImg = getFigure(hero);
+const phoneHero = !!heroImg && heroImg.height > heroImg.width * 1.25;
+const heroWidths = [480, 800, 1200, 1600, 2400].filter((w) => !heroImg || w <= heroImg.width);
 ---
 
 <header class:list={['page-header', `tone-${tone}`, { compact }]}>
@@ -52,19 +65,67 @@ const {
         {back.label}
       </a>
     )}
-    <div class:list={['head', { 'has-doodle': doodle }]}>
+    <div class:list={['head', { 'has-side': doodle || phoneHero }]}>
       <div class="head-text">
-        {eyebrow && <p class="eyebrow-line">{eyebrow}</p>}
+        {tags.length > 0 ? (
+          <p class="tags">{tags.join('  ·  ')}</p>
+        ) : (
+          eyebrow && <p class="tags">{eyebrow}</p>
+        )}
         <h1>{title}</h1>
         {intro && <T as="p" class="intro" text={intro} />}
+        {disclosure && (
+          <p class="disclosure">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.25"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 11v6M12 7.5v.5" />
+            </svg>
+            <T text={disclosure} />
+          </p>
+        )}
       </div>
-      {doodle && (
-        <div class="spot" aria-hidden="true">
-          <Doodle name={doodle} class="spot-doodle" />
-          <Doodle name="sparkle" class="spot-sparkle" delay={500} />
+      {phoneHero && heroImg ? (
+        <div class="phone-hero">
+          <Picture
+            src={heroImg}
+            alt={heroAlt}
+            formats={['avif', 'webp']}
+            widths={heroWidths}
+            sizes="320px"
+            loading="eager"
+          />
+          {doodle && <Doodle name={doodle} class="phone-doodle" />}
         </div>
+      ) : (
+        doodle && (
+          <div class="spot" aria-hidden="true">
+            <Doodle name={doodle} class="spot-doodle" />
+            <Doodle name="sparkle" class="spot-sparkle" delay={500} />
+          </div>
+        )
       )}
     </div>
+
+    {heroImg && !phoneHero && (
+      <a class="hero" href={heroImg.src} target="_blank" rel="noopener">
+        <Picture
+          src={heroImg}
+          alt={heroAlt}
+          formats={['avif', 'webp']}
+          widths={heroWidths}
+          sizes="(min-width: 80rem) 1240px, 100vw"
+          loading="eager"
+        />
+        <span class="open-label">{site.caseStudy.openFull}</span>
+      </a>
+    )}
 
     {meta.length > 0 && (
       <dl class="meta">
@@ -89,23 +150,6 @@ const {
         ))}
       </ul>
     )}
-
-    {disclosure && (
-      <p class="disclosure">
-        <svg
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.25"
-          stroke-linecap="round"
-        >
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 11v6M12 7.5v.5" />
-        </svg>
-        <T text={disclosure} />
-      </p>
-    )}
     <slot />
   </div>
 </header>
@@ -114,7 +158,7 @@ const {
   .page-header {
     --tone: var(--sky);
     padding-block: var(--space-5) var(--space-7);
-    border-bottom: 1.5px solid var(--border);
+    border-bottom: 2px solid var(--dark);
   }
   .tone-lime {
     --tone: var(--lime);
@@ -153,23 +197,21 @@ const {
     gap: var(--space-5);
     align-items: center;
   }
-  .eyebrow-line {
-    display: inline-block;
+  .tags {
     margin-bottom: var(--space-3);
-    padding: 0.2rem 0.75rem;
-    border-radius: var(--radius-pill);
-    background: var(--tone);
     font-size: var(--fs-small);
-    font-weight: 700;
+    font-weight: 800;
+    color: var(--pop-deep);
+    white-space: pre-wrap;
   }
   h1 {
-    max-width: 22ch;
+    max-width: 20ch;
     font-size: clamp(2.3rem, 1.6rem + 3vw, 4rem);
     letter-spacing: -0.02em;
   }
   .intro {
     margin-top: var(--space-4);
-    max-width: 52ch;
+    max-width: 46ch;
     font-size: var(--fs-lead);
     font-weight: 700;
   }
@@ -194,10 +236,32 @@ const {
     right: -8%;
     width: 30%;
     --doodle-sw: 3;
-    color: var(--accent);
+    color: var(--pop);
+  }
+
+  .phone-hero {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 18rem);
+    padding: var(--space-4);
+    border-radius: 2rem;
+    background: var(--tone);
+    rotate: 2deg;
+  }
+  .phone-hero :global(img) {
+    width: 100%;
+    border-radius: 1.25rem;
+    border: 2px solid var(--dark);
+  }
+  .phone-hero :global(.phone-doodle) {
+    position: absolute;
+    left: -2.5rem;
+    bottom: 1.5rem;
+    width: 4rem;
+    rotate: -10deg;
   }
   @media (min-width: 48rem) {
-    .head.has-doodle {
+    .head.has-side {
       grid-template-columns: minmax(0, 1fr) auto;
     }
     .spot {
@@ -205,15 +269,62 @@ const {
       justify-self: end;
       margin-right: var(--space-5);
     }
+    .phone-hero {
+      margin-right: var(--space-5);
+    }
+  }
+
+  .disclosure {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    margin-top: var(--space-5);
+    max-width: 46ch;
+    padding-left: var(--space-4);
+    border-left: 4px solid var(--pop);
+    font-weight: 700;
+  }
+  .disclosure svg {
+    flex: none;
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-top: 0.15rem;
+    color: var(--pop-deep);
+  }
+
+  .hero {
+    position: relative;
+    display: block;
+    margin-top: var(--space-6);
+    text-decoration: none;
+  }
+  .hero :global(img) {
+    width: 100%;
+    border-radius: 1.25rem;
+    border: 2px solid var(--dark);
+    background: #fff;
+  }
+  .open-label {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: var(--radius-pill);
+    background: var(--dark);
+    color: #fff;
+    font-size: var(--fs-small);
+    font-weight: 700;
+  }
+  .hero:hover .open-label {
+    background: var(--pop);
+    color: var(--dark);
   }
 
   .meta {
     display: grid;
-    gap: var(--space-3) var(--space-6);
+    gap: var(--space-4) var(--space-6);
     margin-top: var(--space-6);
-    padding-top: var(--space-5);
-    border-top: 1.5px dashed var(--border-strong);
-    max-width: 62rem;
+    max-width: 70rem;
   }
   .meta > div {
     display: grid;
@@ -231,73 +342,49 @@ const {
   }
   @media (min-width: 48rem) {
     .meta {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
+  /* Key figures: big numbers on the page, divided by thin rules */
   .figures {
     display: grid;
-    gap: var(--space-4);
     list-style: none;
     padding: 0;
-    margin-top: var(--space-6);
+    margin-top: var(--space-7);
   }
   .figures li {
     display: grid;
     align-content: start;
     gap: var(--space-2);
-    padding: var(--space-4) var(--space-4) var(--space-5);
-    border-radius: 1.25rem;
-    background: var(--tone);
-  }
-  .figures li:nth-child(even) {
-    background: color-mix(in oklch, var(--tone) 45%, var(--surface));
+    padding-block: var(--space-4);
+    border-top: 1.5px solid var(--dark);
   }
   .value {
-    font-size: var(--fs-figure);
+    font-size: clamp(2.75rem, 2rem + 3vw, 4.5rem);
     font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--main);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--pop);
   }
   .value.long {
-    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
-    line-height: 1.05;
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
   }
   .label {
-    color: var(--dark);
+    max-width: 26ch;
     font-size: 1rem;
-    line-height: 1.45;
+    font-weight: 700;
+    line-height: 1.4;
   }
   @media (min-width: 40rem) {
     .figures {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(min(var(--n), 2), minmax(0, 1fr));
+      column-gap: var(--space-6);
     }
   }
   @media (min-width: 64rem) {
     .figures {
       grid-template-columns: repeat(min(var(--n), 4), minmax(0, 1fr));
     }
-  }
-
-  .disclosure {
-    display: flex;
-    gap: var(--space-3);
-    align-items: flex-start;
-    margin-top: var(--space-5);
-    max-width: 62rem;
-    padding: var(--space-4);
-    border-radius: var(--radius);
-    background: var(--butter);
-    border: 1.5px solid var(--butter-2);
-    color: var(--dark);
-    font-weight: 700;
-  }
-  .disclosure svg {
-    flex: none;
-    width: 1.4rem;
-    height: 1.4rem;
-    margin-top: 0.15rem;
-    color: var(--main);
   }
 </style>

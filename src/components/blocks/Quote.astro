@@ -1,0 +1,47 @@
+---
+/** Pull quote with a hanging quote mark. `who` names the speaker. */
+interface Props {
+  who?: string;
+}
+const { who } = Astro.props;
+---
+
+<figure class="quote">
+  <blockquote>
+    <p>
+      <span class="q" aria-hidden="true">
+        “
+      </span>
+      <slot />”
+    </p>
+  </blockquote>
+  {who && <figcaption>{who}</figcaption>}
+</figure>
+
+<style>
+  .quote {
+    margin-block: var(--space-6);
+  }
+  blockquote p {
+    font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem);
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--dark);
+    text-wrap: balance;
+  }
+  .q {
+    display: inline-block;
+    margin-left: -0.5em;
+    width: 0.5em;
+    color: var(--pop);
+  }
+  figcaption {
+    margin-top: var(--space-2);
+    color: var(--ink2);
+    font-weight: 700;
+    font-size: var(--fs-small);
+  }
+  figcaption::before {
+    content: '— ';
+  }
+</style>

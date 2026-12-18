@@ -224,7 +224,7 @@ const fullSentence = `${hero.headlineStart} ${words.slice(0, -1).join(', ')} and
     padding: 0 0.35em 0.05em;
     margin-inline: -0.05em;
     border-radius: 0.5em;
-    background: var(--lime);
+    background: var(--pop);
     box-shadow: inset 0 0 0 3px var(--dark);
     rotate: -2deg;
     white-space: nowrap;
@@ -398,7 +398,7 @@ const fullSentence = `${hero.headlineStart} ${words.slice(0, -1).join(', ')} and
   }
   .interest-list {
     display: grid;
-    gap: var(--space-3);
+    gap: 0;
     list-style: none;
     padding: 0;
   }
@@ -406,32 +406,35 @@ const fullSentence = `${hero.headlineStart} ${words.slice(0, -1).join(', ')} and
     display: flex;
     align-items: center;
     gap: var(--space-4);
-    padding: var(--space-4) var(--space-5);
-    border-radius: 1.25rem;
-    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+    padding-block: var(--space-4);
+    border-top: 2px solid var(--dark);
+    font-size: clamp(1.2rem, 1rem + 0.7vw, 1.5rem);
     font-weight: 800;
     line-height: 1.2;
     text-wrap: balance;
   }
   .interest-list :global(.i-doodle) {
     flex: none;
-    width: 3rem;
+    width: 3.25rem;
+    padding: 0.4rem;
+    border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%;
   }
-  .tone-sky {
+  .tone-sky :global(.i-doodle) {
     background: var(--sky);
   }
-  .tone-lime {
+  .tone-lime :global(.i-doodle) {
     background: var(--lime);
   }
-  .tone-peach {
+  .tone-peach :global(.i-doodle) {
     background: var(--peach);
   }
-  .tone-lilac {
+  .tone-lilac :global(.i-doodle) {
     background: var(--lilac);
   }
   @media (min-width: 40rem) {
     .interest-list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-6);
     }
   }
   @media (min-width: 64rem) {
@@ -441,11 +444,9 @@ const fullSentence = `${hero.headlineStart} ${words.slice(0, -1).join(', ')} and
     .interest-list li {
       flex-direction: column;
       align-items: flex-start;
-      padding: var(--space-5);
-      min-height: 11rem;
     }
     .interest-list :global(.i-doodle) {
-      width: 3.5rem;
+      width: 4rem;
     }
   }
 

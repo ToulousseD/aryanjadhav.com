@@ -12,7 +12,10 @@
   --light: oklch(98.9% 0.006 256.6); /* page background: paper with a breath of blue */
   --light-2: #e5eef9; /* the original light blue, for quiet panels */
   --dark: #0c1e35; /* body text, 14.3:1 on --light */
-  --accent: #647f1c; /* olive, primary buttons only. White text 4.6:1 */
+  --pop: #ff4f2b; /* the one loud colour. Navy text on it 5.3:1; as large text on white 3.2:1 */
+  --pop-deep: #c93412; /* hover, and pop-coloured text at normal sizes on white (4.6:1) */
+  --accent: var(--pop); /* rings, dots and the primary button */
+  --olive: #647f1c; /* kept from the brief for small touches */
   --ink2: #425979; /* secondary text and placeholders, 6.1:1 on --light */
   --surface: #fff; /* cards and figures */
   --tint: oklch(91.5% 0.03 256.6); /* diagram fills, thumbnails */
@@ -29,22 +32,22 @@
   --on-dark-2: oklch(80% 0.05 256.6); /* secondary text on --dark, 9:1 */
 
   /* Derived olive family (hue 124) */
-  --accent-press: oklch(46% 0.12 124); /* button hover, white text 6.9:1 */
+  --accent-press: var(--dark); /* button hover: flips to navy with white text */
   --accent-ink: oklch(40% 0.1 124); /* olive text on light olive band, 7.2:1 */
   --accent-band: oklch(91% 0.08 124); /* research interests band, --dark text 13:1 */
   --accent-band-2: oklch(86% 0.1 124);
 
   /* Pastels for cards, key figures and spot panels. Navy text on each is above 12:1. */
-  --sky: oklch(92% 0.045 240);
-  --sky-2: oklch(84% 0.08 240);
-  --lime: oklch(93% 0.1 124);
-  --lime-2: oklch(86% 0.14 124);
-  --peach: oklch(92% 0.055 55);
-  --peach-2: oklch(84% 0.09 50);
-  --lilac: oklch(91% 0.045 295);
-  --lilac-2: oklch(83% 0.08 295);
-  --butter: oklch(95.5% 0.07 95);
-  --butter-2: oklch(89% 0.12 92);
+  --sky: oklch(88% 0.075 240);
+  --sky-2: oklch(80% 0.11 240);
+  --lime: oklch(91% 0.15 124);
+  --lime-2: oklch(85% 0.18 124);
+  --peach: oklch(87% 0.09 50);
+  --peach-2: oklch(80% 0.12 45);
+  --lilac: oklch(86% 0.08 295);
+  --lilac-2: oklch(78% 0.11 295);
+  --butter: oklch(93% 0.12 95);
+  --butter-2: oklch(87% 0.15 92);
 
   /* Doodles: hand-drawn line art in the main blue */
   --doodle: var(--main);

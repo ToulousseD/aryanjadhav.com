@@ -2,6 +2,7 @@
 /**
  * Renders a content string. Strings starting with "PH: " are placeholders:
  * the prefix is dropped and the text renders in the secondary ink with data-placeholder.
+ * An empty string renders nothing, so a line can be removed from site.json by emptying it.
  */
 import type { HTMLTag } from 'astro/types';
 import { isPlaceholder, stripPH } from '../lib/content';
@@ -16,6 +17,8 @@ const { text, as: Tag = 'span', class: cls, id } = Astro.props;
 const ph = isPlaceholder(text);
 ---
 
-<Tag class={cls} id={id} data-placeholder={ph ? '' : undefined}>
-  {stripPH(text)}
-</Tag>
+{text && (
+  <Tag class={cls} id={id} data-placeholder={ph ? '' : undefined}>
+    {stripPH(text)}
+  </Tag>
+)}

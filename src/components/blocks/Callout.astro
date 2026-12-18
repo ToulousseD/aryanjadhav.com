@@ -1,0 +1,41 @@
+---
+/** A short note that matters. The title is marked like a highlighter; the text sits larger. */
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<aside class="callout">
+  <p class="title">
+    <mark>{title}</mark>
+  </p>
+  <div class="text">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .callout {
+    margin-block: var(--space-6);
+    padding-left: var(--space-5);
+    border-left: 4px solid var(--pop);
+  }
+  mark {
+    padding: 0.05em 0.35em;
+    margin-left: -0.35em;
+    background: linear-gradient(100deg, transparent 0 2%, var(--lime) 2% 97%, transparent 97%);
+    color: var(--dark);
+    font-weight: 800;
+    box-decoration-break: clone;
+  }
+  .text {
+    margin-top: var(--space-2);
+    font-size: var(--fs-lead);
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .text :global(p + p) {
+    margin-top: var(--space-3);
+  }
+</style>

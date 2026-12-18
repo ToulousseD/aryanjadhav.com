@@ -1,12 +1,12 @@
 {
   "settings": {
     "showDraftBar": true,
-    "draftBarText": "Draft: grey text is placeholder.",
+    "draftBarText": "Draft. Grey text is a placeholder.",
     "cvPdf": ""
   },
   "meta": {
     "name": "Aryan Jadhav",
-    "description": "Aryan Jadhav studies how interface design shapes people's choices and their trust in AI. Portfolio of UX research, design and behavioural research.",
+    "description": "Aryan Jadhav studies how screens shape the choices people make, and when people should trust AI.",
     "skipLink": "Skip to content"
   },
   "nav": {
@@ -34,8 +34,8 @@
     ]
   },
   "footer": {
-    "heading": "Get in touch",
-    "lead": "PH: One line inviting faculty or recruiters to write, and what you are happy to talk about.",
+    "heading": "Say hi",
+    "lead": "",
     "email": "aryanjadhav090304@gmail.com",
     "copyLabel": "Copy email",
     "copiedLabel": "Copied",
@@ -57,25 +57,25 @@
         "href": "/cv/"
       }
     ],
-    "smallPrint": "Built by Aryan Jadhav with Astro. Set in Atkinson Hyperlegible Next, a typeface the Braille Institute designed for legibility."
+    "smallPrint": "Made by Aryan Jadhav. Set in Atkinson Hyperlegible Next, a font made to be easy to read."
   },
   "home": {
-    "title": "Aryan Jadhav, HCI and behavioural research",
-    "description": "Aryan Jadhav studies how interface design shapes people's choices and their trust in AI. Selected UX research, design and research projects.",
+    "title": "Aryan Jadhav: design, choices and trust in AI",
+    "description": "Aryan Jadhav studies how screens shape the choices people make, and when people should trust AI.",
     "hero": {
       "greeting": "Hi, I'm Aryan Jadhav",
-      "headlineStart": "I study how interface design shapes people's",
+      "headlineStart": "I study how screens shape people's",
       "headlineWords": ["choices", "trust in AI", "confidence"],
       "headlineEnd": ".",
-      "lead": "PH: One line on what you study, in your own words.",
-      "status": "B.Tech Computer Science and Engineering, LNMIIT Jaipur. Graduating May 2027.",
-      "applying": "PH: One line on the HCI master's programmes you are applying to.",
+      "lead": "",
+      "status": "Computer science student at LNMIIT Jaipur. Graduating in 2027.",
+      "applying": "PH: The HCI master's programmes you're applying to, in one line.",
       "primaryButton": {
-        "label": "See selected work",
+        "label": "See my work",
         "href": "#selected-work"
       },
       "secondaryButton": {
-        "label": "Read the CV",
+        "label": "CV",
         "href": "/cv/"
       },
       "photo": {
@@ -84,35 +84,35 @@
       }
     },
     "interests": {
-      "heading": "Research interests",
+      "heading": "What I'm curious about",
       "items": [
         {
-          "text": "Human-computer interaction",
+          "text": "How people use screens",
           "doodle": "cursor",
           "tone": "sky"
         },
         {
-          "text": "Digital nudging and choice architecture",
+          "text": "Small nudges that change choices",
           "doodle": "fork-road",
           "tone": "lime"
         },
         {
-          "text": "Behavioural research methods",
+          "text": "Measuring what people do",
           "doodle": "line-chart",
           "tone": "peach"
         },
         {
-          "text": "Human-centred and explainable AI",
+          "text": "AI people can rightly trust",
           "doodle": "balance-scale",
           "tone": "lilac"
         }
       ]
     },
     "figure": {
-      "heading": "How a nudged choice is built",
-      "intro": "The parts of a screen my research looks at. Point at or tab to a note to highlight its part.",
+      "heading": "How a nudge works",
+      "intro": "Point at a note to see its part.",
       "label": "Annotated example of a nudged checkout screen",
-      "caption": "An example checkout screen, annotated.",
+      "caption": "A pretend checkout screen.",
       "screenTitle": "Choose delivery",
       "standard": {
         "name": "Standard",
@@ -134,44 +134,44 @@
       "continue": "Continue",
       "annotations": {
         "default": {
-          "title": "Default option",
-          "text": "Pre-selected, so doing nothing is a choice."
+          "title": "Picked for you",
+          "text": "Doing nothing is still a choice."
         },
         "norm": {
-          "title": "Social norm cue",
-          "text": "Tells people what others picked."
+          "title": "What others did",
+          "text": "We copy the crowd."
         },
         "ai": {
-          "title": "AI suggestion with a reason",
-          "text": "An explanation can raise trust, right or wrong."
+          "title": "AI advice with a reason",
+          "text": "A reason makes us trust it, right or wrong."
         },
         "confidence": {
-          "title": "Decision confidence",
-          "text": "What my scale study measures."
+          "title": "How sure you feel",
+          "text": "What my study measures."
         }
       }
     },
     "selectedWork": {
-      "heading": "Selected work",
-      "intro": "PH: One sentence on what ties these four projects together.",
+      "heading": "My work",
+      "intro": "",
       "items": ["work/bim-handoff", "research/nudging-scale", "research/trust-calibration", "work/museum-app"]
     },
     "moreProjects": {
-      "heading": "More projects",
+      "heading": "Other projects",
       "items": [
         {
-          "title": "Maintell: predictive maintenance dashboard",
-          "meta": "Engineering project · Aug – Dec 2025",
+          "title": "Maintell: a warning before machines break",
+          "meta": "Team project · 2025",
           "href": "/work/predictive-maintenance/"
         },
         {
-          "title": "Explainable threat modelling for cyber-physical systems",
-          "meta": "Research · Jan – May 2026",
+          "title": "Spotting attacks on industrial sensors, and saying why",
+          "meta": "Research · 2026",
           "href": "/research/#xai-threat-modeling"
         },
         {
-          "title": "IndiVision-Festival: cultural vision dataset and ViT ablation",
-          "meta": "Course project · Jan – May 2026",
+          "title": "IndiVision: teaching AI about Indian festivals",
+          "meta": "Team project · 2026",
           "href": "/research/#indivision"
         }
       ]
@@ -179,164 +179,136 @@
   },
   "work": {
     "title": "Work",
-    "description": "UX research, design and engineering projects by Aryan Jadhav.",
-    "intro": "PH: Two sentences introducing your design and engineering work, and how research shapes it.",
-    "researchLine": "Looking for the studies and the paper?",
+    "description": "Design and research projects by Aryan Jadhav.",
+    "intro": "",
+    "researchLine": "Looking for the research?",
     "researchLinkLabel": "See research"
   },
   "research": {
     "title": "Research",
-    "description": "Aryan Jadhav's research on digital nudging, trust calibration in AI-assisted interfaces and explainable AI.",
-    "intro": "PH: Two sentences on the questions that drive your research.",
-    "interestsHeading": "Interests and where they show up",
+    "description": "Aryan Jadhav's research on nudges, trust in AI and AI that explains itself.",
+    "intro": "",
+    "interestsHeading": "What I study",
     "interests": [
       {
-        "title": "Human-computer interaction",
-        "text": "PH: One line on what draws you to HCI.",
+        "title": "How people use screens",
+        "text": "",
+        "doodle": "cursor",
         "links": [
           {
-            "label": "Relay: BIM client handoff",
+            "label": "Relay",
             "href": "/work/bim-handoff/"
           },
           {
-            "label": "Museum booking app",
+            "label": "Museum app",
             "href": "/work/museum-app/"
           },
           {
-            "label": "Maintell: predictive maintenance dashboard",
+            "label": "Maintell",
             "href": "/work/predictive-maintenance/"
           }
-        ],
-        "doodle": "cursor"
+        ]
       },
       {
-        "title": "Digital nudging and choice architecture",
-        "text": "PH: One line on what you want to understand about nudges.",
+        "title": "Small nudges that change choices",
+        "text": "",
+        "doodle": "fork-road",
         "links": [
           {
-            "label": "Perceived Digital Nudging Scale",
+            "label": "Nudging scale",
             "href": "/research/nudging-scale/"
           }
-        ],
-        "doodle": "fork-road"
+        ]
       },
       {
-        "title": "Behavioural research methods",
-        "text": "PH: One line on the methods you use and want to learn.",
+        "title": "Measuring what people do",
+        "text": "",
+        "doodle": "line-chart",
         "links": [
           {
-            "label": "Perceived Digital Nudging Scale",
+            "label": "Nudging scale",
             "href": "/research/nudging-scale/"
           },
           {
-            "label": "Relay: walkthrough interviews",
+            "label": "Relay interviews",
             "href": "/work/bim-handoff/"
           }
-        ],
-        "doodle": "line-chart"
+        ]
       },
       {
-        "title": "Human-centred and explainable AI",
-        "text": "PH: One line on why calibrated trust in AI matters to you.",
+        "title": "AI people can rightly trust",
+        "text": "",
+        "doodle": "balance-scale",
         "links": [
           {
-            "label": "Trust calibration paper",
+            "label": "Trust paper",
             "href": "/research/trust-calibration/"
           },
           {
-            "label": "Explainable threat modelling",
+            "label": "Attack spotting",
             "href": "#xai-threat-modeling"
           },
           {
-            "label": "IndiVision-Festival",
+            "label": "IndiVision",
             "href": "#indivision"
           }
-        ],
-        "doodle": "balance-scale"
+        ]
       }
     ],
-    "publicationsHeading": "Publications",
-    "publicationLinkLabel": "Read about the paper",
-    "projectsHeading": "Research projects",
+    "publicationsHeading": "Paper",
+    "publicationLinkLabel": "About the paper",
+    "projectsHeading": "Projects",
     "projectLinkLabel": "Read the study",
     "projects": [
       {
         "id": "xai-threat-modeling",
-        "title": "Explainable threat modelling for cyber-physical systems",
+        "title": "Spotting attacks on industrial sensors, and saying why",
         "meta": [
           {
-            "label": "Dates",
+            "label": "When",
             "value": "Jan – May 2026"
           },
           {
-            "label": "Supervisor",
+            "label": "With",
             "value": "Dr. Ashish Kumar Dwivedi, LNMIIT"
-          },
-          {
-            "label": "Data",
-            "value": "SWaT industrial control dataset"
-          },
-          {
-            "label": "Model",
-            "value": "LSTM autoencoder with attention, hardened with weighted adversarial training"
           }
         ],
-        "chips": [
-          "1.4M+ samples",
-          "36 attack scenarios",
-          "AUC 0.997",
-          "96% accuracy",
-          "86% recall",
-          "STRIDE-linked explanations"
-        ],
-        "text": "PH: Two or three sentences on the question, what you built and what the explanations let an analyst do."
+        "chips": ["1.4M+ samples", "36 attacks", "AUC 0.997", "96% accuracy", "86% recall"],
+        "text": "I trained a model to spot attacks on an industrial control system's sensors. It also says what kind of threat each attack looks like, so a person can check it."
       },
       {
         "id": "indivision",
-        "title": "IndiVision-Festival: cultural vision dataset and ViT ablation",
+        "title": "IndiVision: teaching AI about Indian festivals",
         "meta": [
           {
-            "label": "Dates",
+            "label": "When",
             "value": "Jan – May 2026"
           },
           {
-            "label": "Context",
-            "value": "Course project, team of 5"
-          },
-          {
-            "label": "Model",
-            "value": "Fine-tuned ViT-Base"
+            "label": "With",
+            "value": "A team of 5"
           }
         ],
-        "chips": [
-          "2,500 festival images",
-          "87.8% accuracy",
-          "144 attention heads ablated",
-          "7.6% high-importance, all in early layers"
-        ],
-        "text": "PH: Two or three sentences on the Western-centric bias problem and what the ablation showed."
+        "chips": ["2,500 photos", "87.8% accuracy", "144 attention heads tested", "only 7.6% mattered most"],
+        "text": "Most photo sets that train AI are Western. We made one with 2,500 photos of Indian festivals, then tested which parts of the model really matter."
       }
     ]
   },
   "about": {
     "title": "About",
-    "description": "About Aryan Jadhav: the story so far, and leadership and writing outside the lab.",
+    "description": "About Aryan Jadhav.",
     "heading": "About me",
     "portrait": {
       "file": "",
       "alt": "Portrait of Aryan Jadhav"
     },
-    "bio": [
-      "PH: Paragraph one. Who you are and what you study.",
-      "PH: Paragraph two. How you came to HCI and behavioural research, and what you have learnt so far.",
-      "PH: Paragraph three. What you want to study in a master's programme, and why."
-    ],
-    "leadershipHeading": "Leadership and writing",
+    "bio": ["PH: Who you are, in two short lines.", "PH: Why you love this work, in two short lines."],
+    "leadershipHeading": "Outside class",
     "leadership": [
       {
-        "title": "Content creator, TEDxLNMIIT",
+        "title": "TEDxLNMIIT, content writer",
         "dates": "2024, 2025",
-        "text": "Wrote event content and emails, and worked with speakers to refine their scripts. One of 6 content writers in 2024 and 5 in 2025, in a core team of about 40.",
+        "text": "I wrote the event's words and emails, and helped speakers polish their talks.",
         "photos": [
           {
             "file": "",
@@ -353,9 +325,9 @@
         ]
       },
       {
-        "title": "Head organiser, Ganesh Chaturthi, LNMIIT",
+        "title": "Ganesh Chaturthi at LNMIIT, head organiser",
         "dates": "2025",
-        "text": "Led a 50-member team to run a 3-day festival, from the idol installation and dhol-tasha processions to games, prayers and the gulal celebration. Funded by the college and student contributions, with about 1,000 attendees across all events.",
+        "text": "I led a team of 50 to run a 3-day festival for about 1,000 people.",
         "photos": [
           {
             "file": "",
@@ -366,22 +338,22 @@
         ]
       },
       {
-        "title": "Member, Media Cell and Literary Committee, LNMIIT",
+        "title": "Media Cell and Literary Committee, member",
         "dates": "2023 – 2025",
-        "text": "PH: One sentence on what you did for the Media Cell and the Literary Committee.",
+        "text": "PH: What you did there, in one line.",
         "photos": []
       }
     ],
-    "cvLine": "Education, certifications and skills are on the CV page.",
-    "cvLinkLabel": "Go to the CV"
+    "cvLine": "School, certificates and skills are on my CV.",
+    "cvLinkLabel": "See CV"
   },
   "cv": {
     "title": "CV",
-    "description": "The CV of Aryan Jadhav, B.Tech Computer Science and Engineering at LNMIIT Jaipur.",
-    "heading": "Curriculum vitae",
-    "intro": "Aryan Manoj Jadhav. B.Tech Computer Science and Engineering, LNMIIT Jaipur, graduating May 2027.",
+    "description": "Aryan Jadhav's CV.",
+    "heading": "CV",
+    "intro": "B.Tech in Computer Science, LNMIIT Jaipur. Graduating May 2027.",
     "downloadLabel": "Download CV (PDF)",
-    "pdfMissing": "PH: PDF download goes here once the version without phone number and address is ready.",
+    "pdfMissing": "PH: PDF download, once the version without phone and address is ready.",
     "sections": [
       {
         "heading": "Research interests",
@@ -412,7 +384,7 @@
               "href": "/work/bim-handoff/"
             },
             "bullets": [
-              "Project: Relay, improving asynchronous client communication in distributed BIM projects.",
+              "Project: Relay: one question, two time zones.",
               "Ran a self-directed, user-centred study of how India-based Building Information Modelling (BIM) teams communicate with overseas clients who have little or no overlap in working hours, a handoff process that had never been formally studied or designed.",
               "Interviewed 5 team members as they walked through their daily workflow, and mapped friction points in the clarification handoff between modellers and clients, where questions about missing drawings, ambiguous scope items or design conflicts often waited a full working day for a reply, and unclear answers added further cycles.",
               "Designed a Figma prototype of a new clarification handoff, aimed at getting clear, complete answers from clients in a single cycle, reviewed it with the same 5 participants, and handed the final prototype over to the company."
@@ -478,7 +450,7 @@
         "heading": "Projects",
         "entries": [
           {
-            "title": "Public museum app, Google UX Design Certificate capstone",
+            "title": "A museum app that answers before you ask (Google UX Design Certificate capstone)",
             "org": "",
             "dates": "Aug – Sep 2026",
             "link": {
@@ -492,7 +464,7 @@
             ]
           },
           {
-            "title": "Maintell: predictive maintenance system (course project, team of 4)",
+            "title": "Maintell: a warning before machines break (course project, team of 4)",
             "org": "",
             "dates": "Aug – Dec 2025",
             "link": {
@@ -593,22 +565,23 @@
     "backLabel": "All work",
     "backLabelResearch": "All research",
     "tocLabel": "On this page",
-    "nextLabel": "Next case study",
+    "nextLabel": "Next",
     "draftIllustration": "Draft illustration",
     "citationLabel": "Citation",
     "paperLinkLabel": "Read the paper",
-    "paperLinkMissing": "PH: Link to the paper once the URL is available."
+    "paperLinkMissing": "PH: Link to the paper.",
+    "openFull": "Open full size"
   },
   "notFound": {
     "title": "Page not found",
-    "text": "This page doesn't exist, or it has moved.",
+    "text": "This page isn't here.",
     "links": [
       {
-        "label": "Go to the home page",
+        "label": "Go home",
         "href": "/"
       },
       {
-        "label": "See the work",
+        "label": "See my work",
         "href": "/work/"
       }
     ]
