@@ -267,8 +267,8 @@ const fullSentence = `${hero.headlineStart} ${words.slice(0, -1).join(', ')} and
   .portrait {
     position: relative;
     z-index: 1;
-    /* Upright and nearly even, so the photo sits straight */
-    border-radius: 50% 50% 47% 53% / 44% 44% 56% 56%;
+    /* A true oval, so the photo sits level */
+    border-radius: 50%;
     overflow: hidden;
     border: 3px solid var(--dark);
   }
@@ -286,10 +286,9 @@ const fullSentence = `${hero.headlineStart} ${words.slice(0, -1).join(', ')} and
   }
   .blob {
     position: absolute;
-    inset: 6% -8% -6% 6%;
-    border-radius: 56% 44% 52% 48% / 48% 58% 42% 52%;
+    inset: 5% -5% -5% 5%;
+    border-radius: 50%;
     background: var(--lime);
-    rotate: -8deg;
   }
   .hero-art :global(.d) {
     position: absolute;
