@@ -58,7 +58,7 @@ const fullSentence = `${hero.headlineStart} ${words.slice(0, -1).join(', ')} and
 
     <div class="hero-art">
       <div class="blob blob-back" aria-hidden="true"></div>
-      <div class="portrait">
+      <div class="portrait" data-bird-perch>
         <Photo
           file={hero.photo.file}
           alt={hero.photo.alt}
@@ -137,8 +137,10 @@ const fullSentence = `${hero.headlineStart} ${words.slice(0, -1).join(', ')} and
 </Base>
 
 <script>
-  import { startBird } from '../scripts/bird';
-  startBird();
+  import { startThread } from '../scripts/thread';
+  import { startPacer } from '../scripts/pacer';
+  startThread();
+  startPacer();
 
   // Headline pill: steps through the words once (under five seconds, so it needs no pause
   // control) and settles on the first word. Off for reduced motion. The h1 also carries the

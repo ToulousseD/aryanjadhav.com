@@ -74,6 +74,10 @@ const ogUrl = new URL(ogImage, Astro.site);
     <Footer />
     <script>
       import '../scripts/motion.ts';
+      import { startBird } from '../scripts/bird';
+      import { startStage } from '../scripts/stage';
+      startBird();
+      startStage();
     </script>
   </body>
 </html>

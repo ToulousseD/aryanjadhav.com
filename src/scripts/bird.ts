@@ -1,36 +1,42 @@
 /**
- * Home page bird: a little orange bird with a deeper orange wing and a cream belly, cousin of the header pet, that lives on the whole home page.
- * It flies slowly after the cursor, perches on it when the cursor rests, flutters off when the
- * cursor moves, and dozes if left alone. Click it for hearts.
+ * The bird mascot, on every page.
  *
- * Cheap to run: it is drawn on one small canvas that is moved with a transform, so the page
- * itself never repaints. Off on touch screens and when the visitor asks for less motion,
- * and paused while the tab is hidden.
+ * - With a mouse, it flies slowly after the cursor, perches on its tip when the cursor rests,
+ *   flutters off when it moves, and dozes if left alone.
+ * - If the page has a home for it ([data-bird-perch], the photo on the home page), it sits on
+ *   top of that whenever it's in view and goes to sleep. Scroll it out of view and the bird
+ *   comes flying after you; scroll back and it flies home again.
+ * - If the page has a stage ([data-mascot-stage], the footer), the bird flies
+ *   down into it when it comes into view and hands over to the scene there
+ *   (events: mascot:bird-arrive / mascot:bird-leave, and mascot:bird-toggle for the switch).
+ * - Click it for hearts. A switch in the corner hides it, and the choice is remembered.
+ *
+ * Cheap: one small canvas moved with a transform. Off for reduced motion; on touch screens
+ * it only appears in its home.
  */
+import { drawBird, drawHeart, drawZzz, readInk, type Eyes } from './mascots';
 
-type RGB = [number, number, number];
-const rgb = (c: RGB, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
-
-const SIZE = 140; // canvas box, CSS px
-const OX = 70; // where the bird's feet sit inside the box
+const SIZE = 140;
+const OX = 70;
 const OY = 92;
 
-function readInk(): RGB {
-  const probe = document.createElement('canvas').getContext('2d')!;
-  probe.fillStyle = '#0c1e35';
-  probe.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--dark').trim() || '#0c1e35';
-  probe.fillRect(0, 0, 1, 1);
-  const d = probe.getImageData(0, 0, 1, 1).data;
-  return [d[0], d[1], d[2]];
+export function birdIsOn() {
+  try {
+    return localStorage.getItem('bird') !== 'off';
+  } catch {
+    return true;
+  }
 }
 
 export function startBird() {
-  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const perchEl = document.querySelector<HTMLElement>('[data-bird-perch]');
+  if (!fine && !perchEl) return;
 
   const cv = document.createElement('canvas');
-  cv.className = 'home-bird';
+  cv.className = 'mascot-bird';
   cv.setAttribute('aria-hidden', 'true');
   const dpr = Math.min(2, devicePixelRatio || 1);
   cv.width = SIZE * dpr;
@@ -46,42 +52,6 @@ export function startBird() {
     willChange: 'transform',
   });
   document.body.append(cv);
-
-  // On/off switch in the bottom corner. The choice is remembered.
-  let on = true;
-  try {
-    on = localStorage.getItem('bird') !== 'off';
-  } catch {}
-  const sw = document.createElement('button');
-  sw.type = 'button';
-  sw.className = 'bird-switch';
-  sw.setAttribute('role', 'switch');
-  sw.innerHTML =
-    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg><span class="bird-switch-label"></span><span class="bird-switch-track" aria-hidden="true"><span></span></span>';
-  const label = sw.querySelector<HTMLElement>('.bird-switch-label')!;
-  const syncSwitch = () => {
-    sw.setAttribute('aria-checked', String(on));
-    label.textContent = 'Bird';
-    sw.title = on ? 'Hide the bird' : 'Bring the bird back';
-    cv.style.display = on ? '' : 'none';
-  };
-  sw.addEventListener('click', () => {
-    on = !on;
-    try {
-      localStorage.setItem('bird', on ? 'on' : 'off');
-    } catch {}
-    if (on) {
-      // fly back in from the top right
-      x = innerWidth + 60;
-      y = 120;
-      vx = vy = 0;
-      mode = 'fly';
-      hearts.length = 0;
-    }
-    syncSwitch();
-    wake();
-  });
-  document.body.append(sw);
   const c = cv.getContext('2d')!;
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
 
@@ -91,15 +61,16 @@ export function startBird() {
     attributeFilter: ['data-theme'],
   });
 
-  // Bird state. Position is the feet, in viewport px. It starts off-screen, top right.
+  // ---- state. Position is the feet, in viewport px.
+  type Mode = 'fly' | 'perch' | 'flee' | 'home' | 'nest' | 'stage' | 'away' | 'gone';
+  let mode: Mode = 'gone';
   let x = innerWidth + 60;
   let y = 120;
   let vx = 0;
   let vy = 0;
   let face = -1;
-  let mode: 'fly' | 'perch' | 'flee' = 'fly';
   let fleeFor = 0;
-  let perchedFor = 0;
+  let still = 0; // seconds sitting in one place
   let t = 0;
   let flap = 0;
   let blinkIn = 2;
@@ -110,7 +81,6 @@ export function startBird() {
   let hopV = 0;
   const hearts: { x: number; y: number; vx: number; life: number }[] = [];
 
-  // Pointer
   let px = -1;
   let py = -1;
   let seen = false;
@@ -118,6 +88,60 @@ export function startBird() {
   let perchX = 0;
   let perchY = 0;
 
+  // ---- the switch
+  let on = birdIsOn();
+  const sw = document.createElement('button');
+  sw.type = 'button';
+  sw.className = 'bird-switch';
+  sw.setAttribute('role', 'switch');
+  sw.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg><span class="bird-switch-label">Bird</span><span class="bird-switch-track" aria-hidden="true"><span></span></span>';
+  const syncSwitch = () => {
+    sw.setAttribute('aria-checked', String(on));
+    sw.title = on ? 'Hide the bird' : 'Bring the bird back';
+    cv.style.display = on ? '' : 'none';
+  };
+  sw.addEventListener('click', () => {
+    on = !on;
+    try {
+      localStorage.setItem('bird', on ? 'on' : 'off');
+    } catch {}
+    dispatchEvent(new CustomEvent('mascot:bird-toggle', { detail: { on } }));
+    if (on) {
+      x = innerWidth + 60;
+      y = 120;
+      vx = vy = 0;
+      mode = 'gone';
+      hearts.length = 0;
+    }
+    syncSwitch();
+    wake();
+  });
+  document.body.append(sw);
+
+  // ---- where home is: on top of the photo, a little left of centre, right on its curved edge
+  const homePoint = () => {
+    if (!perchEl) return null;
+    const r = perchEl.getBoundingClientRect();
+    if (!r.width) return null;
+    const a = r.width / 2;
+    const b = r.height / 2;
+    const hx = r.left + a - r.width * 0.12;
+    const k = (hx - (r.left + a)) / a;
+    const hy = r.top + b - b * Math.sqrt(1 - k * k) + 3;
+    const visible = hy > 30 && hy < innerHeight - 30 && r.bottom > 0;
+    return { x: hx, y: hy, visible };
+  };
+  const stagePoint = () => {
+    const el = document.querySelector<HTMLElement>('[data-mascot-stage]');
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    if (!r.width) return null;
+    const visible = r.top < innerHeight - 90 && r.bottom > 120;
+    return { x: r.left + r.width * 0.35, y: r.top + r.height * 0.45, visible, rect: r };
+  };
+
+  // ---- input
   addEventListener(
     'pointermove',
     (e) => {
@@ -127,25 +151,22 @@ export function startBird() {
       lastMove = performance.now();
       seen = true;
       if (mode === 'perch' && Math.hypot(px - perchX, py - perchY) > 6) {
-        // Startled: off it goes, up and away from the way the cursor moved.
         mode = 'flee';
         fleeFor = rand(0.6, 0.9);
         const away = Math.random() < 0.5 ? -1 : 1;
         vx = away * rand(280, 420);
         vy = -rand(320, 460);
         face = Math.sign(vx);
-        perchedFor = 0;
+        still = 0;
       }
       wake();
     },
     { passive: true },
   );
   addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 || !on) return;
-    const hx = x;
-    const hy = y - hop - 16;
-    if (Math.hypot(e.clientX - hx, e.clientY - hy) > 24) return;
-    happy = 1.6;
+    if (e.button !== 0 || !on || mode === 'gone' || mode === 'away') return;
+    if (Math.hypot(e.clientX - x, e.clientY - (y - hop - 16)) > 26) return;
+    happy = 2.2;
     if (hop <= 0) hopV = 240;
     squash = -0.15;
     for (let i = 0; i < 5; i++)
@@ -162,43 +183,114 @@ export function startBird() {
     }
   }
   document.addEventListener('visibilitychange', wake);
+  addEventListener('scroll', wake, { passive: true });
+
+  const flyTo = (tx: number, ty: number, top: number, dt: number) => {
+    const dx = tx - x;
+    const dy = ty - y;
+    const d = Math.hypot(dx, dy) || 1;
+    const speed = Math.min(top, d * 2.6);
+    const k = Math.min(1, dt * 3);
+    vx += ((dx / d) * speed - vx) * k;
+    vy += ((dy / d) * speed - vy) * k;
+    if (Math.abs(vx) > 12) face = Math.sign(vx);
+    return d;
+  };
 
   function step(dt: number, now: number) {
     t += dt;
-    const still = now - lastMove > 650;
+    const home = homePoint();
+    const stage = fine ? stagePoint() : null;
 
-    if (mode === 'flee') {
-      fleeFor -= dt;
-      vx *= Math.pow(0.4, dt);
-      vy = vy * Math.pow(0.4, dt) + 120 * dt;
-      if (fleeFor <= 0) mode = 'fly';
-    } else if (mode === 'fly' && seen) {
-      // Slowly follow. While the cursor moves, hover a little above and beside it;
-      // once it rests, come in and land on its tip.
-      const tx = still ? px : px - face * 46;
-      const ty = still ? py : py - 44;
-      const dx = tx - x;
-      const dy = ty - y;
-      const d = Math.hypot(dx, dy) || 1;
-      const speed = Math.min(230, d * 2.2);
-      const k = Math.min(1, dt * 2.6);
-      vx += ((dx / d) * speed - vx) * k;
-      vy += ((dy / d) * speed - vy) * k;
-      if (Math.abs(vx) > 12) face = Math.sign(vx);
-      if (still && d < 10) {
-        mode = 'perch';
-        perchX = px;
-        perchY = py;
-        vx = vy = 0;
-        squash = 0.22;
+    // Decide where the bird belongs right now.
+    if (home?.visible) {
+      if (mode !== 'nest' && mode !== 'home') {
+        if (mode === 'gone') {
+          // first sight (or just switched on): already sitting there
+          mode = 'nest';
+          x = home.x;
+          y = home.y;
+          still = 0;
+        } else {
+          if (mode === 'away') dispatchEvent(new CustomEvent('mascot:bird-leave'));
+          mode = 'home';
+        }
       }
+    } else if (stage?.visible) {
+      if (mode !== 'stage' && mode !== 'away') {
+        if (mode === 'gone' || mode === 'nest') {
+          x = stage.x + 200;
+          y = stage.y - 260;
+        }
+        mode = 'stage';
+      }
+    } else if (mode === 'nest' || mode === 'home' || mode === 'stage' || mode === 'away' || mode === 'gone') {
+      if (!fine) mode = 'gone';
+      else {
+        if (mode === 'away' && stage) {
+          dispatchEvent(new CustomEvent('mascot:bird-leave'));
+          x = Math.min(innerWidth - 40, Math.max(40, stage.x));
+          y = Math.min(innerHeight - 20, stage.y);
+        } else if ((mode === 'nest' || mode === 'gone') && home) {
+          // comes flying in from where home was, now off screen
+          x = home.x;
+          y = home.y < 0 ? -30 : innerHeight + 30;
+        }
+        mode = 'fly';
+        vx = vy = 0;
+      }
+    }
+
+    const stillCursor = now - lastMove > 650;
+    switch (mode) {
+      case 'flee':
+        fleeFor -= dt;
+        vx *= Math.pow(0.4, dt);
+        vy = vy * Math.pow(0.4, dt) + 120 * dt;
+        if (fleeFor <= 0) mode = 'fly';
+        break;
+      case 'fly':
+        if (seen) {
+          const d = flyTo(stillCursor ? px : px - face * 46, stillCursor ? py : py - 44, 230, dt);
+          if (stillCursor && d < 10) {
+            mode = 'perch';
+            perchX = px;
+            perchY = py;
+            vx = vy = 0;
+            squash = 0.22;
+            still = 0;
+          }
+        }
+        break;
+      case 'home':
+        if (home && flyTo(home.x, home.y, 420, dt) < 6) {
+          mode = 'nest';
+          vx = vy = 0;
+          squash = 0.22;
+          still = 0;
+        }
+        break;
+      case 'stage':
+        if (stage && flyTo(stage.x, stage.y, 420, dt) < 18) {
+          mode = 'away';
+          vx = vy = 0;
+          const r = stage.rect;
+          dispatchEvent(
+            new CustomEvent('mascot:bird-arrive', { detail: { x: x - r.left, y: y - r.top, face } }),
+          );
+        }
+        break;
     }
 
     if (mode === 'perch') {
       x += (px - x) * Math.min(1, dt * 20);
       y += (py - y) * Math.min(1, dt * 20);
-      perchedFor += dt;
-    } else {
+      still += dt;
+    } else if (mode === 'nest' && home) {
+      x = home.x;
+      y = home.y;
+      still += dt;
+    } else if (mode !== 'away' && mode !== 'gone') {
       x += vx * dt;
       y += vy * dt;
       flap += dt * (mode === 'flee' ? 26 : 16);
@@ -215,14 +307,12 @@ export function startBird() {
     }
     squash *= Math.pow(0.003, dt);
     happy = Math.max(0, happy - dt * 0.6);
-
     blinkIn -= dt;
     if (blinkIn <= 0) {
       blink = 0.13;
       blinkIn = rand(1.8, 4.5);
     }
     blink = Math.max(0, blink - dt);
-
     if (happy > 0.9 && Math.random() < dt * 3)
       hearts.push({ x: OX + rand(-14, 14), y: OY - 36, vx: rand(-15, 15), life: 1 });
     for (const h of hearts) {
@@ -233,146 +323,26 @@ export function startBird() {
     while (hearts.length && hearts[0].life <= 0) hearts.shift();
   }
 
-  function heart(hx: number, hy: number, a: number) {
-    const s = 5.5;
-    c.fillStyle = `rgba(255,79,43,${a})`;
-    c.beginPath();
-    c.moveTo(hx, hy + s * 0.9);
-    c.bezierCurveTo(hx - s * 1.6, hy - s * 0.2, hx - s * 0.6, hy - s * 1.3, hx, hy - s * 0.4);
-    c.bezierCurveTo(hx + s * 0.6, hy - s * 1.3, hx + s * 1.6, hy - s * 0.2, hx, hy + s * 0.9);
-    c.fill();
-  }
-
   function draw() {
     c.clearRect(0, 0, SIZE, SIZE);
-    const line = rgb(ink);
-    const perched = mode === 'perch';
-    const asleep = perched && perchedFor > 9;
+    if (mode === 'away' || mode === 'gone') return;
+    const sitting = mode === 'perch' || mode === 'nest';
+    // At home it nods off quickly; on the cursor it takes a while.
+    const asleep = sitting && happy < 0.3 && still > (mode === 'nest' ? 1.5 : 9);
+    const eyes: Eyes = asleep || blink > 0 ? 'closed' : happy > 0.4 ? 'happy' : 'open';
     const breathe = Math.sin(t * (asleep ? 1.8 : 3.2)) * 0.035;
-    const bob = perched ? 0 : Math.sin(flap * 0.5) * 2;
-
-    c.save();
-    c.translate(OX, OY - hop + bob);
-    c.scale(face * (1 + squash + breathe), 1 - squash - breathe);
-    c.lineWidth = 2.2;
-    c.lineJoin = 'round';
-    c.lineCap = 'round';
-    c.strokeStyle = line;
-
-    // feet, gripping the cursor when perched, tucked when flying
-    if (perched) {
-      for (const f of [-5, 5]) {
-        c.beginPath();
-        c.moveTo(f, -6);
-        c.lineTo(f, 0);
-        c.moveTo(f - 3, 0);
-        c.lineTo(f + 3, 0);
-        c.stroke();
-      }
-    } else {
-      c.beginPath();
-      c.moveTo(-4, -6);
-      c.lineTo(-7, -2);
-      c.moveTo(4, -6);
-      c.lineTo(1, -2);
-      c.stroke();
-    }
-
-    const by = -22; // body centre
-    // tail
-    c.fillStyle = '#d9480f';
-    c.beginPath();
-    c.moveTo(-14, by + 2);
-    c.lineTo(-29, by - 6);
-    c.lineTo(-27, by + 4);
-    c.lineTo(-30, by + 10);
-    c.closePath();
-    c.fill();
-    c.stroke();
-    // body: orange, with a cream belly
-    c.fillStyle = '#ff7a1a';
-    c.beginPath();
-    c.ellipse(0, by, 19, 16, 0, 0, Math.PI * 2);
-    c.fill();
-    c.save();
-    c.clip();
-    c.fillStyle = '#ffe3a3';
-    c.beginPath();
-    c.ellipse(7, by + 9, 13, 10, -0.25, 0, Math.PI * 2);
-    c.fill();
-    c.restore();
-    c.beginPath();
-    c.ellipse(0, by, 19, 16, 0, 0, Math.PI * 2);
-    c.stroke();
-    // crest
-    c.beginPath();
-    c.moveTo(4, by - 15);
-    c.quadraticCurveTo(2, by - 24, 8, by - 26);
-    c.moveTo(7, by - 15);
-    c.quadraticCurveTo(8, by - 22, 13, by - 22);
-    c.stroke();
-    // wing: deeper orange, folded when perched, flapping when flying
-    c.fillStyle = '#d9480f';
-    c.save();
-    c.translate(-3, by - 1);
-    const a = perched ? 0.15 : -0.9 + Math.sin(flap) * 1.1;
-    c.rotate(a);
-    c.beginPath();
-    c.ellipse(-6, 0, 11, 7, -0.2, 0, Math.PI * 2);
-    c.fill();
-    c.stroke();
-    c.restore();
-    // cheek
-    const blush = Math.min(1, happy);
-    c.fillStyle = `rgba(255,140,160,${0.35 + 0.55 * blush})`;
-    c.beginPath();
-    c.ellipse(9, by + 5, 4.5, 2.8, 0, 0, Math.PI * 2);
-    c.fill();
-    // beak
-    c.fillStyle = '#ffd23f';
-    c.beginPath();
-    c.moveTo(16, by - 4);
-    c.lineTo(26, by);
-    c.lineTo(16, by + 3);
-    c.closePath();
-    c.fill();
-    c.stroke();
-    // eye
-    const ex = 8;
-    const ey = by - 5;
-    if (asleep || blink > 0) {
-      c.beginPath();
-      c.moveTo(ex - 4, ey);
-      c.quadraticCurveTo(ex, ey + 4, ex + 4, ey);
-      c.stroke();
-    } else if (happy > 0.4) {
-      c.beginPath();
-      c.moveTo(ex - 4, ey + 2);
-      c.quadraticCurveTo(ex, ey - 5, ex + 4, ey + 2);
-      c.stroke();
-    } else {
-      c.fillStyle = '#fff';
-      c.beginPath();
-      c.ellipse(ex, ey, 5, 5.5, 0, 0, Math.PI * 2);
-      c.fill();
-      c.stroke();
-      c.fillStyle = '#0c1e35';
-      c.beginPath();
-      c.arc(ex + 1.5, ey + (perched ? 0.5 : -0.5), 2.6, 0, Math.PI * 2);
-      c.fill();
-    }
-    c.restore();
-
-    if (asleep) {
-      c.fillStyle = line;
-      c.font = '700 12px system-ui, sans-serif';
-      const zt = (t * 0.55) % 1;
-      c.globalAlpha = 1 - zt;
-      c.fillText('z', OX + face * 14 + zt * 12, OY - 44 - zt * 22);
-      c.fillText('z', OX + face * 22 + zt * 8, OY - 54 - zt * 18);
-      c.globalAlpha = 1;
-    }
-    for (const h of hearts) heart(h.x, h.y, h.life);
+    const bob = sitting ? 0 : Math.sin(flap * 0.5) * 2;
+    drawBird(c, OX, OY - hop + bob, {
+      face,
+      squash,
+      breathe,
+      flap: sitting ? null : flap,
+      eyes,
+      blush: happy,
+      ink,
+    });
+    if (asleep) drawZzz(c, OX + face * 14, OY - 44, t, ink);
+    for (const h of hearts) drawHeart(c, h.x, h.y, h.life);
   }
 
   function frame(now: number) {
@@ -383,6 +353,9 @@ export function startBird() {
     step(dt, now);
     cv.style.transform = `translate3d(${(x - OX).toFixed(1)}px, ${(y - OY).toFixed(1)}px, 0)`;
     draw();
+    // Rest the loop when there's nothing to draw (bird off screen on a touch screen).
+    // Scrolling wakes it again.
+    if (mode === 'gone' && !hearts.length) return;
     raf = requestAnimationFrame(frame);
   }
   syncSwitch();
