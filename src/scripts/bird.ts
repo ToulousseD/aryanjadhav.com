@@ -46,6 +46,42 @@ export function startBird() {
     willChange: 'transform',
   });
   document.body.append(cv);
+
+  // On/off switch in the bottom corner. The choice is remembered.
+  let on = true;
+  try {
+    on = localStorage.getItem('bird') !== 'off';
+  } catch {}
+  const sw = document.createElement('button');
+  sw.type = 'button';
+  sw.className = 'bird-switch';
+  sw.setAttribute('role', 'switch');
+  sw.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg><span class="bird-switch-label"></span><span class="bird-switch-track" aria-hidden="true"><span></span></span>';
+  const label = sw.querySelector<HTMLElement>('.bird-switch-label')!;
+  const syncSwitch = () => {
+    sw.setAttribute('aria-checked', String(on));
+    label.textContent = 'Bird';
+    sw.title = on ? 'Hide the bird' : 'Bring the bird back';
+    cv.style.display = on ? '' : 'none';
+  };
+  sw.addEventListener('click', () => {
+    on = !on;
+    try {
+      localStorage.setItem('bird', on ? 'on' : 'off');
+    } catch {}
+    if (on) {
+      // fly back in from the top right
+      x = innerWidth + 60;
+      y = 120;
+      vx = vy = 0;
+      mode = 'fly';
+      hearts.length = 0;
+    }
+    syncSwitch();
+    wake();
+  });
+  document.body.append(sw);
   const c = cv.getContext('2d')!;
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
 
@@ -105,7 +141,7 @@ export function startBird() {
     { passive: true },
   );
   addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || !on) return;
     const hx = x;
     const hy = y - hop - 16;
     if (Math.hypot(e.clientX - hx, e.clientY - hy) > 24) return;
@@ -120,7 +156,7 @@ export function startBird() {
   let raf = 0;
   let last = 0;
   function wake() {
-    if (!raf && !document.hidden) {
+    if (!raf && on && !document.hidden) {
       last = 0;
       raf = requestAnimationFrame(frame);
     }
@@ -341,7 +377,7 @@ export function startBird() {
 
   function frame(now: number) {
     raf = 0;
-    if (document.hidden) return;
+    if (document.hidden || !on) return;
     const dt = Math.min(0.033, (now - (last || now)) / 1000) || 0.016;
     last = now;
     step(dt, now);
@@ -349,5 +385,6 @@ export function startBird() {
     draw();
     raf = requestAnimationFrame(frame);
   }
+  syncSwitch();
   wake();
 }

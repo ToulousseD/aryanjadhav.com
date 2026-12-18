@@ -280,3 +280,62 @@ html.theme-spreading::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
+
+/* Home page bird on/off switch (made by scripts/bird.ts, only where the bird runs) */
+.bird-switch {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 61;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--target);
+  padding: 0 0.6rem 0 0.8rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--dark);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  cursor: pointer;
+}
+.bird-switch:hover {
+  background: var(--tint);
+}
+.bird-switch:focus-visible {
+  outline: 3px solid var(--main);
+  outline-offset: 2px;
+}
+.bird-switch svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.bird-switch-track {
+  position: relative;
+  width: 2.1rem;
+  height: 1.2rem;
+  border-radius: var(--radius-pill);
+  background: var(--chart-mute);
+  transition: background-color var(--dur-2) ease;
+}
+.bird-switch-track span {
+  position: absolute;
+  top: 50%;
+  left: 0.15rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid var(--dark);
+  transform: translate(0, -50%);
+  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.bird-switch[aria-checked='true'] .bird-switch-track {
+  background: #ff7a1a;
+}
+.bird-switch[aria-checked='true'] .bird-switch-track span {
+  transform: translate(0.9rem, -50%);
+}
