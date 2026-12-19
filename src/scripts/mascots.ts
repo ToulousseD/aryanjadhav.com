@@ -35,10 +35,10 @@ export const BIRD = { body: '#ff7a1a', dark: '#d9480f', belly: '#ffe3a3', beak: 
 export const ORANGE = { body: '#ff4f2b', leaf: '#8fd14f', cheek: 'rgba(255,170,190,' };
 
 /** The page's ink (--dark) as a CSS colour, resolved to rgb so canvas can use it. */
-export function readInk(): string {
+export function readInk(token = '--dark'): string {
   const probe = document.createElement('canvas').getContext('2d')!;
   probe.fillStyle = '#0c1e35';
-  probe.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--dark').trim() || '#0c1e35';
+  probe.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(token).trim() || '#0c1e35';
   probe.fillRect(0, 0, 1, 1);
   const d = probe.getImageData(0, 0, 1, 1).data;
   return `rgb(${d[0]},${d[1]},${d[2]})`;

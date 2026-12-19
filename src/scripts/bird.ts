@@ -1,19 +1,20 @@
 /**
  * The bird mascot, on every page.
  *
- * - With a mouse, it flies slowly after the cursor, perches on its tip when the cursor rests,
- *   flutters off when it moves, and dozes if left alone.
- * - If the page has a home for it ([data-bird-perch], the photo on the home page), it sits on
- *   top of that whenever it's in view and goes to sleep. Scroll it out of view and the bird
- *   comes flying after you; scroll back and it flies home again.
- * - If the page has a stage ([data-mascot-stage], the footer), the bird flies
- *   down into it when it comes into view and hands over to the scene there
- *   (events: mascot:bird-arrive / mascot:bird-leave, and mascot:bird-toggle for the switch).
+ * - On the home page ([data-bird-perch], the photo) it sits on top of the photo whenever that's
+ *   in view and goes to sleep. Scroll the photo away and it flies slowly after the cursor,
+ *   perching on its tip when it rests; scroll back and it flies home again.
+ * - On every other page it keeps still: it sits on a word or a line (see roost.ts) and dozes.
+ *   When that spot scrolls off the screen, it flies in and settles somewhere new.
+ * - When the footer stage ([data-mascot-stage]) comes into view, it flies down into it and hands
+ *   over to the scene there (events: mascot:bird-arrive / mascot:bird-leave, and
+ *   mascot:bird-toggle for the switch).
  * - Click it for hearts. A switch in the corner hides it, and the choice is remembered.
  *
  * Cheap: one small canvas moved with a transform. Off for reduced motion; on touch screens
  * it only appears in its home.
  */
+import { findRoost, type Roost } from './roost';
 import { drawBird, drawHeart, drawZzz, readInk, type Eyes } from './mascots';
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
@@ -56,13 +57,28 @@ export function startBird() {
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   let ink = readInk();
-  new MutationObserver(() => (ink = readInk())).observe(document.documentElement, {
+  let lightInk = readInk('--light'); // for sitting on an inverted (dark) page header
+  new MutationObserver(() => {
+    ink = readInk();
+    lightInk = readInk('--light');
+  }).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ['data-theme'],
   });
 
   // ---- state. Position is the feet, in viewport px.
-  type Mode = 'fly' | 'perch' | 'flee' | 'home' | 'nest' | 'stage' | 'away' | 'gone';
+  type Mode =
+    | 'fly' // after the cursor (home page only, like perch and flee)
+    | 'perch'
+    | 'flee'
+    | 'home' // flying home to the photo
+    | 'nest' // sitting on it
+    | 'toRoost' // other pages: flying to a spot on the page
+    | 'roost' // sitting on it
+    | 'lost' // its spot scrolled away: waiting for the page to settle
+    | 'stage' // flying down to the footer
+    | 'away' // in the footer show
+    | 'gone';
   let mode: Mode = 'gone';
   let x = innerWidth + 60;
   let y = 120;
@@ -88,6 +104,24 @@ export function startBird() {
   let perchX = 0;
   let perchY = 0;
 
+  // Sitting on the page (every page but home)
+  const roosts = !perchEl;
+  let roost: Roost | null = null;
+  let roostEl: Element | null = null;
+  let onDark = false;
+  let lastScroll = 0;
+  let lostAt = 0;
+  let pickedAt = 0;
+  let ready = false;
+  if (roosts) {
+    const begin = () =>
+      setTimeout(() => {
+        ready = true;
+        wake();
+      }, 400);
+    document.fonts ? document.fonts.ready.then(begin) : begin();
+  }
+
   // ---- the switch
   let on = birdIsOn();
   const sw = document.createElement('button');
@@ -111,7 +145,7 @@ export function startBird() {
       x = innerWidth + 60;
       y = 120;
       vx = vy = 0;
-      mode = 'gone';
+      mode = roosts ? 'lost' : 'gone'; // elsewhere it flies in to a new spot
       hearts.length = 0;
     }
     syncSwitch();
@@ -183,7 +217,71 @@ export function startBird() {
     }
   }
   document.addEventListener('visibilitychange', wake);
-  addEventListener('scroll', wake, { passive: true });
+  addEventListener(
+    'scroll',
+    () => {
+      lastScroll = performance.now();
+      wake();
+    },
+    { passive: true },
+  );
+  addEventListener('resize', () => {
+    lastScroll = performance.now();
+    if (mode === 'roost' || mode === 'toRoost') lose(lastScroll);
+    wake();
+  });
+
+  const lose = (now: number) => {
+    mode = 'lost';
+    lostAt = now;
+    vx = vy = 0;
+  };
+  /** Choose a free spot on screen; if the page is too full, the Bird switch will do. */
+  const pickRoost = () => {
+    pickedAt = performance.now();
+    roost = findRoost(roostEl) ?? {
+      el: sw,
+      point: () => {
+        const r = sw.getBoundingClientRect();
+        return { x: r.left + r.width * 0.35, y: r.top + 1 };
+      },
+    };
+    roostEl = roost.el;
+    onDark = !!roostEl.closest('.invert');
+  };
+  const roostPoint = () => {
+    const p = roost?.point();
+    const inView = p && p.y > 8 && p.y < innerHeight - 2 && p.x > 0 && p.x < innerWidth;
+    return inView ? p : null;
+  };
+  /** Other pages: sit still, and only move house when the spot has scrolled away. */
+  const keepHouse = (now: number) => {
+    const settled = now - lastScroll > 250;
+    if (mode === 'gone') {
+      if (!ready) return;
+      pickRoost();
+      const p = roostPoint();
+      if (!p) return;
+      mode = 'roost';
+      x = p.x;
+      y = p.y;
+      still = 0;
+    } else if (mode === 'stage') lose(now);
+    else if (mode === 'roost' || mode === 'toRoost') {
+      // gone off screen, or only on the switch for want of room and the page has moved since
+      if (!roostPoint() || (roostEl === sw && settled && lastScroll > pickedAt)) lose(now);
+    } else if (mode === 'lost' && ready && (settled || now - lostAt > 1500)) {
+      pickRoost();
+      if (x < 0 || x > innerWidth || y < 12 || y > innerHeight) {
+        // come in from the nearer side of the screen
+        const tx = roostPoint()?.x ?? innerWidth;
+        x = tx < innerWidth / 2 ? -40 : innerWidth + 40;
+        y = Math.min(innerHeight * 0.7, Math.max(innerHeight * 0.2, y));
+      }
+      vx = vy = 0;
+      mode = 'toRoost';
+    }
+  };
 
   const flyTo = (tx: number, ty: number, top: number, dt: number) => {
     const dx = tx - x;
@@ -224,6 +322,14 @@ export function startBird() {
         }
         mode = 'stage';
       }
+    } else if (roosts) {
+      if (mode === 'away' && stage) {
+        dispatchEvent(new CustomEvent('mascot:bird-leave'));
+        x = stage.x;
+        y = stage.y;
+        lose(now);
+      }
+      keepHouse(now);
     } else if (mode === 'nest' || mode === 'home' || mode === 'stage' || mode === 'away' || mode === 'gone') {
       if (!fine) mode = 'gone';
       else {
@@ -270,6 +376,16 @@ export function startBird() {
           still = 0;
         }
         break;
+      case 'toRoost': {
+        const p = roostPoint();
+        if (p && flyTo(p.x, p.y, 420, dt) < 6) {
+          mode = 'roost';
+          vx = vy = 0;
+          squash = 0.22;
+          still = 0;
+        }
+        break;
+      }
       case 'stage':
         if (stage && flyTo(stage.x, stage.y, 420, dt) < 18) {
           mode = 'away';
@@ -289,6 +405,13 @@ export function startBird() {
     } else if (mode === 'nest' && home) {
       x = home.x;
       y = home.y;
+      still += dt;
+    } else if (mode === 'roost') {
+      const p = roostPoint();
+      if (p) {
+        x = p.x;
+        y = p.y;
+      }
       still += dt;
     } else if (mode !== 'away' && mode !== 'gone') {
       x += vx * dt;
@@ -326,9 +449,10 @@ export function startBird() {
   function draw() {
     c.clearRect(0, 0, SIZE, SIZE);
     if (mode === 'away' || mode === 'gone') return;
-    const sitting = mode === 'perch' || mode === 'nest';
+    const sitting = mode === 'perch' || mode === 'nest' || mode === 'roost';
+    const line = onDark && mode === 'roost' ? lightInk : ink;
     // At home it nods off quickly; on the cursor it takes a while.
-    const asleep = sitting && happy < 0.3 && still > (mode === 'nest' ? 1.5 : 9);
+    const asleep = sitting && happy < 0.3 && still > (mode === 'nest' ? 1.5 : mode === 'roost' ? 4 : 9);
     const eyes: Eyes = asleep || blink > 0 ? 'closed' : happy > 0.4 ? 'happy' : 'open';
     const breathe = Math.sin(t * (asleep ? 1.8 : 3.2)) * 0.035;
     const bob = sitting ? 0 : Math.sin(flap * 0.5) * 2;
@@ -339,9 +463,9 @@ export function startBird() {
       flap: sitting ? null : flap,
       eyes,
       blush: happy,
-      ink,
+      ink: line,
     });
-    if (asleep) drawZzz(c, OX + face * 14, OY - 44, t, ink);
+    if (asleep) drawZzz(c, OX + face * 14, OY - 44, t, line);
     for (const h of hearts) drawHeart(c, h.x, h.y, h.life);
   }
 
