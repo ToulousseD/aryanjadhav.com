@@ -3,8 +3,6 @@ import { site } from '../lib/content';
 import T from './T.astro';
 import Doodle from './Doodle.astro';
 const f = site.footer;
-// Temporary: small avocado link to /21/ on the home page, 23 Dec 2026 only
-const isHome = Astro.url.pathname === '/';
 ---
 
 <footer class="site-footer band-dark on-dark">
@@ -77,25 +75,7 @@ const isHome = Astro.url.pathname === '/';
         </li>
       ))}
     </ul>
-    <p class="small">
-      {f.smallPrint}
-      {isHome && (
-        <a class="avo" href="/21/" target="_blank" rel="nofollow noopener" aria-label="A small present">
-          <svg
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.75"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M12 2.5c-2.900 0-3.700 2.600-4.500 5.300C6.700 10.500 5 11.800 5 15a7 6.500 0 0 0 14 0c0-3.200-1.700-4.500-2.500-7.200C15.700 5.100 14.900 2.500 12 2.500Z" />
-            <circle cx="12" cy="15" r="2.750" />
-          </svg>
-        </a>
-      )}
-    </p>
+    <p class="small">{f.smallPrint}</p>
   </div>
 </footer>
 
@@ -262,21 +242,5 @@ const isHome = Astro.url.pathname === '/';
     color: var(--on-dark-2);
     font-size: var(--fs-small);
     max-width: var(--measure);
-  }
-  .avo {
-    display: inline-block;
-    padding: 0.75rem;
-    margin: -0.75rem -0.5rem;
-    vertical-align: -0.25em;
-    color: inherit;
-  }
-  .avo svg {
-    display: block;
-    width: 1.15rem;
-    height: 1.15rem;
-    rotate: 12deg;
-  }
-  .avo:hover {
-    color: #fff;
   }
 </style>

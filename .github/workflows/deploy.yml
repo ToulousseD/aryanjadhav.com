@@ -27,12 +27,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
-      # Temporary: adds the page at /21 from the "present" branch, if that branch exists
-      - run: |
-          if git fetch --depth=1 origin present; then
-            mkdir -p public/21
-            git archive FETCH_HEAD | tar -x -C public/21
-          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
